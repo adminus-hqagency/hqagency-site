@@ -23,8 +23,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261128",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261128",
+    src: "assets/brand/hq-logo-black.svg?v=20261129",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261129",
     alt: "HQ Agency",
     height: 34,
   },
@@ -32,7 +32,7 @@ window.SITE = {
   cta: { label: "Start a project", href: "contact.html" },
 
   nav: [
-    { key: "work", label: "Example sites", href: "work.html" },
+    { key: "work", label: "Our work", href: "work.html" },
     { key: "services", label: "Services", href: "services.html" },
     { key: "pricing", label: "Pricing", href: "pricing.html" },
     { key: "contact", label: "Contact", href: "contact.html" },
@@ -120,6 +120,20 @@ window.SITE = {
       "Copywriting and photography",
     ],
   },
+
+  // Live websites: real, published sites. Each has its own preview page (<slug>.html),
+  // built by js/preview.js. Screenshots: assets/work/<shot>-desktop.jpg and -phone.jpg.
+  liveSites: [
+    {
+      slug: "pyn-visuals", title: "Pyn Visuals", url: "https://pynvisuals.com/", domain: "pynvisuals.com",
+      pages: [
+        { label: "Home", path: "", shot: "pyn-visuals" },
+        { label: "Work", path: "portfolio.html", shot: "pyn-visuals-work" },
+        { label: "Services", path: "services.html", shot: "pyn-visuals-services" },
+        { label: "Booking", path: "contact.html", shot: "pyn-visuals-contact" },
+      ],
+    },
+  ],
 
   // Example sites. All eight are concept sites for fictional businesses.
   workFilters: ["All", "Food & drink", "Fitness & sport", "Local services", "Studios & spaces"],

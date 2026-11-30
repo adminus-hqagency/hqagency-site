@@ -2,7 +2,7 @@
 
 Built from the brand-site starter (`~/web design context/starter/`) and the vault's Layout Patterns. Static, no build step.
 
-Pages: Home (`index.html`), Example sites (`work.html`), Services, Contact. The eight concept sites live in `examples/<slug>/`, and their screenshots in `assets/work/`.
+Pages: Home (`index.html`), Our work (`work.html`), Pyn Visuals preview (`pyn-visuals.html`), Services, Pricing, Contact. The eight concept sites live in `examples/<slug>/`, and their screenshots in `assets/work/`.
 
 ## Preview locally
 
@@ -15,6 +15,10 @@ Then open http://localhost:8743.
 ## Edit content
 
 Business details, nav, services and the example sites list are all in `js/config.js` (`window.SITE`). Empty values are hidden on the site. Page copy is in the HTML.
+
+## Live website previews
+
+`pyn-visuals.html` shows a real website in a browser or phone frame (`js/preview.js`). Screenshots show first; the real site loads in the frame only when a visitor clicks "Click around the live site". To add another site: add it to `SITE.liveSites`, put `<shot>-desktop.jpg` (1440×900) and `<shot>-phone.jpg` (780×1688) in `assets/work/`, and copy `pyn-visuals.html`. Sites that block being framed (`X-Frame-Options` or `frame-ancestors`) can't use the live view.
 
 ## Contact form
 
