@@ -9,8 +9,8 @@ Things the site needs from you before it's ready for clients. Nothing here was m
 - [ ] **Location / service area** (optional) → `business.city`, `state`, `region`
 - [ ] **Phone and Instagram** (optional) → `business.phoneDisplay`/`phoneHref`, `instagramUrl`/`instagramHandle`
 - [x] **Logo**: HQ logo set is in `../brand-kit/` and on the site (`assets/brand/`).
-- [ ] **Turn on GitHub Pages** (Settings → Pages → `main` / root), and add a custom domain if you have one.
-- [x] **Sharing image**: `assets/brand/og-image.jpg` is set on every page. If you add a custom domain, update the `og:url` and `og:image` addresses in each page's `<head>`.
+- [x] **Domain**: hqagencys.com points to GitHub Pages (`CNAME` file; DNS at Squarespace under admin@hqagencys.com).
+- [x] **Sharing image**: `assets/brand/og-image.jpg` is set on every page.
 - [x] **Player photos**: on Dec 1, 2026 Hayden confirmed permission for all player photos used to advertise HQ. Keep the written releases (a parent or guardian's for minors).
 - [ ] **Real client work**: when you finish a paid project, add it to the top of the `work` list in `js/config.js` with a screenshot in `assets/work/`.
 - [x] **AI help bot** → live: Cloudflare Worker `hq-help-bot` using your OpenAI key (see `../help-bot-worker/README.md`). Keep a monthly budget limit set in OpenAI.
