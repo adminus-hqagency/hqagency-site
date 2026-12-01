@@ -113,6 +113,10 @@
 
     .concept { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 8px 14px; background: var(--paper); border: 2px solid var(--ink); font-size: 13px; font-weight: 600; }
     .concept a { color: var(--rust); }
+    /* Accessibility: contrast and tap sizes */
+    .concept a { display: inline-block; padding: 4px 3px; }
+    .nav__links a, .bar nav a { display: inline-block; padding-block: 6px; }
+    :root { --rust: #a64517; --rust-dark: #873610; }
   </style>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -209,7 +213,7 @@
   </main>
 
   <footer><div class="wrap"><span>© Basin &amp; Range River Co. (fictional)</span><span>Guided rafting · Eastern Washington</span></div></footer>
-  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a></p>
+  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a> · <a href="../../privacy.html" target="_top">Privacy</a></p>
 
   <script>
     (function () {

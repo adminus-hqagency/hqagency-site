@@ -91,7 +91,7 @@
             </div>
             <div>
               <h2>Site</h2>
-              <ul><li><a href="index.html">Home</a></li>${site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}</ul>
+              <ul><li><a href="index.html">Home</a></li>${site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}<li><a href="privacy.html">Privacy policy</a></li></ul>
             </div>
             <div>
               <h2>Contact</h2>
@@ -105,6 +105,7 @@
           </div>
           <div class="container site-footer__bottom">
             <span>&copy; ${new Date().getFullYear()} ${esc(b.name)}</span>
+            <a href="privacy.html">Privacy policy</a>
             ${b.city ? `<span>${esc(b.city)}, ${esc(b.state)}${b.region ? ` &middot; ${esc(b.region)}` : ""}</span>` : ""}
           </div>
         </footer>`;

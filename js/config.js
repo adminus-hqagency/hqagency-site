@@ -17,14 +17,14 @@ window.SITE = {
     region: "",          // e.g. "Tri-Cities"
     phoneDisplay: "",    // e.g. "(509) 555-0100"
     phoneHref: "",       // e.g. "+15095550100"
-    email: "",           // e.g. "hello@hqagency.com"
+    email: "admin@hqagencys.com",   // public contact, also used for privacy requests (privacy.html)
     instagramUrl: "",
     instagramHandle: "",
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261129",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261129",
+    src: "assets/brand/hq-logo-black.svg?v=20261201",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261201",
     alt: "HQ Agency",
     height: 34,
   },

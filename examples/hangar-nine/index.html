@@ -113,6 +113,10 @@
 
     .concept { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: rgba(22,23,26,.92); border: 1px solid var(--line-2); color: var(--muted); font-size: 12px; backdrop-filter: blur(8px); }
     .concept a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    /* Accessibility: contrast and tap sizes */
+    .concept a { display: inline-block; padding: 4px 3px; }
+    .nav__links a, .bar nav a { display: inline-block; padding-block: 6px; }
+    :root { --dim: #8d8e94; }
   </style>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -191,7 +195,7 @@
   </main>
 
   <footer><div class="wrap"><span>© Hangar Nine Workspace (fictional)</span><span class="mono">Pasco, WA · 46.26° N</span></div></footer>
-  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a></p>
+  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a> · <a href="../../privacy.html" target="_top">Privacy</a></p>
 
   <script>
     (function () {

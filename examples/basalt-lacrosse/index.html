@@ -116,6 +116,10 @@
 
     .concept { position: fixed; left: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: var(--text); color: #fff; font-size: 12px; font-weight: 600; box-shadow: var(--shadow); }
     .concept a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Accessibility: contrast and tap sizes */
+    .concept a { display: inline-block; padding: 4px 3px; }
+    .nav__links a, .bar nav a { display: inline-block; padding-block: 6px; }
+    :root { --coral: #c4402a; --coral-dark: #a53420; }
   </style>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -223,7 +227,7 @@
 
   <footer><div class="wrap"><span>© Basalt Lacrosse Club (fictional)</span><span>Youth &amp; high school lacrosse</span></div></footer>
 
-  <p class="concept">Concept site by HQ Agency · fictional club · <a href="../../work.html" target="_top">Back</a></p>
+  <p class="concept">Concept site by HQ Agency · fictional club · <a href="../../work.html" target="_top">Back</a> · <a href="../../privacy.html" target="_top">Privacy</a></p>
 
   <script>
     (function () {

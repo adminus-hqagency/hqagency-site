@@ -113,6 +113,10 @@
 
     .concept { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-size: 13px; font-weight: 700; }
     .concept a { color: var(--pink-dark); }
+    /* Accessibility: contrast and tap sizes */
+    .concept a { display: inline-block; padding: 4px 3px; }
+    .nav__links a, .bar nav a { display: inline-block; padding-block: 6px; }
+    :root { --pink-dark: #b92456; } .btn--pink { color: var(--ink); } @media (max-width: 360px) { .nav .btn { padding-inline: 12px; font-size: 14px; } }
   </style>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -238,7 +242,7 @@
   </main>
 
   <footer><div class="wrap"><span>© Fetch &amp; Fluff Grooming (fictional)</span><span>Dog grooming · Kennewick, WA</span></div></footer>
-  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a></p>
+  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a> · <a href="../../privacy.html" target="_top">Privacy</a></p>
 
   <script>
     (function () {

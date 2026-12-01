@@ -115,6 +115,10 @@
 
     .concept { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 9px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); font-size: 12px; letter-spacing: .02em; }
     .concept a { text-underline-offset: 3px; }
+    /* Accessibility: contrast and tap sizes */
+    .concept a { display: inline-block; padding: 4px 3px; }
+    .nav__links a, .bar nav a { display: inline-block; padding-block: 6px; }
+    :root { --muted: #5f5b52; --sage: #535f43; --clay: #85472f; }
   </style>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -203,7 +207,7 @@
   </main>
 
   <footer><div class="wrap"><span>© Juniper Hollow Florals (fictional)</span><span>Floral studio · Richland, Washington</span></div></footer>
-  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a></p>
+  <p class="concept">Concept site by HQ Agency · fictional business · <a href="../../work.html" target="_top">Back</a> · <a href="../../privacy.html" target="_top">Privacy</a></p>
 
   <script>
     (function () {
