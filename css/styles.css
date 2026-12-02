@@ -1020,3 +1020,10 @@ select.input {
 }
 .walk:not(.is-live) .walk__hot { display: none; }
 @media (min-width: 901px) { .walk.is-live .walk__stops.is-left { right: auto; left: max(var(--gutter), calc((100vw - var(--max)) / 2)); } }
+
+/* "Leave us a review" in the home hero */
+.review-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: 1rem; padding: 0.45rem 0.9rem; border: 1px solid var(--line-ink); border-radius: var(--radius); color: var(--on-ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+.review-link svg { width: 1rem; height: 1rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.review-link:hover { border-color: var(--on-ink); }
+.review-link:hover svg { fill: var(--accent); }
+@media (max-width: 900px) { .walk.is-live .review-link { margin-top: 0.75rem; } }
