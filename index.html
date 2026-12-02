@@ -6,9 +6,9 @@
   <title>HQ Agency | Websites, refreshes and AI help bots</title>
   <meta name="description" content="HQ Agency designs new websites for small businesses, refreshes outdated ones and adds AI help bots. From $499 to build, then $50 to $200 a month." />
   <meta name="theme-color" content="#f4f4f2" />
-  <link rel="icon" href="favicon.svg?v=20261202" type="image/svg+xml" />
-  <link rel="icon" href="assets/brand/favicon-32.png?v=20261202" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261202" />
+  <link rel="icon" href="favicon.svg?v=20261202b" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png?v=20261202b" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261202b" />
   <link rel="canonical" href="https://hqagencys.com/" />
   <meta property="og:site_name" content="HQ Agency" />
   <meta property="og:type" content="website" />
@@ -23,12 +23,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261202" />
-  <link rel="preload" as="image" href="assets/work/pyn-visuals-desktop.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=20261202b" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/brand/hq-storefront-1200.webp 1200w, assets/brand/hq-storefront.webp 2000w" imagesizes="(max-width: 900px) 100vw, 60vw" fetchpriority="high" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="js/config.js?v=20261202" defer></script>
-  <script src="js/components.js?v=20261202" defer></script>
-  <script src="js/main.js?v=20261202" defer></script>
+  <script src="js/config.js?v=20261202b" defer></script>
+  <script src="js/components.js?v=20261202b" defer></script>
+  <script src="js/main.js?v=20261202b" defer></script>
+  <script src="js/walk.js?v=20261202b" defer></script>
   <script src="https://hq-help-bot.hq-help-bot.workers.dev/widget.js" defer></script>
   <script type="application/ld+json">
   { "@context": "https://schema.org", "@type": "ProfessionalService", "name": "HQ Agency", "description": "Website design for small businesses: new websites, website refreshes and AI help bots.", "url": "https://hqagencys.com/", "email": "admin@hqagencys.com" }
@@ -39,39 +40,99 @@
   <site-header current="home"></site-header>
 
   <main id="main">
-    <!-- HERO, split variant (pattern 16): headline left, a real live site right -->
-    <section class="hero hero--split dark" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div>
+    <!-- HERO + STOREFRONT WALKTHROUGH (pattern 18). Still image + list without script or with reduced motion; js/walk.js adds the camera. -->
+    <section class="walk dark" id="walk" aria-labelledby="hero-title" data-walk>
+      <a class="walk__skip" href="#intro">Skip the walkthrough</a>
+      <div class="walk__stage">
+        <div class="walk__intro">
           <p class="eyebrow">Websites, refreshes and AI help bots</p>
           <h1 class="display h1 hero__title" id="hero-title">New websites. And <span class="hl">old ones,</span> made new.</h1>
-          <p class="hero__text">We design and build websites for small businesses, refresh outdated ones, and add an AI help bot that answers your customers. From $499 to build, then $50 to $200 a month for hosting, upkeep and edits.</p>
+          <p class="hero__text">We design and build websites for small businesses, refresh outdated ones, and add an AI help bot that answers your customers. From $499 to build, then $50 to $200 a month.</p>
           <div class="hero__actions">
             <a class="btn" href="contact.html">Start a project</a>
             <a class="link-arrow" href="pricing.html">See pricing <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
-          <ul class="hero__checks" aria-label="How we work">
-            <li>Your own look, not a template</li>
-            <li>Built for phones first</li>
-            <li>You always own your domain</li>
-          </ul>
+          <p class="walk__hint" aria-hidden="true"><span class="walk__mouse"></span>Scroll to walk through the studio</p>
         </div>
-        <a class="work-card hero__work" href="pyn-visuals.html">
-          <div class="work-card__frame">
-            <div class="work-card__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="assets/work/pyn-visuals-desktop.jpg" alt="Homepage of the Pyn Visuals website: a lacrosse player in a helmet behind the headline The moments that matter. Captured." width="1440" height="900" fetchpriority="high" />
-            <img class="work-card__phone" src="assets/work/pyn-visuals-phone.jpg" alt="" width="780" height="1688" />
+        <div class="walk__slot"></div>
+        <div class="walk__view">
+          <div class="walk__tilt">
+            <div class="walk__world">
+              <picture>
+                <source type="image/webp" srcset="assets/brand/hq-storefront-1200.webp 1200w, assets/brand/hq-storefront.webp 2000w" sizes="(max-width: 900px) 100vw, 60vw" />
+                <img class="walk__photo" src="assets/brand/hq-storefront.jpg" width="2000" height="1310" alt="The HQ Agency studio at night: three example websites on screens in the window, three phones on stands below them, an orange door marked Start a project, and a sign that reads Websites from $499." fetchpriority="high" />
+              </picture>
+            <img class="walk__screen" data-stop="1" src="assets/work/shrub-and-steppe-desktop.jpg" alt="" style="left:13.950%;top:30.458%;width:15.400%;height:14.885%" decoding="async" fetchpriority="low" />
+            <img class="walk__screen" data-stop="2" src="assets/work/northbound-athletics-desktop.jpg" alt="" style="left:31.350%;top:30.458%;width:15.500%;height:14.885%" decoding="async" fetchpriority="low" />
+            <img class="walk__screen" data-stop="3" src="assets/work/fetch-and-fluff-desktop.jpg" alt="" style="left:48.400%;top:30.458%;width:15.450%;height:14.885%" decoding="async" fetchpriority="low" />
+            <img class="walk__screen" data-stop="4" src="assets/work/wheatline-detail-phone.jpg" alt="" style="left:19.500%;top:48.321%;width:4.350%;height:14.046%" decoding="async" fetchpriority="low" />
+            <img class="walk__screen" data-stop="4" src="assets/work/basin-and-range-phone.jpg" alt="" style="left:36.900%;top:48.321%;width:4.350%;height:14.046%" decoding="async" fetchpriority="low" />
+            <img class="walk__screen" data-stop="4" src="assets/work/juniper-hollow-phone.jpg" alt="" style="left:53.950%;top:48.321%;width:4.300%;height:14.046%" decoding="async" fetchpriority="low" />
+            <img class="walk__glass" src="assets/work/hq-help-bot-chat.jpg" alt="" style="left:72.900%;top:29.924%;width:10.650%;height:23.969%" decoding="async" fetchpriority="low" />
+              <div class="walk__sheen" aria-hidden="true"></div>
+            <button class="walk__hot" type="button" data-go="1" tabindex="-1" aria-hidden="true" style="left:13.950%;top:30.458%;width:15.400%;height:14.885%"></button>
+            <button class="walk__hot" type="button" data-go="2" tabindex="-1" aria-hidden="true" style="left:31.350%;top:30.458%;width:15.500%;height:14.885%"></button>
+            <button class="walk__hot" type="button" data-go="3" tabindex="-1" aria-hidden="true" style="left:48.400%;top:30.458%;width:15.450%;height:14.885%"></button>
+            <button class="walk__hot" type="button" data-go="4" tabindex="-1" aria-hidden="true" style="left:19.500%;top:48.321%;width:4.350%;height:14.046%"></button>
+            <button class="walk__hot" type="button" data-go="4" tabindex="-1" aria-hidden="true" style="left:36.900%;top:48.321%;width:4.350%;height:14.046%"></button>
+            <button class="walk__hot" type="button" data-go="4" tabindex="-1" aria-hidden="true" style="left:53.950%;top:48.321%;width:4.300%;height:14.046%"></button>
+            <button class="walk__hot" type="button" data-go="5" tabindex="-1" aria-hidden="true" style="left:70.900%;top:26.336%;width:14.900%;height:46.947%"></button>
+            <button class="walk__hot" type="button" data-go="6" tabindex="-1" aria-hidden="true" style="left:88.400%;top:58.015%;width:8.350%;height:17.939%"></button>
+            </div>
           </div>
-          <div class="work-card__caption">
-            <span class="work-card__title">Pyn Visuals</span>
-            <span class="work-card__meta">Live website · Preview it <span aria-hidden="true">&rarr;</span></span>
-          </div>
-        </a>
+        </div>
+        <ol class="walk__stops" aria-label="Walkthrough stops">
+          <li data-stop="1" data-rect="246,360,374,276">
+            <p class="walk__kicker">Concept site · Neighborhood café</p>
+            <h2 class="walk__title">Shrub &amp; Steppe Café</h2>
+            <p class="walk__text">Warm serif type, an illustrated hero and a tabbed menu. Made for a fictional business to show range.</p>
+            <div class="walk__actions"><a class="btn btn--sm" href="examples/shrub-and-steppe/" target="_blank" rel="noopener">Open the site<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-arrow" href="work.html#concepts">All eight <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+          </li>
+          <li data-stop="2" data-rect="594,360,376,276">
+            <p class="walk__kicker">Concept site · Performance gym</p>
+            <h2 class="walk__title">Northbound Athletics</h2>
+            <p class="walk__text">Bold condensed type, action photos and a neon accent. Made for a fictional business to show range.</p>
+            <div class="walk__actions"><a class="btn btn--sm" href="examples/northbound-athletics/" target="_blank" rel="noopener">Open the site<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-arrow" href="work.html#concepts">All eight <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+          </li>
+          <li data-stop="3" data-rect="935,360,376,276">
+            <p class="walk__kicker">Concept site · Dog grooming salon</p>
+            <h2 class="walk__title">Fetch &amp; Fluff Grooming</h2>
+            <p class="walk__text">Pastel color blocks and a live price estimator. Made for a fictional business to show range.</p>
+            <div class="walk__actions"><a class="btn btn--sm" href="examples/fetch-and-fluff/" target="_blank" rel="noopener">Open the site<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-arrow" href="work.html#concepts">All eight <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+          </li>
+          <li data-stop="4" data-rect="350,600,860,250">
+            <p class="walk__kicker">Built for phones first</p>
+            <h2 class="walk__title">Every site, in your customer's hand</h2>
+            <p class="walk__text">Most visits happen on a phone, so every site is designed for one first. Concept sites for fictional businesses:</p>
+            <ul class="walk__links">
+              <li><a href="examples/wheatline-detail/" target="_blank" rel="noopener">Wheatline Detail Co.<span class="visually-hidden"> (opens in a new tab)</span></a> <span>Mobile auto detailing</span></li>
+              <li><a href="examples/basin-and-range/" target="_blank" rel="noopener">Basin &amp; Range River Co.<span class="visually-hidden"> (opens in a new tab)</span></a> <span>River rafting outfitter</span></li>
+              <li><a href="examples/juniper-hollow/" target="_blank" rel="noopener">Juniper Hollow Florals<span class="visually-hidden"> (opens in a new tab)</span></a> <span>Floral studio</span></li>
+            </ul>
+          </li>
+          <li data-stop="5" data-rect="1380,320,380,660">
+            <p class="walk__kicker">AI help bot</p>
+            <h2 class="walk__title">Step inside. Ask our help bot.</h2>
+            <p class="walk__text">The same assistant we build for clients. It answers from facts the business approves, day and night, and sends people to the phone or contact form when it doesn't know. $249 setup + $50 a month.</p>
+            <div class="walk__actions"><a class="btn btn--sm" href="#" data-open-bot>Ask it something</a><a class="link-arrow" href="services.html#ai-help-bot">How it works <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+          </li>
+          <li data-stop="6" data-rect="1700,700,300,330">
+            <p class="walk__kicker">Pricing</p>
+            <h2 class="walk__title">Websites from $499</h2>
+            <p class="walk__text">Then $50 to $200 a month for hosting, security, upkeep and edits. Every project is confirmed in a written quote.</p>
+            <div class="walk__actions"><a class="btn btn--sm" href="contact.html">Start a project</a><a class="link-arrow" href="pricing.html">See pricing <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+          </li>
+        </ol>
+        <nav class="walk__rail" aria-label="Walkthrough">
+          <button class="walk__nav" type="button" data-step="-1" aria-label="Previous stop">&larr;</button>
+          <span class="walk__dots"></span>
+          <button class="walk__nav" type="button" data-step="1" aria-label="Next stop">&rarr;</button>
+        </nav>
       </div>
     </section>
 
     <!-- INTRO + FACTS (pattern 3) -->
-    <section class="section" aria-labelledby="intro-title">
+    <section class="section" id="intro" aria-labelledby="intro-title">
       <div class="container grid-12">
         <div class="intro__label"><h2 class="eyebrow" id="intro-title">HQ Agency</h2></div>
         <div class="intro__body">
@@ -89,17 +150,25 @@
       </div>
     </section>
 
-    <!-- FEATURED WORK (pattern 5) -->
-    <section class="section dark" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Concept sites</p>
-            <h2 class="display h2" id="work-title">Eight businesses.<br />Eight different looks.</h2>
+    <!-- LIVE WEBSITE -->
+    <section class="section dark" aria-labelledby="live-title">
+      <div class="container live-feature">
+        <a class="work-card live-feature__card" href="pyn-visuals.html" aria-label="Preview the Pyn Visuals website">
+          <div class="work-card__frame">
+            <div class="work-card__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/work/pyn-visuals-desktop.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+            <img class="work-card__phone" src="assets/work/pyn-visuals-phone.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" />
           </div>
-          <a class="link-arrow" href="work.html#concepts">See all eight <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </a>
+        <div class="live-feature__text">
+          <p class="eyebrow">Live website</p>
+          <h2 class="display h2" id="live-title">Pyn Visuals</h2>
+          <p class="lede">A sports photo and video business in Kennewick, WA. Dark, cinematic and built around the photos, with a portfolio you can filter and a booking form.</p>
+          <div class="live-feature__actions">
+            <a class="btn" href="pyn-visuals.html">Preview the site</a>
+            <a class="link-arrow" href="work.html">All our work <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-        <div class="featured-grid" data-featured-work></div>
       </div>
     </section>
 
