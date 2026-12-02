@@ -10,7 +10,7 @@ window.SITE = {
   business: {
     name: "HQ Agency",
     wordmark: ["HQ", "Agency"],
-    tagline: "New websites for businesses, and refreshes for the ones that need it.",
+    tagline: "New websites, refreshes and AI help bots for small businesses.",
     city: "",            // e.g. "Kennewick"
     state: "",           // e.g. "WA"
     stateLong: "",
@@ -23,8 +23,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261201",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261201",
+    src: "assets/brand/hq-logo-black.svg?v=20261202",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261202",
     alt: "HQ Agency",
     height: 34,
   },
@@ -67,6 +67,15 @@ window.SITE = {
       image: "assets/work/wheatline-detail-desktop.jpg",
       imageAlt: "Homepage of the Wheatline Detail Co. concept site: dark background, centered headline and a white sedan.",
     },
+    {
+      id: "ai-help-bot",
+      title: "AI help bot",
+      summary: "A chat assistant on your website that answers customers' questions day and night, from facts you approve.",
+      description: "We set it up from your own facts: services, prices, hours, service area and policies. It answers in plain language, sends people to your contact form or phone when it doesn't know, and never makes up prices or promises. It matches your brand, works on any website, including ones we didn't build, and we update its facts each month when your business changes. It's included in Pro + AI, or added to any site.",
+      fitFor: ["Businesses that answer the same questions every day", "Owners who can't pick up the phone on the job", "Sites with lots of services or prices", "After-hours visitors"],
+      image: "assets/work/hq-help-bot-desktop.jpg",
+      imageAlt: "The HQ Agency website with its AI help bot open, greeting the visitor and suggesting three questions.",
+    },
   ],
 
   // Pricing (pricing.html, contact form "Plan" field, help bot facts).
@@ -74,17 +83,17 @@ window.SITE = {
   pricing: {
     tiers: [
       {
-        id: "launch", name: "Launch", build: 499, monthly: 29,
+        id: "launch", name: "Launch", build: 499, monthly: 50,
         bestFor: "New businesses that need to look legit fast.",
         features: ["Up to 3 pages", "Custom look from your brand", "Phone-friendly site and contact form", "Basic SEO (titles, Google-ready)", "Hosting, security and upkeep", "15 minutes of edits a month"],
       },
       {
-        id: "growth", name: "Growth", build: 1199, monthly: 59, featured: true,
+        id: "growth", name: "Growth", build: 1199, monthly: 125, featured: true,
         bestFor: "Established local businesses that want more customers.",
         features: ["Up to 6 pages", "Custom look plus a gallery or portfolio", "Local SEO, including Google Business Profile setup", "Booking or ordering links", "Visitor stats (analytics)", "Basic brand kit: logo cleanup, icons, share image", "30 minutes of edits a month"],
       },
       {
-        id: "pro", name: "Pro + AI", build: 2499, monthly: 129,
+        id: "pro", name: "Pro + AI", build: 2499, monthly: 200,
         bestFor: "Busy businesses that answer lots of questions.",
         features: ["Up to 10 pages", "Advanced design with interactive features", "AI help bot included", "Everything in Growth, plus a quarterly report", "Full brand kit", "60 minutes of priority edits a month"],
       },
@@ -105,13 +114,13 @@ window.SITE = {
       { label: "Edit time each month", values: ["15 min", "30 min", "60 min, priority"] },
     ],
     aiAddon: {
-      setup: 249, monthly: 39, chats: 1000,
+      setup: 249, monthly: 50, chats: 1000,
       features: ["A chat bubble on every page, styled to your brand", "Answers only from facts you approve: services, hours, area, policies", "Hands visitors to your contact form or phone when it doesn't know", "Monthly update of the bot's facts when your business changes"],
     },
     refresh: [
-      { tier: "Launch", build: 349, monthly: 29 },
-      { tier: "Growth", build: 799, monthly: 59 },
-      { tier: "Pro + AI", build: 1699, monthly: 129 },
+      { tier: "Launch", build: 349, monthly: 50 },
+      { tier: "Growth", build: 799, monthly: 125 },
+      { tier: "Pro + AI", build: 1699, monthly: 200 },
     ],
     extras: [
       "Domain registration and renewals",

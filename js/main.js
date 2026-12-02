@@ -134,11 +134,22 @@
       <tbody>${pr.compare.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.values.map((v) => `<td>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>`;
   }
+  const mini = document.querySelector("[data-pricing-mini]");
+  if (pr && mini) {
+    mini.innerHTML = pr.tiers.map((t) => `
+      <a class="price-mini__card${t.featured ? " is-featured" : ""}" href="pricing.html#tier-${esc(t.id)}">
+        <span class="price-mini__name">${esc(t.name)}${t.featured ? ' <span class="price-mini__tag">Most popular</span>' : ""}</span>
+        <span class="price-mini__price">${money(t.monthly)}<span>/month</span></span>
+        <span class="price-mini__build">after a ${money(t.build)} build</span>
+        <span class="price-mini__for">${esc(t.bestFor)}</span>
+      </a>`).join("");
+  }
   const aiPrice = document.querySelector("[data-ai-price]");
   if (pr && aiPrice) {
     const a = pr.aiAddon;
     aiPrice.innerHTML = `<strong>${money(a.setup)}</strong> setup + <strong>${money(a.monthly)}/month</strong>, up to ${a.chats.toLocaleString("en-US")} chats a month. Included in Pro + AI.`;
-    document.querySelector("[data-ai-features]").innerHTML = a.features.map((f) => `<li>${esc(f)}</li>`).join("");
+    const feats = document.querySelector("[data-ai-features]");
+    if (feats) feats.innerHTML = a.features.map((f) => `<li>${esc(f)}</li>`).join("");
   }
   const refreshEl = document.querySelector("[data-refresh-table]");
   if (pr && refreshEl) {
@@ -172,7 +183,7 @@
       const plan = new URLSearchParams(location.search).get("plan");
       if (plan && opts.some((o) => o.id === plan)) {
         planSel.value = plan;
-        if (svc && !svc.value) svc.value = plan === "ai-bot" ? "Something else" : "New website";
+        if (svc && !svc.value) svc.value = plan === "ai-bot" ? "AI help bot" : "New website";
       }
     }
     const setup = form.querySelector("[data-setup-notice]");
