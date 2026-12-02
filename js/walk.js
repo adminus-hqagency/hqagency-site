@@ -10,11 +10,14 @@
 
   const IMG = { w: 2000, h: 1310 };
   const $ = (q) => root.querySelector(q);
+  const list = $(".walk__stops");
   const stage = $(".walk__stage"), slot = $(".walk__slot"), world = $(".walk__world"), tilt = $(".walk__tilt");
   const view = $(".walk__view"), intro = $(".walk__intro"), rail = $(".walk__rail"), dotsEl = $(".walk__dots");
   const items = [...root.querySelectorAll(".walk__stops > li")];
   const screens = [...root.querySelectorAll(".walk__screen")], glass = $(".walk__glass");
-  const rects = [{ x: 0, y: 0, w: IMG.w, h: IMG.h }, ...items.map((li) => { const [x, y, w, h] = li.dataset.rect.split(",").map(Number); return { x, y, w, h }; })];
+  const toRect = (v) => { const [x, y, w, h] = v.split(",").map(Number); return { x, y, w, h }; };
+  const rects = [{ x: 0, y: 0, w: IMG.w, h: IMG.h }, ...items.map((li) => toRect(li.dataset.rect))];
+  const narrowRects = [rects[0], ...items.map((li) => toRect(li.dataset.rectNarrow || li.dataset.rect))]; // tighter framing for short free areas
   const N = rects.length;
   let seg = 1, top = 0, cams = [], vw = 0, vh = 0, active = -1, ticking = false;
 
@@ -27,24 +30,37 @@
   const dots = [...dotsEl.children];
 
   // Camera for a stop: which image point sits on which screen point, at what scale.
+  // t = the free part of the screen (not under the caption): the stop is centered in it, and later the
+  // picture is kept covering it, so the stop never slides under the caption.
   function camFor(r, t) {
     const s = Math.min(t.w / r.w, t.h / r.h);
-    return { cx: r.x + r.w / 2, cy: r.y + r.h / 2, s, fx: t.x + t.w / 2, fy: t.y + t.h / 2 };
+    return { cx: r.x + r.w / 2, cy: r.y + r.h / 2, s, fx: t.x + t.w / 2, fy: t.y + t.h / 2, F: t };
   }
+  const leftSide = (k) => k > 0 && rects[k].x + rects[k].w / 2 > IMG.w * 0.62; // door and sign: caption goes left
   function measure() {
     world.style.transform = "none";
     const sr = stage.getBoundingClientRect();
     vw = sr.width; vh = sr.height;
     const so = slot.getBoundingClientRect();
     const wide = vw > 900;
-    const card = wide ? Math.min(380, vw * 0.34) + 72 : 0;
-    const focus = wide
-      ? { x: 24, y: 24, w: vw - card - 48, h: vh - 110 }
-      : { x: 12, y: 16, w: vw - 24, h: Math.max(160, vh * 0.42) };
+    const cw = Math.min(380, vw * 0.34), gap = 40;
+    const edge = Math.max(16, (vw - 1320) / 2 + 16);
     const pad = (r, k) => ({ x: r.x - r.w * k, y: r.y - r.h * k, w: r.w * (1 + 2 * k), h: r.h * (1 + 2 * k) });
-    cams = rects.map((r, i) => i === 0
-      ? camFor(r, { x: so.left - sr.left, y: so.top - sr.top, w: so.width, h: so.height })
-      : camFor(pad(r, 0.04), focus));
+    cams = rects.map((r, i) => {
+      if (i === 0) return camFor(r, { x: so.left - sr.left, y: so.top - sr.top, w: so.width, h: so.height });
+      let F;
+      if (wide) {
+        F = leftSide(i)
+          ? { x: edge + cw + gap, y: 20, w: vw - (edge + cw + gap) - 20, h: vh - 100 }
+          : { x: 20, y: 20, w: vw - (edge + cw + gap) - 20, h: vh - 100 };
+      } else {
+        const li = items[i - 1];
+        const cardTop = li.getBoundingClientRect().top - sr.top; // the caption's top edge when shown
+        F = { x: 12, y: 12, w: vw - 24, h: Math.max(140, cardTop - 24) };
+      }
+      const tall = rects[i].h / rects[i].w > 1.2 && F.h < vh * 0.62; // a tall stop in a short space: frame its key part
+      return camFor(pad(tall ? narrowRects[i] : r, 0.06), F);
+    });
     seg = Math.max(320, window.innerHeight * 0.6);
     root.style.setProperty("--walk-h", `${vh + (N - 1) * seg + 1}px`);
     top = root.getBoundingClientRect().top + window.scrollY;
@@ -63,9 +79,11 @@
     const s = Math.exp(Math.log(A.s) + (Math.log(B.s) - Math.log(A.s)) * e);
     const cx = A.cx + (B.cx - A.cx) * e, cy = A.cy + (B.cy - A.cy) * e;
     const fx = A.fx + (B.fx - A.fx) * e, fy = A.fy + (B.fy - A.fy) * e;
-    // Keep the picture filling the screen once it's bigger than it: no black beyond the image edges.
-    const clamp = (t, size, room) => (size >= room ? Math.min(0, Math.max(room - size, t)) : t);
-    const tx = clamp(fx - cx * s, IMG.w * s, vw), ty = clamp(fy - cy * s, IMG.h * s, vh);
+    // Keep the picture covering the free area (no black past its edges there), without moving the stop out of it.
+    const lerp = (a, b) => a + (b - a) * e;
+    const F = { x: lerp(A.F.x, B.F.x), y: lerp(A.F.y, B.F.y), w: lerp(A.F.w, B.F.w), h: lerp(A.F.h, B.F.h) };
+    const clamp = (t, size, lo, room) => (size >= room ? Math.min(lo, Math.max(lo + room - size, t)) : t);
+    const tx = clamp(fx - cx * s, IMG.w * s, F.x, F.w), ty = clamp(fy - cy * s, IMG.h * s, F.y, F.h);
     world.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
     // A little turn of the head while walking between stops: the 3D part.
     const move = Math.sin(Math.PI * e);
@@ -89,6 +107,7 @@
   function setActive(k) {
     active = k;
     items.forEach((li, j) => li.classList.toggle("is-on", j === k - 1));
+    list.classList.toggle("is-left", leftSide(k));
     dots.forEach((d, j) => (j === k ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")));
     screens.forEach((im) => im.classList.toggle("is-on", +im.dataset.stop === k));
     glass.classList.toggle("is-on", k === 5);

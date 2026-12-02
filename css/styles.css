@@ -1019,3 +1019,4 @@ select.input {
   .walk.is-live .walk__links span { display: none; }
 }
 .walk:not(.is-live) .walk__hot { display: none; }
+@media (min-width: 901px) { .walk.is-live .walk__stops.is-left { right: auto; left: max(var(--gutter), calc((100vw - var(--max)) / 2)); } }
