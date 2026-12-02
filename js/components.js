@@ -87,11 +87,11 @@
           <div class="container site-footer__top">
             <div>
               <a class="brand" href="index.html" aria-label="${esc(b.name)}, home">${brandMarkup(true)}</a>
-              <p class="site-footer__blurb">${esc(b.tagline)}${b.city ? ` Based in ${esc(b.city)}, ${esc(b.stateLong)}.` : ""}</p>
+              <p class="site-footer__blurb">${esc(b.tagline)}${b.city ? ` Based in ${esc(b.city)}, ${esc(b.state)}, serving ${esc(b.serviceArea || b.stateLong)}.` : ""}</p>
             </div>
             <div>
               <h2>Site</h2>
-              <ul><li><a href="index.html">Home</a></li>${site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}<li><a href="privacy.html">Privacy policy</a></li></ul>
+              <ul><li><a href="index.html">Home</a></li>${site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}<li><a href="web-design-tri-cities.html">Web design in the Tri-Cities</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
             </div>
             <div>
               <h2>Contact</h2>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hqagencys.com/sitemap.xml

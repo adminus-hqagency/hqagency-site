@@ -11,10 +11,11 @@ window.SITE = {
     name: "HQ Agency",
     wordmark: ["HQ", "Agency"],
     tagline: "New websites, refreshes and AI help bots for small businesses.",
-    city: "",            // e.g. "Kennewick"
-    state: "",           // e.g. "WA"
-    stateLong: "",
-    region: "",          // e.g. "Tri-Cities"
+    city: "Kennewick",
+    state: "WA",
+    stateLong: "Washington",
+    region: "Tri-Cities",
+    serviceArea: "the Tri-Cities and all of Washington",
     phoneDisplay: "",    // e.g. "(509) 555-0100"
     phoneHref: "",       // e.g. "+15095550100"
     email: "admin@hqagencys.com",   // public contact, also used for privacy requests (privacy.html)
@@ -23,8 +24,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261202f",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261202f",
+    src: "assets/brand/hq-logo-black.svg?v=20261202g",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261202g",
     alt: "HQ Agency",
     height: 34,
   },
