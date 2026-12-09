@@ -31,6 +31,7 @@
   --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Familjen Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans); /* HQ uses no mono face */
+  --font-num: var(--font-sans);  /* prices and figures: plainer digits than Syne */
 
   /* Layout */
   --max: 1320px;
@@ -1257,4 +1258,11 @@ select.input {
 .pb-sum--more { margin-top: 0.25rem; }
 @media (min-width: 961px) {
   .pb-summary__inner { max-height: calc(100vh - var(--header-h) - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+
+/* Numbers: prices and figures use the body face, whose digits read more easily than Syne's */
+.tier__amount, .price-mini__price, .addon__price strong, .bot-feature__price strong,
+.pb-card__big, .pb-callout__price, .pb-sum__totals strong, .pb-bar__totals strong, .facts dd, .num {
+  font-family: var(--font-num); font-weight: 700; letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
