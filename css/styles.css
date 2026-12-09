@@ -1266,3 +1266,10 @@ select.input {
   font-family: var(--font-num); font-weight: 700; letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+/* Second live site: image on the right on wide screens */
+.live-feature + .live-feature { margin-top: var(--section); padding-top: var(--section); border-top: 1px solid var(--line-ink); }
+@media (min-width: 901px) {
+  .live-feature--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .live-feature--flip .live-feature__card { order: 2; }
+}

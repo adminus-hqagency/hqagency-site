@@ -24,8 +24,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261209a",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261209a",
+    src: "assets/brand/hq-logo-black.svg?v=20261209b",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261209b",
     alt: "HQ Agency",
     height: 34,
   },
@@ -141,6 +141,15 @@ window.SITE = {
         { label: "Work", path: "portfolio.html", shot: "pyn-visuals-work" },
         { label: "Services", path: "services.html", shot: "pyn-visuals-services" },
         { label: "Booking", path: "contact.html", shot: "pyn-visuals-contact" },
+      ],
+    },
+    {
+      slug: "ideal-lawncare", title: "Ideal Lawncare", url: "https://ideal-lawncare.pages.dev/", domain: "ideal-lawncare.pages.dev",
+      pages: [
+        { label: "Home", path: "", shot: "ideal-lawncare" },
+        { label: "Book online", path: "book/", shot: "ideal-lawncare-book" },
+        { label: "Services", path: "services/", shot: "ideal-lawncare-services" },
+        { label: "Our work", path: "our-work/", shot: "ideal-lawncare-work" },
       ],
     },
   ],
