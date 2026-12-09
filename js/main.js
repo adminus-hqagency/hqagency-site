@@ -165,6 +165,18 @@
     a.addEventListener("click", (e) => { e.preventDefault(); if (window.HQBot && window.HQBot.open) window.HQBot.open(); });
   });
 
+  /* ---------- Form delivery: shared by the Contact page and the package builder ---------- */
+  // Sends FormData to SITE.form.endpoint (Formspree, or Netlify Forms). Throws if it isn't
+  // connected (err.code === "not-connected") or the service doesn't accept it.
+  site.sendForm = async (data) => {
+    if (!site.form || !site.form.endpoint) { const err = new Error("Form not connected"); err.code = "not-connected"; throw err; }
+    const res = site.form.endpoint === "netlify"
+      ? await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })
+      : await fetch(site.form.endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error(`Form service returned ${res.status}`);
+    return res;
+  };
+
   /* ---------- Contact form ---------- */
   const form = document.querySelector("[data-contact-form]");
   if (form) {
@@ -212,11 +224,7 @@
       const btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
       try {
-        const data = new FormData(form);
-        const res = site.form.endpoint === "netlify"
-          ? await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })
-          : await fetch(site.form.endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error();
+        await site.sendForm(new FormData(form));
         form.hidden = true;
         result.hidden = false;
         result.innerHTML = `<h2 class="display">Message sent</h2><p>Thanks. We'll reply by email soon. Sending a message doesn't commit you to anything.</p>`;

@@ -26,6 +26,17 @@ Messages go to **Formspree** (`form.endpoint` in `js/config.js`, and the form's 
 
 To switch to Netlify Forms, set `form.endpoint` to `"netlify"` and add `data-netlify="true"` plus a hidden `form-name` field to the form. With `""`, the form tells visitors plainly that nothing was sent.
 
+## Package builder (build-your-package.html)
+
+- Package, refresh and AI help bot prices come from `pricing` in `js/config.js` (same as the Pricing page).
+- Add-on prices shown on the page live in `approvedPrices` in `js/package-pricing.js`. It is empty on purpose:
+  until a price is added there, that option shows "Priced in your quote" and stays out of the totals.
+  The file is public, so only add prices HQ has approved.
+- Draft prices and the pricing tests are in `../package-builder-private/` (outside this repo). Run
+  `node --test package-builder-private/` from the `hq-agency` folder after any pricing change.
+- Requests go through the same Formspree form as the Contact page (`site.sendForm` in `js/main.js`).
+  Nothing on the page takes payment.
+
 ## Cache busting
 
 Pages load CSS, JS and icons with `?v=YYYYMMDD`. After changing any of those files, update the date in all five pages (and the logo/icon paths in `js/config.js` and `js/help-bot.js`) so visitors' browsers fetch the new versions.
