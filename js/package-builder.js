@@ -23,10 +23,10 @@
   /* ---------- state ---------- */
   const params = new URLSearchParams(location.search);
   let state = { type: "new", tier: "growth", add: {}, qty: {}, booking: { level: "none", maintain: false }, complexInteractive: false };
-  let details = { provider: "", providerData: "" };
+  let details = { provider: "", providerData: "", tax: { on: false, zip: "", addr: "" } };
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE) || "null");
-    if (saved && saved.state) { state = { ...state, ...saved.state }; details = { ...details, ...saved.details }; }
+    if (saved && saved.state) { state = { ...state, ...saved.state }; details = { ...details, ...saved.details, tax: { ...details.tax, ...(saved.details && saved.details.tax) } }; }
   } catch {}
   if (params.get("type")) state.type = params.get("type");
   if (params.get("tier")) state.tier = params.get("tier");
@@ -261,8 +261,6 @@
   function summaryHTML(e, full) {
     const line = (label, setup, monthly) => `<li><span>${esc(label)}</span><span>${[setup ? money(setup) : "", monthly ? `${money(monthly)}/mo` : ""].filter(Boolean).join(" + ") || "Included"}</span></li>`;
     const rangeLine = (r) => `<li><span>${esc(r.label)}</span><span>${range(r.setupLo, r.setupHi)}${r.monthlyHi ? ` + ${range(r.monthlyLo, r.monthlyHi)}/mo` : ""}</span></li>`;
-    const sep = cfg.separateFees.slice();
-    if (e.needsProvider) sep.push(`${details.provider.trim() || "Your booking provider"}'s subscription and usage fees`);
     return `
       <div class="pb-sum">
         <p class="pb-sum__pkg"><span>${esc(e.pkg.label)}</span><span>${money(e.pkg.setup)} + ${money(e.pkg.monthly)}/mo</span></p>
@@ -276,22 +274,117 @@
           <div><span class="pb-sum__tl">${e.isExact ? "Setup, one time" : e.ranges.length ? "Estimated setup" : "Setup so far"}</span><strong>${amount(e.total.setupLo, e.total.setupHi)}</strong></div>
           <div><span class="pb-sum__tl">${e.isExact ? "Monthly" : e.total.monthlyLo !== e.total.monthlyHi ? "Estimated monthly" : "Monthly so far"}</span><strong>${amount(e.total.monthlyLo, e.total.monthlyHi, "/mo")}</strong></div>
         </div>
+        ${taxHTML(e)}
+      ${full ? "" : `</div>`}`;
+  }
+
+  function summaryMoreHTML(e, full) {
+    const sep = cfg.separateFees.slice();
+    if (e.needsProvider) sep.push(`${details.provider.trim() || "Your booking provider"}'s subscription and usage fees`);
+    return `${full ? "" : `<div class="pb-sum pb-sum--more">`}
         ${e.isExact ? "" : `<p class="pb-sum__fine">${e.ranges.length ? `Fixed-price items come to ${money(e.fixed.setup)} + ${money(e.fixed.monthly)}/mo. Ranges are firmed up in your written quote. ` : ""}${e.quoted.length || e.custom.length ? "Items marked Quote or Custom quote aren't in these totals; we price them in your written quote." : ""}</p>`}
         ${upgradeHint(e)}
         <p class="pb-sum__fine"><strong>Separate:</strong> ${sep.map(esc).join("; ")}. Paid to those companies, not to us.</p>
-        <p class="pb-sum__fine">Monthly plans run for at least ${cfg.minimumMonths} months, then month to month. ${esc(cfg.taxNote)}</p>
+        <p class="pb-sum__fine">Monthly plans run for at least ${cfg.minimumMonths} months, then month to month.${full ? ` ${esc(cfg.taxNote)}` : ""}</p>
         ${full ? `<p class="pb-sum__edit"><button type="button" class="pb-linkbtn" data-goto="1">Change package</button>${state.type === "bot" ? "" : `<button type="button" class="pb-linkbtn" data-goto="2">Change options</button>`}</p>` : ""}
       </div>`;
   }
+
+  /* ---------- sales tax (optional estimate) ---------- */
+  const taxReady = () => details.tax.on && details.tax.rate;
+  const taxDetails = () => ({ ...details, tax: taxReady() ? { ...details.tax, city: "" } : null });
+  const title = (s) => String(s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+  const range2 = (lo, hi, suffix = "") => `${P.range2(lo, hi)}${suffix}`;
+
+  function taxHTML(e) {
+    const t = details.tax;
+    const tx = taxReady() ? P.withTax(e, t.rate) : null;
+    if (!tx) return `<p class="pb-sum__plus-tax">Plus sales tax</p>`;
+    const where = `${P.pct(tx.rate)}${t.name ? `, ${esc(title(t.name))}` : ""}`;
+    const soFar = e.isExact ? "" : " so far";
+    return `
+        <div class="pb-sum__tax">
+          <p class="pb-sum__h">Estimated sales tax <span>${where}</span></p>
+          <ul class="pb-sum__lines pb-sum__lines--est">
+            <li><span>Tax on setup</span><span>${range2(tx.setupTaxLo, tx.setupTaxHi)}</span></li>
+            <li><span>Tax on monthly</span><span>${range2(tx.monthlyTaxLo, tx.monthlyTaxHi, "/mo")}</span></li>
+          </ul>
+          <div class="pb-sum__totals is-range pb-sum__totals--tax">
+            <div><span class="pb-sum__tl">Setup with tax${soFar}</span><strong>${range2(tx.setupLo, tx.setupHi)}</strong></div>
+            <div><span class="pb-sum__tl">Monthly with tax${soFar}</span><strong>${range2(tx.monthlyLo, tx.monthlyHi, "/mo")}</strong></div>
+          </div>
+          <p class="pb-sum__fine">${t.zipOnly ? "Estimated from your ZIP code alone. The rate inside city limits is often higher, so add your street address for the exact rate." : "An estimate for that address."} Your invoice has the final tax.</p>
+        </div>`;
+  }
+
+  const taxOn = $("#pb-tax-on"), taxFields = $("#pb-tax-fields"), taxZip = $("#pb-tax-zip"), taxAddr = $("#pb-tax-addr"), taxStatus = $("#pb-tax-status");
+  let taxReq = 0, taxTimer = null;
+  function setTaxStatus(msg, bad = false) { taxStatus.textContent = msg; taxStatus.classList.toggle("is-error", bad); taxZip.setAttribute("aria-invalid", String(bad)); }
+  function clearRate() { Object.assign(details.tax, { rate: null, name: "", locationCode: "", period: "", zipOnly: false }); }
+
+  async function lookupTax() {
+    const t = details.tax;
+    const zip = t.zip.trim();
+    clearRate();
+    if (!/^\d{5}(-?\d{4})?$/.test(zip)) { setTaxStatus(zip ? "Enter a 5-digit ZIP code." : "Enter your business ZIP code to see the tax.", !!zip); renderSummary(); return; }
+    const id = ++taxReq;
+    setTaxStatus("Looking up the rate…");
+    const url = new URL(cfg.tax.lookupUrl);
+    url.search = new URLSearchParams({ output: "xml", addr: t.addr.trim(), city: "", zip: zip.replace("-", "") }).toString();
+    const ctrl = new AbortController();
+    const kill = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, referrerPolicy: "no-referrer", credentials: "omit" });
+      if (!res.ok) throw new Error(String(res.status));
+      const r = P.parseRateXml(new DOMParser().parseFromString(await res.text(), "text/xml"));
+      if (id !== taxReq) return;
+      if (!r.ok || !P.withTax(est(), r.rate)) {
+        setTaxStatus("We couldn't find that ZIP code in Washington. Outside Washington? We'll confirm on your quote whether any sales tax applies.", true);
+      } else {
+        Object.assign(t, { rate: r.rate, name: r.name, locationCode: r.locationCode, period: r.period, zipOnly: r.zipOnly || !t.addr.trim() });
+        setTaxStatus(`${P.pct(r.rate)} sales tax${r.name ? ` in ${title(r.name)}` : ""}${t.zipOnly ? " (from your ZIP code)" : ""}.`);
+      }
+    } catch {
+      if (id !== taxReq) return;
+      setTaxStatus("The tax rate lookup isn't answering right now. Your quote will include the tax.", true);
+    } finally { clearTimeout(kill); }
+    renderSummary();
+  }
+
+  function syncTaxUI() {
+    taxOn.checked = !!details.tax.on;
+    taxFields.hidden = !details.tax.on;
+    taxZip.value = details.tax.zip || "";
+    taxAddr.value = details.tax.addr || "";
+  }
+  taxOn.addEventListener("change", () => {
+    details.tax.on = taxOn.checked;
+    taxFields.hidden = !taxOn.checked;
+    if (taxOn.checked) { if (!details.tax.rate) lookupTax(); taxZip.focus(); }
+    renderSummary();
+  });
+  taxZip.addEventListener("input", () => {
+    details.tax.zip = taxZip.value;
+    clearTimeout(taxTimer);
+    if (/^\d{5}$/.test(taxZip.value.trim()) || /^\d{5}-?\d{4}$/.test(taxZip.value.trim())) taxTimer = setTimeout(lookupTax, 250);
+    else { clearRate(); setTaxStatus(""); taxZip.setAttribute("aria-invalid", "false"); renderSummary(); }
+  });
+  taxZip.addEventListener("change", () => { clearTimeout(taxTimer); lookupTax(); });
+  taxAddr.addEventListener("change", () => { details.tax.addr = taxAddr.value; if (details.tax.zip) lookupTax(); else save(); });
+  taxAddr.addEventListener("input", () => { details.tax.addr = taxAddr.value; });
 
   function renderSummary() {
     const e = est();
     const open = $(".pb-summary .pb-sum__incl");
     $("[data-pb-summary]").innerHTML = summaryHTML(e, false);
+    $("[data-pb-summary-more]").innerHTML = summaryMoreHTML(e, false);
     if (open && open.open) $(".pb-summary .pb-sum__incl").open = true;
-    $("[data-pb-bar-totals]").innerHTML = `<span>${e.isExact ? "Setup" : "Setup so far"} <strong>${amount(e.total.setupLo, e.total.setupHi)}</strong></span><span>Monthly <strong>${amount(e.total.monthlyLo, e.total.monthlyHi, "/mo")}</strong>${e.isExact ? "" : " (est.)"}</span>`;
-    if (step === 3) $("[data-pb-review]").innerHTML = summaryHTML(e, true);
-    if (step === 4) $("[data-pb-preview]").textContent = P.summaryText(e, details);
+    const tx = taxReady() ? P.withTax(e, details.tax.rate) : null;
+    $("[data-pb-bar-totals]").innerHTML = tx
+      ? `<span>${e.isExact ? "Setup" : "Setup so far"} <strong>${range2(tx.setupLo, tx.setupHi)}</strong></span><span>Monthly <strong>${range2(tx.monthlyLo, tx.monthlyHi, "/mo")}</strong> incl. est. tax</span>`
+      : `<span>${e.isExact ? "Setup" : "Setup so far"} <strong>${amount(e.total.setupLo, e.total.setupHi)}</strong></span><span>Monthly <strong>${amount(e.total.monthlyLo, e.total.monthlyHi, "/mo")}</strong> + tax</span>`;
+    if (step === 3) $("[data-pb-review]").innerHTML = summaryHTML(e, true) + summaryMoreHTML(e, true);
+    if (step === 4) $("[data-pb-preview]").textContent = P.summaryText(e, taxDetails());
     save();
   }
 
@@ -419,7 +512,7 @@
     const errBox = $("[data-pb-error]");
     errBox.hidden = true;
     const e = est();
-    const text = P.summaryText(e, details);
+    const text = P.summaryText(e, taxDetails());
     const data = new FormData(form);
     ["pb-type", "pb-tier", "pb-booking"].forEach((k) => data.delete(k)); // builder controls, sent below in words
     const business = data.get("business");
@@ -434,6 +527,10 @@
     data.set("to_price_in_quote", [...e.quoted, ...e.custom].map((x) => x.label).join("; ") || "Nothing");
     data.set("needs_scope_review", e.needsScope ? "Yes" : "No");
     if (e.needsProvider) { data.set("provider", details.provider.trim()); data.set("provider_data", details.providerData.trim()); }
+    const tx = taxReady() ? P.withTax(e, details.tax.rate) : null;
+    data.set("sales_tax", tx
+      ? `Estimated ${P.pct(tx.rate)} (${title(details.tax.name)}, ZIP ${details.tax.zip.trim()}${details.tax.zipOnly ? ", ZIP only" : ""}): setup with tax ${P.range2(tx.setupLo, tx.setupHi)}, monthly with tax ${P.range2(tx.monthlyLo, tx.monthlyHi)}/month`
+      : "Not estimated. Prices sent are before sales tax.");
     data.set("estimate_summary", text);
 
     const btn = $("[data-pb-submit]");
@@ -468,5 +565,7 @@
   }
 
   renderStep1();
+  syncTaxUI();
   go(1, false);
+  if (details.tax.on && details.tax.zip) lookupTax(); // saved from earlier in this visit: refresh the rate
 })();

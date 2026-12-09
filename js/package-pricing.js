@@ -95,7 +95,13 @@
     },
 
     separateFees: ["Domain registration and renewals", "Paid third-party tools, such as business email"],
-    taxNote: "Taxes, if applicable, are calculated on the final invoice.",
+    taxNote: "Prices don't include sales tax. Any sales tax is added on your invoice.",
+    // Estimated sales tax (optional, shown when the visitor switches it on). The rate is looked up
+    // live from the Washington Department of Revenue by business address; nothing here is a rate.
+    tax: {
+      lookupUrl: "https://webgis.dor.wa.gov/webapi/AddressRates.aspx",
+      maxRate: 0.2, // sanity check on what comes back
+    },
   };
 
   /* ---------- helpers ---------- */
@@ -105,6 +111,10 @@
   };
   const money = (n) => "$" + Number(n).toLocaleString("en-US");
   const range = (lo, hi) => (lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`);
+  const cents = (n) => Math.round(Number((n * 100).toFixed(6))) / 100; // toFixed strips float noise so 20.025 rounds to 20.03
+  const money2 = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const range2 = (lo, hi) => (lo === hi ? money2(lo) : `${money2(lo)}–${money2(hi)}`);
+  const pct = (r) => `${(Math.round(r * 10000) / 100).toString()}%`;
   const sitePricing = () => (root.SITE && root.SITE.pricing) || null;
 
   /** Packages, refresh and bot prices, read from SITE.pricing (js/config.js). */
@@ -267,6 +277,46 @@
     };
   }
 
+  /**
+   * Estimated sales tax on everything priced so far (exact items and ranges).
+   * rate: a decimal such as 0.088. Returns null for a missing or unbelievable rate.
+   * Items still to be priced in the quote are not taxed here; the invoice is final.
+   */
+  function withTax(est, rate, cfg = HQ_PACKAGE_PRICING) {
+    if (rate === null || rate === undefined || rate === "") return null;
+    const r = Number(rate);
+    if (!Number.isFinite(r) || r < 0 || r >= cfg.tax.maxRate) return null;
+    const t = est.total;
+    const tax = (n) => cents(n * r);
+    const out = {
+      rate: r,
+      setupTaxLo: tax(t.setupLo), setupTaxHi: tax(t.setupHi),
+      monthlyTaxLo: tax(t.monthlyLo), monthlyTaxHi: tax(t.monthlyHi),
+    };
+    out.setupLo = cents(t.setupLo + out.setupTaxLo); out.setupHi = cents(t.setupHi + out.setupTaxHi);
+    out.monthlyLo = cents(t.monthlyLo + out.monthlyTaxLo); out.monthlyHi = cents(t.monthlyHi + out.monthlyTaxHi);
+    return out;
+  }
+
+  /** Read the Washington DOR rate lookup's XML reply into a plain object. */
+  function parseRateXml(doc) {
+    const r = doc && doc.querySelector && doc.querySelector("response");
+    if (!r) return { ok: false, code: -1 };
+    const code = Number(r.getAttribute("code"));
+    const rate = parseFloat(r.getAttribute("rate"));
+    const named = doc.querySelector("rate");
+    const line = doc.querySelector("addressline");
+    const ok = code >= 0 && code <= 5 && Number.isFinite(rate) && rate > 0;
+    return {
+      ok, code, rate,
+      exact: code === 0,
+      zipOnly: code === 5,
+      name: named ? named.getAttribute("name") : "",
+      locationCode: r.getAttribute("loccode") || "",
+      period: line ? line.getAttribute("period") : "",
+    };
+  }
+
   /** Readable summary for the lead email (and the review step). */
   function summaryText(est, details, opts = {}) {
     const cfg = opts.config || HQ_PACKAGE_PRICING;
@@ -301,11 +351,21 @@
       out.push("Provider subscription and usage fees are paid to the provider and are separate from HQ Agency's fees.");
       if (est.apiDependent) out.push(`Depends on ${d.provider || "the provider"} and the client's plan supporting this connection. HQ checks before quoting.`);
     }
+    const tx = d.tax && d.tax.rate ? withTax(est, d.tax.rate, cfg) : null;
+    if (tx) {
+      const where = [d.tax.name ? d.tax.name.replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase()) : "", d.tax.locationCode ? `location code ${d.tax.locationCode}` : "", d.tax.period].filter(Boolean).join(", ");
+      out.push("", `ESTIMATED SALES TAX at ${pct(tx.rate)} (${where}${d.tax.zipOnly ? "; matched by ZIP only, check the address" : ""}):`);
+      out.push(`- On setup: ${range2(tx.setupTaxLo, tx.setupTaxHi)}. Setup with tax: ${range2(tx.setupLo, tx.setupHi)}`);
+      out.push(`- On monthly: ${range2(tx.monthlyTaxLo, tx.monthlyTaxHi)}/month. Monthly with tax: ${range2(tx.monthlyLo, tx.monthlyHi)}/month`);
+      if (d.tax.zip) out.push(`- Tax address given: ${[d.tax.city, d.tax.zip].filter(Boolean).join(" ")}`);
+    } else {
+      out.push("", "SALES TAX: not estimated by the visitor.");
+    }
     out.push("", `Monthly plans run at least ${cfg.minimumMonths} months, then month to month. Third-party fees are separate. ${cfg.taxNote}`);
     return out.join("\n");
   }
 
-  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, summaryText, money, range };
+  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, withTax, parseRateXml, summaryText, money, range, money2, range2, pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.HQPackage = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

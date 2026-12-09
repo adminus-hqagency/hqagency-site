@@ -46,3 +46,10 @@ Pages load CSS, JS and icons with `?v=YYYYMMDD`. After changing any of those fil
 Netlify: drag this `site` folder onto your site's **Deploys** page. GitHub Pages: Settings → Pages → `main` / root.
 
 See `OWNER-CHECKLIST.md` for what still needs real details.
+
+### Sales tax in the package builder
+- Every price is before sales tax, and the page says so next to the totals, in the intro and on the Pricing page.
+- Visitors can switch on "Show estimated sales tax". Their browser then asks the Washington Department of Revenue rate lookup
+  (`webgis.dor.wa.gov/webapi/AddressRates.aspx`, free and needs no key) for the rate at their ZIP code, or their street + ZIP for an exact rate.
+  The tax is added to the totals and sent with the request (`sales_tax` field and the summary). The invoice has the final tax.
+- Visitor location isn't used, because sales tax follows the customer's business address, not where they're browsing from.

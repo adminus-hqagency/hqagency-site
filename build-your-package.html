@@ -6,9 +6,9 @@
   <title>Build Your Website Package | HQ Agency, Kennewick WA</title>
   <meta name="description" content="Build your own HQ Agency website package: pick a package, add features and booking connections, see your setup and monthly estimate, and request a written quote." />
   <meta name="theme-color" content="#f4f4f2" />
-  <link rel="icon" href="favicon.svg?v=20261208c" type="image/svg+xml" />
-  <link rel="icon" href="assets/brand/favicon-32.png?v=20261208c" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261208c" />
+  <link rel="icon" href="favicon.svg?v=20261208d" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png?v=20261208d" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261208d" />
   <link rel="canonical" href="https://hqagencys.com/build-your-package.html" />
   <meta property="og:site_name" content="HQ Agency" />
   <meta property="og:type" content="website" />
@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261208c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261208d" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="js/config.js?v=20261208c" defer></script>
-  <script src="js/components.js?v=20261208c" defer></script>
-  <script src="js/main.js?v=20261208c" defer></script>
-  <script src="js/package-pricing.js?v=20261208c" defer></script>
-  <script src="js/package-builder.js?v=20261208c" defer></script>
+  <script src="js/config.js?v=20261208d" defer></script>
+  <script src="js/components.js?v=20261208d" defer></script>
+  <script src="js/main.js?v=20261208d" defer></script>
+  <script src="js/package-pricing.js?v=20261208d" defer></script>
+  <script src="js/package-builder.js?v=20261208d" defer></script>
   <script src="https://hq-help-bot.hq-help-bot.workers.dev/widget.js" defer></script>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -41,7 +41,7 @@
       <p class="eyebrow">Build your package</p>
       <div class="page-intro__row">
         <h1 class="display">Build your package.</h1>
-        <p class="lede">Pick a package, add what you need and see your estimate update as you go. Send it to us and we reply with a written quote. Nothing here charges you or commits you to anything.</p>
+        <p class="lede">Pick a package, add what you need and see your estimate update as you go. Send it to us and we reply with a written quote. Nothing here charges you or commits you to anything. Prices don't include sales tax.</p>
       </div>
     </header>
 
@@ -153,6 +153,27 @@
           <div class="pb-summary__inner">
             <h2 class="pb-summary__title" id="pb-sum-title">Your estimate</h2>
             <div data-pb-summary aria-live="polite"></div>
+            <div class="pb-tax">
+              <p class="pb-tax__note"><strong>Prices don't include sales tax.</strong> Washington sales tax is added on your invoice.</p>
+              <label class="pb-switch" for="pb-tax-on">
+                <input type="checkbox" role="switch" id="pb-tax-on" aria-controls="pb-tax-fields" />
+                <span class="pb-switch__track" aria-hidden="true"></span>
+                <span>Show estimated sales tax</span>
+              </label>
+              <div class="pb-tax__fields" id="pb-tax-fields" hidden>
+                <div class="pb-tax__field">
+                  <label for="pb-tax-zip">Business ZIP code</label>
+                  <input id="pb-tax-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="99336" aria-describedby="pb-tax-status" />
+                </div>
+                <div class="pb-tax__field">
+                  <label for="pb-tax-addr">Street address <span>optional, for an exact rate</span></label>
+                  <input id="pb-tax-addr" autocomplete="address-line1" placeholder="123 Main St" aria-describedby="pb-tax-status" />
+                </div>
+                <p class="pb-tax__status" id="pb-tax-status" aria-live="polite"></p>
+                <p class="pb-tax__fine">Rate from the Washington Department of Revenue. We send it your ZIP and street, nothing else. Your invoice has the final tax.</p>
+              </div>
+            </div>
+            <div data-pb-summary-more></div>
           </div>
         </aside>
       </div>
