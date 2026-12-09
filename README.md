@@ -29,10 +29,10 @@ To switch to Netlify Forms, set `form.endpoint` to `"netlify"` and add `data-net
 ## Package builder (build-your-package.html)
 
 - Package, refresh and AI help bot prices come from `pricing` in `js/config.js` (same as the Pricing page).
-- Add-on prices shown on the page live in `approvedPrices` in `js/package-pricing.js`. It is empty on purpose:
-  until a price is added there, that option shows "Priced in your quote" and stays out of the totals.
-  The file is public, so only add prices HQ has approved.
-- Draft prices and the pricing tests are in `../package-builder-private/` (outside this repo). Run
+- Add-on prices shown on the page live in `approvedPrices` in `js/package-pricing.js`. Remove an entry
+  and that option shows "Priced in your quote" and stays out of the totals instead.
+  The file is public, so only list prices HQ has approved.
+- The pricing tests are in `../package-builder-private/` (outside this repo). Run
   `node --test package-builder-private/` from the `hq-agency` folder after any pricing change.
 - Requests go through the same Formspree form as the Contact page (`site.sendForm` in `js/main.js`).
   Nothing on the page takes payment.

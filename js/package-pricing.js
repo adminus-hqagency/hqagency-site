@@ -18,7 +18,7 @@
      "booking:hosted": { setupRange: [500, 900], optionalMonthlyRange: [25, 50] },
      "booking:sync": { startsAt: { setup: 3000, monthly: 150 } },
      interactive: { setupRange: [350, 900] },          // per feature
-   This file is public: never put draft prices, splits, reserves or
+   This file is public: never put unapproved prices, splits, reserves or
    margins in it. Calculations: HQPackage.estimate(). The tests live
    outside the published site (../package-builder-private/).
    ========================================================================= */
@@ -42,8 +42,25 @@
       pro: { pages: 10, editMinutes: 60, interactiveIncluded: 1 },
     },
 
-    // Approved add-on prices for the public page. AI help bot: from SITE.pricing.aiAddon.
-    approvedPrices: {},
+    // Approved add-on prices for the public page (approved Dec 8, 2026). Remove an entry
+    // to show "Priced in your quote" instead. AI help bot: from SITE.pricing.aiAddon.
+    approvedPrices: {
+      extraPages: { setup: 175 },                 // per page
+      copywriting: { setup: 150 },                // per standard page
+      gallery: { setup: 200 },                    // Launch only; included in Growth and Pro + AI
+      basicBrandKit: { setup: 250 },              // Launch only
+      fullBrandKit: { setup: 600 },               // Launch (plus the basic kit) or Growth
+      localSeo: { setup: 250 },                   // Launch only
+      analytics: { setup: 100 },                  // Launch only
+      extraEditTime: { monthly: 75 },             // per extra 30 minutes a month
+      interactive: { setupRange: [350, 900] },    // per feature, no outside data
+      "booking:link": { setup: 100 },             // Launch only
+      "booking:widget": { setup: 300, optionalMonthly: 25 },
+      "booking:hosted": { setupRange: [500, 900], optionalMonthlyRange: [25, 50] },
+      "booking:leads": { setupRange: [750, 1500], monthlyRange: [50, 100] },
+      "booking:api": { setupRange: [1500, 2500], monthlyRange: [100, 150] },
+      "booking:sync": { startsAt: { setup: 3000, monthly: 150 } },
+    },
 
     options: {
       extraPages:    { kind: "qty", label: "Extra standard pages", unit: "page", max: 20 },

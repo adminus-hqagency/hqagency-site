@@ -1204,7 +1204,7 @@ select.input {
 .pb-bar { display: none; }
 @media (max-width: 960px) {
   .pb-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: flex-start; gap: 1.5rem; /* left-aligned: the help bot button sits on the right */
     padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: var(--ink); color: var(--on-ink);
     border-top: 3px solid var(--accent); transition: transform 0.25s var(--ease);
     padding-right: calc(var(--gutter) + 76px); /* room for the help bot button */
