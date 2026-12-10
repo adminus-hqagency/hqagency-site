@@ -6,9 +6,9 @@
   <title>Web Design Portfolio | HQ Agency, Kennewick WA</title>
   <meta name="description" content="Websites by HQ Agency in Kennewick, WA: preview the live Pyn Visuals and Ideal Lawncare sites, and browse eight concept sites in different styles." />
   <meta name="theme-color" content="#f4f4f2" />
-  <link rel="icon" href="favicon.svg?v=20261209b" type="image/svg+xml" />
-  <link rel="icon" href="assets/brand/favicon-32.png?v=20261209b" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261209b" />
+  <link rel="icon" href="favicon.svg?v=20261209c" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png?v=20261209c" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261209c" />
   <link rel="canonical" href="https://hqagencys.com/work.html" />
   <meta property="og:site_name" content="HQ Agency" />
   <meta property="og:type" content="website" />
@@ -23,11 +23,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209c" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="js/config.js?v=20261209b" defer></script>
-  <script src="js/components.js?v=20261209b" defer></script>
-  <script src="js/main.js?v=20261209b" defer></script>
+  <script src="js/config.js?v=20261209c" defer></script>
+  <script src="js/components.js?v=20261209c" defer></script>
+  <script src="js/main.js?v=20261209c" defer></script>
   <script src="https://hq-help-bot.hq-help-bot.workers.dev/widget.js" defer></script>
   <script src="https://hq-site-stats.hq-help-bot.workers.dev/t.js" data-site="hq-agency" defer></script>
 </head>
@@ -38,13 +38,16 @@
     <header class="container page-intro">
       <p class="eyebrow">Our work</p>
       <div class="page-intro__row">
-        <h1 class="display">Sites you can click around in.</h1>
+        <h1 class="display">Websites we designed and built</h1>
         <p class="lede">Start with the live websites we made, then browse eight concept sites in different styles. Everything here opens on your laptop or your phone.</p>
       </div>
     </header>
 
     <!-- LIVE WEBSITES: each opens its preview page -->
-    <section class="section dark" id="live" aria-label="Live websites">
+    <section class="section dark" id="live" aria-labelledby="live-title">
+      <div class="container section-head section-head--solo">
+        <h2 class="display h2" id="live-title">Live client websites</h2>
+      </div>
       <div class="container live-feature">
         <a class="work-card live-feature__card" href="pyn-visuals.html" aria-label="Preview the Pyn Visuals website">
           <div class="work-card__frame">
@@ -54,8 +57,7 @@
           </div>
         </a>
         <div class="live-feature__text">
-          <p class="eyebrow">Live website</p>
-          <h2 class="display h2" id="live-title">Pyn Visuals</h2>
+          <h3 class="display h3 live-feature__title">Pyn Visuals</h3>
           <p class="lede">A sports photo and video business in Kennewick, WA. Dark, cinematic and built around the photos, with a portfolio you can filter and a booking form.</p>
           <div class="live-feature__actions">
             <a class="btn" href="pyn-visuals.html">Preview the site</a>
@@ -72,8 +74,7 @@
           </div>
         </a>
         <div class="live-feature__text">
-          <p class="eyebrow">Live website</p>
-          <h2 class="display h2" id="live-title-2">Ideal Lawncare</h2>
+          <h3 class="display h3 live-feature__title">Ideal Lawncare</h3>
           <p class="lede">A lawn care company serving Kennewick, Pasco and Richland. Customers see a price from their lawn size and book a time online, and an AI help bot answers questions.</p>
           <div class="live-feature__actions">
             <a class="btn" href="ideal-lawncare.html">Preview the site</a>
@@ -87,10 +88,9 @@
     <section class="container section" id="concepts" aria-labelledby="gallery-title">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Concept sites</p>
-          <h2 class="display h2" id="gallery-title">Eight businesses.<br />Eight looks.</h2>
+          <h2 class="display h2" id="gallery-title">Concept sites in eight styles</h2>
         </div>
-        <p class="lede">Designed for made-up businesses, each in its own style.</p>
+        <p class="lede">Each was made for a fictional business to show range, with its own type, colors, layout and one working feature such as a menu, a price estimator or a trip finder.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter the examples by kind of business" data-filters></div>
       <div class="work-grid" data-work-grid></div>
@@ -100,13 +100,11 @@
     <!-- CTA BAND (pattern 13) -->
     <section class="dark cta" aria-labelledby="cta-title">
       <div class="container">
-        <p class="eyebrow">Start a project</p>
-        <h2 class="display h2 cta__title" id="cta-title" style="margin-top:1rem">See a look you like? <span class="hl">Let's talk.</span></h2>
+        <h2 class="display h2 cta__title" id="cta-title">Any of these looks, <span class="hl">made for your business</span></h2>
         <div class="cta__row">
           <a class="btn" href="contact.html">Start a project</a>
           <div class="cta__contact">
-            <a data-link="email" href="#">Email</a>
-            <a data-link="phone" href="#">Call</a>
+            <a data-link="email" data-keep-text="1" href="mailto:admin@hqagencys.com">Email us</a>
           </div>
         </div>
       </div>

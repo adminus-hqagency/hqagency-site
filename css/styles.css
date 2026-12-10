@@ -109,7 +109,7 @@ ul { margin: 0; padding: 0; }
   font-size: clamp(1.45rem, 2.7vw, 2.35rem); font-weight: 500; line-height: 1.28;
   letter-spacing: -0.012em; max-width: 30ch;
 }
-.statement .muted { color: var(--gray-500); }
+.statement .muted { color: #4d535b; } /* 7:1 on paper */
 .muted { color: var(--gray-500); }
 .dark .muted { color: var(--on-ink-muted); }
 .mono { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em; }
@@ -1138,7 +1138,7 @@ select.input {
 .pb-qty__input { width: 3.25rem; border: 0; border-inline: 1px solid var(--line); text-align: center; font: inherit; font-weight: 700; -moz-appearance: textfield; }
 .pb-qty__input::-webkit-outer-spin-button, .pb-qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .pb-qty:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
-.pb-qty__input:focus { outline: none; }
+.pb-qty__input:focus:not(:focus-visible) { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
 
 .pb-provider { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pb-provider .pb-note { margin-top: 0; }
@@ -1273,3 +1273,29 @@ select.input {
   .live-feature--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .live-feature--flip .live-feature__card { order: 2; }
 }
+
+/* ---------- Polish pass (Dec 2026): labels, buttons, focus, hover ---------- */
+/* Headings no longer sit under a small label, so drop the gap that label needed */
+.section-head > div > .display:first-child, .section-head > .display:first-child,
+.live-feature__text > :first-child, .cta .container > .display:first-child { margin-top: 0; }
+.section-head--solo { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.live-feature__title { margin-top: 0; }
+/* Buttons that open the help bot look like the links they replaced */
+button.link-arrow { border: 0; background-color: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; padding-inline: 0; }
+h1, h2, h3, .display, .statement { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: rgba(var(--ink-rgb), 0.08); }
+.pb-qty__input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.walk__stops :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.18s var(--ease); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .work-card { transition: transform 0.3s var(--ease); }
+  a.work-card:hover { transform: translateY(-2px); }
+}
+/* A walkthrough stop shows at once when a keyboard user tabs into it (walk.js then moves the camera) */
+.walk.is-live .walk__stops > li:focus-within { opacity: 1; transform: translateY(-50%); pointer-events: auto; transition: none; z-index: 2; }
+@media (max-width: 900px) { .walk.is-live .walk__stops > li:focus-within { transform: none; } }
+.steps h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
