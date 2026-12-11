@@ -19,24 +19,26 @@ window.SITE = {
     phoneDisplay: "",    // e.g. "(509) 555-0100"
     phoneHref: "",       // e.g. "+15095550100"
     email: "admin@hqagencys.com",   // public contact, also used for privacy requests (privacy.html)
-    instagramUrl: "",
-    instagramHandle: "",
+    instagramUrl: "https://www.instagram.com/hqagencys/",
+    instagramHandle: "@hqagencys",
+    reviewUrl: "https://g.page/r/CZ8ZE80sVzPuEBM/review",
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261209c",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261209c",
+    src: "assets/brand/hq-logo-black.svg?v=20261210b",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261210b",
     alt: "HQ Agency",
     height: 34,
   },
 
   cta: { label: "Start a project", href: "contact.html" },
+  builder: { label: "Build your package", href: "build-your-package.html?start=1" },
 
+  // Left of the centred logo. Contact and the builder sit on the right (js/components.js).
   nav: [
-    { key: "work", label: "Our work", href: "work.html" },
+    { key: "work", label: "Client work", href: "client-work.html" },
     { key: "services", label: "Services", href: "services.html" },
     { key: "pricing", label: "Pricing", href: "pricing.html" },
-    { key: "contact", label: "Contact", href: "contact.html" },
   ],
 
   // Where the contact form sends messages:
@@ -56,8 +58,8 @@ window.SITE = {
       summary: "Designed and built from scratch around your business and what you want visitors to do.",
       description: "We start with a short brief about your business, your customers and the one action that matters most: call, book, visit or buy. Then we design a look from your own name, logo and trade, and build the pages: home, services, about and contact, plus anything else you need. Every site is built for phones first, with a contact form that reaches you.",
       fitFor: ["New businesses", "Businesses running on a social page alone", "Rebrands", "Sites stuck on an old template"],
-      image: "assets/work/shrub-and-steppe-desktop.jpg",
-      imageAlt: "Homepage of the Shrub & Steppe Café concept site: cream background, serif headline and an illustrated hero.",
+      image: "assets/work/ideal-lawncare-services-desktop.jpg",
+      imageAlt: "The Services page of the Ideal Lawncare website we built.",
     },
     {
       id: "website-refresh",
@@ -65,8 +67,8 @@ window.SITE = {
       summary: "Keep your content and web address. Rebuild the design, speed and phone experience.",
       description: "A refresh keeps what already works: your domain, your content and the page addresses people and search engines know. We redesign the look, speed up the pages, make it work properly on phones, and put calling, booking or contacting you one tap away. Existing booking, payment and ordering tools get linked in, not replaced.",
       fitFor: ["Sites that look dated", "Slow or clunky pages", "Sites that break on phones", "Contact details that are hard to find"],
-      image: "assets/work/wheatline-detail-desktop.jpg",
-      imageAlt: "Homepage of the Wheatline Detail Co. concept site: dark background, centered headline and a white sedan.",
+      image: "assets/work/pyn-visuals-services-desktop.jpg",
+      imageAlt: "The Services page of the Pyn Visuals website we built.",
     },
     {
       id: "ai-help-bot",
@@ -136,6 +138,7 @@ window.SITE = {
   liveSites: [
     {
       slug: "pyn-visuals", title: "Pyn Visuals", url: "https://pynvisuals.com/", domain: "pynvisuals.com",
+      trade: "Sports photo and video", where: "Kennewick, WA",
       pages: [
         { label: "Home", path: "", shot: "pyn-visuals" },
         { label: "Work", path: "portfolio.html", shot: "pyn-visuals-work" },
@@ -145,6 +148,7 @@ window.SITE = {
     },
     {
       slug: "ideal-lawncare", title: "Ideal Lawncare", url: "https://ideal-lawncare.pages.dev/", domain: "ideal-lawncare.pages.dev",
+      trade: "Lawn care", where: "Kennewick, Pasco and Richland, WA",
       pages: [
         { label: "Home", path: "", shot: "ideal-lawncare" },
         { label: "Book online", path: "book/", shot: "ideal-lawncare-book" },
@@ -153,23 +157,4 @@ window.SITE = {
       ],
     },
   ],
-
-  // Example sites. All eight are concept sites for fictional businesses.
-  workFilters: ["All", "Food & drink", "Fitness & sport", "Local services", "Studios & spaces"],
-  work: [
-    { slug: "northbound-athletics", title: "Northbound Athletics", category: "Fitness & sport", meta: "Performance gym", style: "Bold condensed type, action photos, neon accent", featured: true },
-    { slug: "shrub-and-steppe", title: "Shrub & Steppe Café", category: "Food & drink", meta: "Neighborhood café", style: "Warm serif type, illustrated hero, tabbed menu", featured: true },
-    { slug: "wheatline-detail", title: "Wheatline Detail Co.", category: "Local services", meta: "Mobile auto detailing", style: "Dark and minimal, centered hero, pricing tiers", featured: true },
-    { slug: "juniper-hollow", title: "Juniper Hollow Florals", category: "Studios & spaces", meta: "Floral studio", style: "Quiet editorial serif, seasonal guide" },
-    { slug: "fetch-and-fluff", title: "Fetch & Fluff Grooming", category: "Local services", meta: "Dog grooming salon", style: "Pastel color blocks, live price estimator" },
-    { slug: "basalt-lacrosse", title: "Basalt Lacrosse Club", category: "Fitness & sport", meta: "Youth sports club", style: "Friendly rounded cards, program finder" },
-    { slug: "hangar-nine", title: "Hangar Nine Workspace", category: "Studios & spaces", meta: "Coworking space", style: "Dark tech polish, clickable desk map" },
-    { slug: "basin-and-range", title: "Basin & Range River Co.", category: "Local services", meta: "River rafting outfitter", style: "Rugged outdoor caps, trip finder" },
-  ].map((w) => ({
-    ...w,
-    href: `examples/${w.slug}/`,
-    image: `assets/work/${w.slug}-desktop.jpg`,
-    phoneImage: `assets/work/${w.slug}-phone.jpg`,
-    alt: `Homepage of the ${w.title} concept site.`,
-  })),
 };

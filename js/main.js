@@ -1,7 +1,6 @@
 /* =========================================================================
    SHARED PAGE BEHAVIOR
-   Contact links · service rows/blocks · featured work · work grid + filters
-   · lightbox · contact form · scroll reveal
+   Contact links · service blocks · pricing · help bot buttons · contact form
    ========================================================================= */
 
 (function () {
@@ -28,142 +27,88 @@
     if (!a.dataset.keepText) a.textContent = b.instagramHandle;
   });
 
-  /* ---------- Service rows (home) ---------- */
-  const rows = document.querySelector("[data-service-rows]");
-  if (rows) {
-    rows.innerHTML = site.services.map((s, i) => `
-      <li class="service-row" data-reveal>
-        <a href="services.html#${esc(s.id)}">
-          <span class="service-row__num">${i + 1}</span>
-          <span class="h3">${esc(s.title)}</span>
-          <span class="service-row__text">${esc(s.summary)}</span>
-          <span class="service-row__arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>`).join("");
-  }
-
-  /* ---------- Service blocks (services page) ---------- */
+  /* ---------- Service blocks (services page), from SITE.services ---------- */
   const blocks = document.querySelector("[data-service-blocks]");
   if (blocks) {
-    const media = (s) => s.image
-      ? `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy" decoding="async" />`
-      : `<div class="placeholder-frame" style="aspect-ratio:4/3">Image · 4:3</div>`;
     blocks.innerHTML = site.services.map((s, i) => `
-      <article class="service-block" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-        <div class="container service-block__grid">
-          <div class="service-block__media" data-reveal>${media(s)}</div>
-          <div data-reveal>
-            <span class="service-block__num">Service ${i + 1}</span>
-            <h2 class="display h2" id="${esc(s.id)}-title" style="font-size:clamp(1.9rem,3.6vw,3rem)">${esc(s.title)}</h2>
-            <p class="service-block__summary">${esc(s.summary)}</p>
-            <p class="service-block__desc">${esc(s.description)}</p>
-            <p class="eyebrow fit-label">A good fit for</p>
-            <ul class="fit-list">${s.fitFor.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-            <div class="service-block__cta">
-              <a class="link-arrow" href="contact.html?service=${encodeURIComponent(s.title)}">Inquire about this <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
+      <section class="sec${i % 2 ? " tone" : ""}" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
+        <div class="wrap grid split${i % 2 ? " split--flip" : ""}">
+          <div class="split__text">
+            <span class="cols__num">${pad(i + 1)}</span>
+            <h2 class="display h2" id="${esc(s.id)}-title">${esc(s.title)}</h2>
+            <p class="lede" style="margin-top:1.25rem">${esc(s.summary)}</p>
+            <p style="margin-top:1rem;color:var(--gray-700)">${esc(s.description)}</p>
+            <h3 class="label" style="margin-top:1.75rem">A good fit for</h3>
+            <ul class="ticks" style="margin-top:0.85rem">${s.fitFor.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
           </div>
+          <div class="split__media"><img class="plain" src="${esc(s.image)}" alt="${esc(s.imageAlt)}" width="1440" height="900" loading="lazy" decoding="async" /></div>
         </div>
-      </article>`).join("");
+      </section>`).join("");
   }
 
-  /* ---------- Work cards: each opens the live example site ---------- */
-  const card = (w, i) => `
-    <a class="work-card" href="${esc(w.href)}" target="_blank" rel="noopener" data-index="${i}">
-      <div class="work-card__frame">
-        <div class="work-card__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="${esc(w.image)}" alt="${esc(w.alt)}" width="1440" height="900" loading="lazy" decoding="async" />
-        ${w.phoneImage ? `<img class="work-card__phone" src="${esc(w.phoneImage)}" alt="" width="780" height="1688" loading="lazy" decoding="async" />` : ""}
-      </div>
-      <div class="work-card__caption">
-        <span class="work-card__title">${esc(w.title)}<span class="visually-hidden"> (concept site, opens in a new tab)</span></span>
-        <span class="work-card__meta">${esc(w.meta)}</span>
-      </div>
-      ${w.style ? `<p class="work-card__style">${esc(w.style)}</p>` : ""}
-    </a>`;
-
-  const featured = document.querySelector("[data-featured-work]");
-  if (featured) {
-    featured.innerHTML = site.work.map((w, i) => (w.featured ? card(w, i) : "")).join("");
-  }
-
-  const grid = document.querySelector("[data-work-grid]");
-  const filters = document.querySelector("[data-filters]");
-  if (grid) {
-    grid.innerHTML = site.work.map(card).join("");
-    if (filters) {
-      const count = (f) => (f === "All" ? site.work.length : site.work.filter((w) => w.category === f).length);
-      filters.innerHTML = site.workFilters.map((f, i) =>
-        `<button class="filter" type="button" aria-pressed="${i === 0}" data-filter="${esc(f)}">${esc(f)}<span class="filter__count">${count(f)}</span></button>`
-      ).join("");
-      filters.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-filter]");
-        if (!btn) return;
-        filters.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
-        const f = btn.dataset.filter;
-        grid.querySelectorAll(".work-card").forEach((el) => {
-          el.hidden = f !== "All" && site.work[el.dataset.index].category !== f;
-        });
-      });
-    }
-  }
-
-  /* ---------- Pricing (pricing.html), from SITE.pricing ---------- */
+  /* ---------- Pricing, from SITE.pricing ---------- */
   const pr = site.pricing;
   const money = (n) => "$" + Number(n).toLocaleString("en-US");
+  const builderHref = (q) => `build-your-package.html?start=1${q ? "&" + q : ""}`;
   const tiersEl = document.querySelector("[data-pricing-tiers]");
   if (pr && tiersEl) {
     tiersEl.innerHTML = pr.tiers.map((t) => `
-      <article class="tier${t.featured ? " tier--featured" : ""}" aria-labelledby="tier-${esc(t.id)}">
-        ${t.featured ? '<p class="tier__badge">Most popular</p>' : ""}
-        <h2 class="tier__name" id="tier-${esc(t.id)}">${esc(t.name)}</h2>
+      <article class="tier${t.featured ? " tier--featured" : ""}" id="tier-${esc(t.id)}" aria-labelledby="tier-${esc(t.id)}-name">
+        <div class="tier__top"><h3 class="tier__name" id="tier-${esc(t.id)}-name">${esc(t.name)}</h3>${t.featured ? '<span class="tier__badge">Most popular</span>' : ""}</div>
         <p class="tier__for">${esc(t.bestFor)}</p>
-        <p class="tier__price"><span class="tier__amount">${money(t.build)}</span> <span class="tier__unit">build</span></p>
-        <p class="tier__monthly">+ ${money(t.monthly)}/month</p>
+        <p class="tier__price"><span class="tier__amount">${money(t.build)}</span> <span class="tier__unit">to build</span></p>
+        <p class="tier__monthly">then ${money(t.monthly)} a month</p>
         <ul class="tier__list">${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-        <a class="btn${t.featured ? "" : " btn--dark"}" href="contact.html?plan=${esc(t.id)}">Choose ${esc(t.name)}</a>
+        <div class="actions"><a class="btn${t.featured ? " btn--accent" : ""}" href="${builderHref("tier=" + esc(t.id))}">Build with ${esc(t.name)}</a></div>
       </article>`).join("");
   }
   const cmpEl = document.querySelector("[data-pricing-compare]");
   if (pr && cmpEl) {
-    const cell = (v) => v === true ? '<span class="yes" aria-label="Included">&#10003;</span>'
-      : v === false ? '<span class="no" aria-label="Not included">&ndash;</span>' : esc(v);
-    cmpEl.innerHTML = `<table class="compare">
+    const cell = (v) => v === true ? '<span class="yes">Yes</span>' : v === false ? '<span class="no">No</span>' : esc(v);
+    cmpEl.innerHTML = `<table class="table">
       <caption class="visually-hidden">Features in each package</caption>
-      <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th>${pr.tiers.map((t) => `<th scope="col">${esc(t.name)}<span>${money(t.build)} + ${money(t.monthly)}/mo</span></th>`).join("")}</tr></thead>
+      <thead><tr><th scope="col">Feature</th>${pr.tiers.map((t) => `<th scope="col">${esc(t.name)}<span>${money(t.build)} + ${money(t.monthly)}/mo</span></th>`).join("")}</tr></thead>
       <tbody>${pr.compare.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.values.map((v) => `<td>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>`;
   }
   const mini = document.querySelector("[data-pricing-mini]");
   if (pr && mini) {
     mini.innerHTML = pr.tiers.map((t) => `
-      <a class="price-mini__card${t.featured ? " is-featured" : ""}" href="pricing.html#tier-${esc(t.id)}">
-        <span class="price-mini__name">${esc(t.name)}${t.featured ? ' <span class="price-mini__tag">Most popular</span>' : ""}</span>
-        <span class="price-mini__price">${money(t.monthly)}<span>/month</span></span>
-        <span class="price-mini__build">after a ${money(t.build)} build</span>
-        <span class="price-mini__for">${esc(t.bestFor)}</span>
+      <a href="pricing.html#tier-${esc(t.id)}">
+        <span class="mini__name">${esc(t.name)}${t.featured ? ' <span class="mini__tag">Most popular</span>' : ""}</span>
+        <span class="mini__price">${money(t.build)}<span> to build</span></span>
+        <span class="mini__build">then ${money(t.monthly)} a month</span>
+        <span class="mini__for">${esc(t.bestFor)}</span>
       </a>`).join("");
   }
   const aiPrice = document.querySelector("[data-ai-price]");
   if (pr && aiPrice) {
     const a = pr.aiAddon;
-    aiPrice.innerHTML = `<strong>${money(a.setup)}</strong> setup + <strong>${money(a.monthly)}/month</strong>, up to ${a.chats.toLocaleString("en-US")} chats a month. Included in Pro + AI.`;
+    aiPrice.innerHTML = `<span class="num">${money(a.setup)}</span> setup + <span class="num">${money(a.monthly)}</span> a month, up to ${a.chats.toLocaleString("en-US")} chats a month. Included in Pro + AI.`;
     const feats = document.querySelector("[data-ai-features]");
     if (feats) feats.innerHTML = a.features.map((f) => `<li>${esc(f)}</li>`).join("");
   }
   const refreshEl = document.querySelector("[data-refresh-table]");
   if (pr && refreshEl) {
-    refreshEl.innerHTML = `<table class="compare compare--small">
+    refreshEl.innerHTML = `<div class="table-wrap"><table class="table" style="min-width:0">
       <caption class="visually-hidden">Refresh prices</caption>
-      <thead><tr><th scope="col">Refresh of</th><th scope="col">Build fee</th><th scope="col">Monthly</th></tr></thead>
-      <tbody>${pr.refresh.map((r) => `<tr><th scope="row">${esc(r.tier)}</th><td>${money(r.build)}</td><td>${money(r.monthly)}/mo</td></tr>`).join("")}</tbody>
-    </table>`;
-    document.querySelector("[data-pricing-extras]").innerHTML = pr.extras.map((x) => `<li>${esc(x)}</li>`).join("");
+      <thead><tr><th scope="col">Refresh of</th><th scope="col">To build</th><th scope="col">Monthly</th></tr></thead>
+      <tbody>${pr.refresh.map((r) => `<tr><th scope="row">${esc(r.tier)}</th><td class="num">${money(r.build)}</td><td class="num">${money(r.monthly)}/mo</td></tr>`).join("")}</tbody>
+    </table></div>`;
+    const ex = document.querySelector("[data-pricing-extras]");
+    if (ex) ex.innerHTML = pr.extras.map((x) => `<li>${esc(x)}</li>`).join("");
   }
   document.querySelectorAll("[data-open-bot]").forEach((a) => {
     if (!site.helpBot || !site.helpBot.endpoint) { a.hidden = true; return; }
     a.addEventListener("click", (e) => { e.preventDefault(); if (window.HQBot && window.HQBot.open) window.HQBot.open(); });
   });
+  document.querySelectorAll("[data-from]").forEach((el) => {
+    if (!pr) return;
+    const k = el.dataset.from;
+    if (k === "bot") el.innerHTML = `${money(pr.aiAddon.setup)}<small>+ ${money(pr.aiAddon.monthly)}/mo</small>`;
+    else { const r = k === "refresh" ? pr.refresh[0] : pr.tiers[0]; el.innerHTML = `From ${money(r.build)}<small>+ ${money(r.monthly)}/mo</small>`; }
+  });
+  document.querySelectorAll("[data-ig]").forEach((el) => { el.insertAdjacentHTML("afterbegin", site.igIcon); });
 
   /* ---------- Form delivery: shared by the Contact page and the package builder ---------- */
   // Sends FormData to SITE.form.endpoint (Formspree, or Netlify Forms). Throws if it isn't
@@ -235,17 +180,5 @@
         n.textContent = `Nothing was sent. Please check your connection and try again${b.email ? `, or email ${b.email}` : ""}.`;
       } finally { btn.disabled = false; }
     });
-  }
-
-  /* ---------- Scroll reveal ---------- */
-  const revealEls = document.querySelectorAll("[data-reveal]");
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 })();

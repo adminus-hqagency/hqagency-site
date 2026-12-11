@@ -2,7 +2,9 @@
 
 Built from the brand-site starter (`~/web design context/starter/`) and the vault's Layout Patterns. Static, no build step.
 
-Pages: Home (`index.html`), Our work (`work.html`), Pyn Visuals preview (`pyn-visuals.html`), Services, Pricing, Contact. The eight concept sites live in `examples/<slug>/`, and their screenshots in `assets/work/`.
+Pages: Home (`index.html`), Client work (`client-work.html`; `work.html` only redirects there), the Pyn Visuals and Ideal Lawncare previews, Services, Pricing, Build your package, Web design in the Tri-Cities, Contact and Privacy. Only real client sites are shown; their screenshots are in `assets/work/`. The concept sites were removed in Dec 2026 (they are in git history).
+
+The pages were regenerated from one template in the Dec 2026 redesign: square corners everywhere (`--radius: 0`), the logo centred in the header, and Instagram in the header, footer and contact page.
 
 ## Preview locally
 
