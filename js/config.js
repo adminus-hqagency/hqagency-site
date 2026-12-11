@@ -25,8 +25,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261210b",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261210b",
+    src: "assets/brand/hq-logo-black.svg?v=20261211a",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261211a",
     alt: "HQ Agency",
     height: 34,
   },

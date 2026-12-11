@@ -79,7 +79,7 @@ p, li, dd { text-wrap: pretty; }
 .h1 { font-size: clamp(2.75rem, 7vw, 6.5rem); }
 .h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
 .h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.hl { background: linear-gradient(transparent 64%, var(--accent) 64%, var(--accent) 92%, transparent 92%); padding-inline: 0.04em; }
+.hl { background: none; }
 .dark .hl { background: none; color: var(--accent); }
 .lede { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--gray-700); max-width: 44ch; }
 .dark .lede, .dark .muted { color: var(--on-ink-muted); }
