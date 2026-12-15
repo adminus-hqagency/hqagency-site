@@ -33,7 +33,6 @@
     <path d="M7 29C9 17 17 6.5 30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-3.3.2-4.6 3.5-2.6 8.1L33 29Z" fill="#ff5b23"/>
     <path d="M30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-1.6.1-2.7.9-3.2 2.2-1-5.3 0-9.6.4-11.6Z" fill="#d8431a"/>
     <rect x="4" y="27" width="32" height="9" rx="4.5" fill="#fffdf8"/>
-    <path d="M7.5 31.5h25" stroke="#e7e2d8" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 3.4"/>
     <circle cx="40.5" cy="22.5" r="5.5" fill="#fffdf8"/>
     <circle cx="39" cy="21" r="1.4" fill="#ffffff"/>
   </svg>`;
@@ -112,7 +111,7 @@
         const banner = promoBanner();
         this.before(skip, banner);
         const s = document.createElement("script");
-        s.src = "js/holiday.js?v=20261214c"; s.defer = true;
+        s.src = "js/holiday.js?v=20261214d"; s.defer = true;
         document.head.append(s);
       }
 
