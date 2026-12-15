@@ -111,7 +111,7 @@
         const banner = promoBanner();
         this.before(skip, banner);
         const s = document.createElement("script");
-        s.src = "js/holiday.js?v=20261214d"; s.defer = true;
+        s.src = "js/holiday.js?v=20261214e"; s.defer = true;
         document.head.append(s);
       }
 

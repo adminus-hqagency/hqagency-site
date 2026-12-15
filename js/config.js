@@ -13,12 +13,13 @@ window.SITE = {
   holidayMode: true,
   holiday: {
     discount: 0.25,                 // 25% off one-time website build prices (new and refresh)
+    addOns: true,                   // ...and off add-on setup prices in the package builder
     badge: "25% OFF",
     banner: "Holiday sale \u2014 25% off all build prices! \u2014 Build your package \u2192",
     bannerLabel: "Holiday sale: 25% off all website build prices. See pricing",
     bannerHref: "pricing.html",
     heroTag: "Holiday special \u00b7 Save 25% on your website",
-    // Not discounted: monthly plans, the stand-alone AI help bot and add-ons.
+    // Not discounted: monthly fees (plans and add-ons) and the stand-alone AI help bot.
   },
 
   business: {
@@ -39,8 +40,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261214d",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261214d",
+    src: "assets/brand/hq-logo-black.svg?v=20261214e",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261214e",
     alt: "HQ Agency",
     height: 34,
   },
@@ -102,22 +103,23 @@ window.SITE = {
       {
         id: "launch", name: "Launch", build: 499, monthly: 50,
         bestFor: "New businesses that need to look legit fast.",
-        features: ["Up to 3 pages", "Custom look from your brand", "Phone-friendly site and contact form", "Basic SEO (titles, Google-ready)", "Hosting, security and upkeep", "15 minutes of edits a month"],
+        features: ["Up to 3 pages", "Custom look from your brand", "Phone-friendly site and contact form", "Basic SEO (titles, Google-ready)", "Copywriting: we write your pages", "Hosting, security and upkeep", "15 minutes of edits a month"],
       },
       {
         id: "growth", name: "Growth", build: 1199, monthly: 125, featured: true,
         bestFor: "Established local businesses that want more customers.",
-        features: ["Up to 6 pages", "Custom look plus a gallery or portfolio", "Local SEO, including Google Business Profile setup", "Booking or ordering links", "Visitor stats (analytics)", "Basic brand kit: logo cleanup, icons, share image", "30 minutes of edits a month"],
+        features: ["Up to 6 pages", "Custom look plus a gallery or portfolio", "Copywriting: we write your pages", "Local SEO, including Google Business Profile setup", "Booking or ordering links", "Visitor stats (analytics)", "Basic brand kit: logo cleanup, icons, share image", "30 minutes of edits a month"],
       },
       {
         id: "pro", name: "Pro + AI", build: 2499, monthly: 200,
         bestFor: "Busy businesses that answer lots of questions.",
-        features: ["Up to 10 pages", "Advanced design with interactive features", "AI help bot included", "Everything in Growth, plus a quarterly report", "Full brand kit", "60 minutes of priority edits a month"],
+        features: ["Up to 10 pages", "Advanced design with interactive features", "Copywriting: we write your pages", "AI help bot included", "Everything in Growth, plus a quarterly report", "Full brand kit", "60 minutes of priority edits a month"],
       },
     ],
     compare: [
       { label: "Pages", values: ["Up to 3", "Up to 6", "Up to 10"] },
       { label: "Custom design from your brand", values: [true, true, true] },
+      { label: "Copywriting: we write your pages", values: [true, true, true] },
       { label: "Phone-friendly site and contact form", values: [true, true, true] },
       { label: "Basic SEO", values: [true, true, true] },
       { label: "Gallery or portfolio", values: [false, true, true] },
@@ -143,7 +145,7 @@ window.SITE = {
       "Domain registration and renewals",
       "Paid third-party tools, such as booking apps or business email",
       "Online stores and custom software",
-      "Copywriting and photography",
+      "Photography",
     ],
   },
 

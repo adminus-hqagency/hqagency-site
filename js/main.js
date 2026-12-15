@@ -88,7 +88,7 @@
   const aiPrice = document.querySelector("[data-ai-price]");
   if (pr && aiPrice) {
     const a = pr.aiAddon;
-    aiPrice.innerHTML = `<span class="num">${money(a.setup)}</span> setup + <span class="num">${money(a.monthly)}</span> a month, up to ${a.chats.toLocaleString("en-US")} chats a month. Included in Pro + AI.`;
+    aiPrice.innerHTML = `<span class="num">${money(a.setup)}</span> setup + <span class="num">${money(a.monthly)}</span> a month, up to ${a.chats.toLocaleString("en-US")} chats a month. Included in Pro + AI.${site.holidayMode && site.holiday.addOns ? ` <span class="sale-badge">${esc(site.holiday.badge)}</span> Holiday sale: <span class="num">${money(sale(a.setup).now)}</span> setup when you add it to a website package.` : ""}`;
     const feats = document.querySelector("[data-ai-features]");
     if (feats) feats.innerHTML = a.features.map((f) => `<li>${esc(f)}</li>`).join("");
   }

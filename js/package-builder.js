@@ -48,13 +48,17 @@
   const priceOf = (key) => P.priceOf(key, cfg, site.pricing);
   const incl = (id) => (cfg.options[id].includedIn || []).includes(state.tier);
   const saleOn = !!P.holidayOf();
+  // Holiday sale on add-ons: one-time setup prices only (monthly fees stay the same).
+  const aoOn = saleOn && !!P.holidayOf().addOns;
+  const aoff = (n) => P.addOnSale(n);
+  const strike = (n) => (aoOn && n ? `<s><span class="visually-hidden">Regular price </span>${money(n)}</s> ` : "");
   const sm = (setup, monthly) => `${money(setup)} + ${money(monthly)}/mo`;
   const amount = (lo, hi, suffix = "") => (lo === hi ? `${money(lo)}${suffix}` : `${range(lo, hi)}${suffix}`);
 
   /* ---------- the question list (it changes with the answers) ---------- */
   function questions() {
     if (state.type === "bot") return ["type", "botInfo", "review", "about", "contact"];
-    const list = ["type", "tier", "pages", "words"];
+    const list = ["type", "tier", "pages"];
     if (!incl("fullBrandKit")) list.push("brand");
     if (!["gallery", "localSeo", "analytics", "aiBot"].every(incl)) list.push("extras");
     list.push("interactive", "booking");
@@ -78,14 +82,15 @@
   const per = (key, unit, monthly) => {
     const p = priceOf(key);
     if (!p) return "Priced in your written quote.";
-    if (p.setupRange) return `Estimated ${range(...p.setupRange)} ${unit}.`;
-    return `${money(monthly ? p.monthly : p.setup)}${monthly ? "/month" : ""} ${unit}.`;
+    if (p.setupRange) return `Estimated ${range(aoff(p.setupRange[0]), aoff(p.setupRange[1]))} ${unit}${aoOn ? ` (holiday price, regularly ${range(...p.setupRange)})` : ""}.`;
+    if (monthly) return `${money(p.monthly)}/month ${unit}.`;
+    return `${money(aoff(p.setup))} ${unit}${aoOn ? ` (holiday price, regularly ${money(p.setup)})` : ""}.`;
   };
   const addPrice = (id) => {
     if (incl(id)) return `<small>Included in ${esc(tierName(state.tier))}</small>`;
     const p = priceOf(id);
     if (!p) return "<small>Priced in your quote</small>";
-    return `+${money(p.setup || 0)}${p.monthly ? `<small>+ ${money(p.monthly)}/mo</small>` : ""}`;
+    return `+${money(aoff(p.setup || 0))}<small>${strike(p.setup)}${p.monthly ? `+ ${money(p.monthly)}/mo` : ""}</small>`;
   };
   const stepper = (id, label, max, note) => {
     const v = (state.qty && state.qty[id]) || 0;
@@ -103,8 +108,8 @@
     const p = cfg.approvedPrices[`booking:${l.id}`];
     if (l.custom) return p && p.startsAt ? `From ${money(p.startsAt.setup)}<small>Custom quote</small>` : "<small>Custom quote</small>";
     if (!p) return "<small>Priced in your quote</small>";
-    if (p.setupRange) return `${range(...p.setupRange)}<small>${p.monthlyRange ? `+ ${range(...p.monthlyRange)}/mo, ` : ""}estimate</small>`;
-    return `+${money(p.setup || 0)}${p.monthly ? `<small>+ ${money(p.monthly)}/mo</small>` : ""}`;
+    if (p.setupRange) return `${range(aoff(p.setupRange[0]), aoff(p.setupRange[1]))}<small>${aoOn ? `<s><span class="visually-hidden">Regular price </span>${range(...p.setupRange)}</s> ` : ""}${p.monthlyRange ? `+ ${range(...p.monthlyRange)}/mo, ` : ""}estimate</small>`;
+    return `+${money(aoff(p.setup || 0))}<small>${strike(p.setup)}${p.monthly ? `+ ${money(p.monthly)}/mo` : ""}</small>`;
   }
 
   /* ---------- each question ---------- */
@@ -134,16 +139,6 @@
         ${stepper("extraPages", "Extra pages", cfg.options.extraPages.max, `${t.pages + (state.qty.extraPages || 0)} pages in total`)}`;
     },
 
-    words: () => {
-      const total = B.tiers[state.tier].pages + (state.qty.extraPages || 0);
-      const v = state.qty.copywriting || 0;
-      return `${head("Should we write the words for you?", `Choose how many pages we write. Leave it at 0 if you supply your own text. ${per("copywriting", "per page")}`)}
-        <div class="qz-quick" role="group" aria-label="Quick choices">
-          <button type="button" data-qty-set="0" data-qty="copywriting" aria-pressed="${v === 0}">I&rsquo;ll write them</button>
-          <button type="button" data-qty-set="${total}" data-qty="copywriting" aria-pressed="${v === total}">Write all ${total} pages</button>
-        </div>
-        ${stepper("copywriting", "Pages we write", total, `${v} of ${total} pages written by us`)}`;
-    },
 
     brand: () => {
       const basicIn = incl("basicBrandKit");
@@ -153,7 +148,7 @@
       if (!basicIn) opts.push(opt({ name: "q-brand", value: "none", id: "qz-brand-none", checked: cur === "none", title: "No, my logo and colors are ready", text: "We design from what you already have." }));
       opts.push(opt({ name: "q-brand", value: "basic", id: "qz-brand-basic", checked: cur === "basic", title: esc(cfg.options.basicBrandKit.label), text: esc(cfg.options.basicBrandKit.detail || "Logo cleanup, icons and a share image."), price: addPrice("basicBrandKit") }));
       opts.push(opt({ name: "q-brand", value: "full", id: "qz-brand-full", checked: cur === "full", title: esc(cfg.options.fullBrandKit.label), text: esc(cfg.options.fullBrandKit.detail || ""),
-        price: fp ? `+${money(fp.setup || 0)}${!basicIn && bp ? `<small>plus the ${money(bp.setup)} basic kit</small>` : ""}` : "<small>Priced in your quote</small>" }));
+        price: fp ? `+${money(aoff(fp.setup || 0))}<small>${strike(fp.setup)}${!basicIn && bp ? `plus the ${money(aoff(bp.setup))} basic kit` : ""}</small>` : "<small>Priced in your quote</small>" }));
       return fieldset("Do you need help with your brand?", "", opts.join(""));
     },
 
@@ -275,9 +270,10 @@
       <div class="pb-sum">
         ${row(`<strong>${esc(e.pkg.label)}</strong>`, e.pkg.saved ? `<s><span class="visually-hidden">Regular price </span>${money(e.pkg.listSetup)}</s> ${sm(e.pkg.setup, e.pkg.monthly)}` : sm(e.pkg.setup, e.pkg.monthly))}
         ${e.pkg.saved ? `<div class="pb-sum__row pb-sum__sale"><span><span class="sale-badge">${Math.round(e.pkg.discount * 100)}% OFF</span> Holiday sale on the build price</span><span>You save ${money(e.pkg.saved)}</span></div>` : ""}
+        ${e.addOnSaved ? `<div class="pb-sum__row pb-sum__sale"><span><span class="sale-badge">${Math.round(e.pkg.discount * 100)}% OFF</span> Holiday sale on add-ons</span><span>You save ${money(e.addOnSaved)}</span></div>` : ""}
         <details class="pb-sum__incl"><summary>What&rsquo;s included (${e.included.length})</summary><ul>${e.included.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
-        ${e.lines.length ? `<p class="pb-sum__h">Added</p>${e.lines.map((l) => row(esc(l.label), [l.setup ? money(l.setup) : "", l.monthly ? `${money(l.monthly)}/mo` : ""].filter(Boolean).join(" + ") || "Included")).join("")}` : ""}
-        ${e.ranges.length ? `<p class="pb-sum__h">Estimated <span>(subject to scope confirmation)</span></p>${e.ranges.map((r) => row(esc(r.label), `${range(r.setupLo, r.setupHi)}${r.monthlyHi ? ` + ${range(r.monthlyLo, r.monthlyHi)}/mo` : ""}`)).join("")}` : ""}
+        ${e.lines.length ? `<p class="pb-sum__h">Added</p>${e.lines.map((l) => row(esc(l.label), [l.setup ? `${l.listSetup ? strike(l.listSetup) : ""}${money(l.setup)}` : "", l.monthly ? `${money(l.monthly)}/mo` : ""].filter(Boolean).join(" + ") || "Included")).join("")}` : ""}
+        ${e.ranges.length ? `<p class="pb-sum__h">Estimated <span>(subject to scope confirmation)</span></p>${e.ranges.map((r) => row(esc(r.label), `${r.listSetupHi ? `<s><span class="visually-hidden">Regular price </span>${range(r.listSetupLo, r.listSetupHi)}</s> ` : ""}${range(r.setupLo, r.setupHi)}${r.monthlyHi ? ` + ${range(r.monthlyLo, r.monthlyHi)}/mo` : ""}`)).join("")}` : ""}
         ${e.quoted.length ? `<p class="pb-sum__h">Priced in your written quote</p>${e.quoted.map((q) => row(esc(q.label), "Quote")).join("")}` : ""}
         ${e.custom.length ? `<p class="pb-sum__h">Custom quote <span>(after a scope review)</span></p>${e.custom.map((c) => row(esc(c.label), c.startsSetup ? `From ${sm(c.startsSetup, c.startsMonthly)}` : "To be quoted")).join("")}` : ""}
       </div>
@@ -538,7 +534,7 @@
     data.set("project_type", cfg.projectTypes.find((t) => t.id === state.type).label);
     data.set("package", `${e.pkg.label}: ${money(e.pkg.setup)} setup + ${money(e.pkg.monthly)}/month${e.pkg.saved ? ` (holiday sale: ${Math.round(e.pkg.discount * 100)}% off the regular ${money(e.pkg.listSetup)} build price, saving ${money(e.pkg.saved)})` : ""}`);
     data.set("options_selected", e.chosen.length ? e.chosen.join("\n") : "None");
-    data.set("quantities", state.type === "bot" ? "n/a" : `Extra pages: ${q.extraPages}; Copywriting pages: ${q.copywriting}; Interactive features: ${q.interactive}; Extra edit time: ${q.extraEditTime * 30} min/month`);
+    data.set("quantities", state.type === "bot" ? "n/a" : `Extra pages: ${q.extraPages}; Copywriting: included; Interactive features: ${q.interactive}; Extra edit time: ${q.extraEditTime * 30} min/month`);
     data.set("setup_estimate", e.ranges.length ? `${range(e.total.setupLo, e.total.setupHi)} (estimate)` : money(e.fixed.setup) + (e.isExact ? "" : " so far"));
     data.set("monthly_estimate", `${amount(e.total.monthlyLo, e.total.monthlyHi)}/month${e.isExact ? "" : e.ranges.length ? " (estimate)" : " so far"}`);
     data.set("to_price_in_quote", [...e.quoted, ...e.custom].map((x) => x.label).join("; ") || "Nothing");

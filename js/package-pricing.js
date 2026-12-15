@@ -46,7 +46,6 @@
     // to show "Priced in your quote" instead. AI help bot: from SITE.pricing.aiAddon.
     approvedPrices: {
       extraPages: { setup: 175 },                 // per page
-      copywriting: { setup: 150 },                // per standard page
       gallery: { setup: 200 },                    // Launch only; included in Growth and Pro + AI
       basicBrandKit: { setup: 250 },              // Launch only
       fullBrandKit: { setup: 600 },               // Launch (plus the basic kit) or Growth
@@ -64,7 +63,6 @@
 
     options: {
       extraPages:    { kind: "qty", label: "Extra standard pages", unit: "page", max: 20 },
-      copywriting:   { kind: "qty", label: "Copywriting", unit: "page" },
       gallery:       { kind: "toggle", label: "Gallery or portfolio", includedIn: ["growth", "pro"] },
       basicBrandKit: { kind: "toggle", label: "Basic brand kit", detail: "Logo cleanup, icons and a share image.", includedIn: ["growth", "pro"] },
       fullBrandKit:  { kind: "toggle", label: "Full brand kit upgrade", detail: "An upgrade from the basic kit: a fuller set of brand files and guidelines.", includedIn: ["pro"], requires: "basicBrandKit" },
@@ -125,6 +123,8 @@
   };
   /** Sale price for a one-time build price (cents), or the price itself with no sale. */
   function salePrice(n, opts) { const h = holidayOf(opts); return h ? cents(n * (1 - h.discount)) : n; }
+  /** Sale price for an add-on's one-time setup price (holiday.addOns), else the price itself. */
+  function addOnSale(n, opts) { const h = holidayOf(opts); return h && h.addOns ? cents(n * (1 - h.discount)) : n; }
 
   /** Packages, refresh and bot prices, read from SITE.pricing (js/config.js). */
   function base(sp, cfg = HQ_PACKAGE_PRICING) {
@@ -169,7 +169,6 @@
     const pages = b.tiers[tier].pages + extraPages;
     const qty = {
       extraPages,
-      copywriting: int(q.copywriting, 0, pages),
       extraEditTime: int(q.extraEditTime, 0, cfg.options.extraEditTime.max),
       interactive: int(q.interactive, 0, cfg.interactive.max),
     };
@@ -197,6 +196,9 @@
     const chosen = []; // every selected option and quantity, priced or not
     let included = [];
     let pkg;
+    // Holiday sale: one-time prices only (build fee, and add-on setup when holiday.addOns is on).
+    const h = holidayOf(opts);
+    const addOff = (n) => (h && h.addOns ? cents(n * (1 - h.discount)) : n);
 
     if (s.type === "bot") {
       pkg = { label: `${b.bot.name} for an existing website`, setup: b.bot.setup, monthly: b.bot.monthly };
@@ -205,8 +207,7 @@
       const t = b.tiers[s.tier];
       const p = t[s.type] || t.new;
       pkg = { label: `${t.name}${s.type === "refresh" ? " refresh" : " website"}`, setup: p.setup, monthly: p.monthly, tier: s.tier, pages: t.pages };
-      // Holiday sale: off the one-time build price only. Monthly, add-ons and the stand-alone bot stay as they are.
-      const h = holidayOf(opts);
+      // Holiday sale: off the build price. Monthly fees and the stand-alone bot stay as they are.
       if (h) { pkg.listSetup = p.setup; pkg.setup = cents(p.setup * (1 - h.discount)); pkg.saved = cents(p.setup - pkg.setup); pkg.discount = h.discount; }
       included = t.includes.slice();
       const isIncl = (x) => (x.includedIn || []).includes(s.tier);
@@ -217,15 +218,18 @@
         if (price.setupRange || price.monthlyRange) {
           const [sl, sh] = price.setupRange || [price.setup || 0, price.setup || 0];
           const [ml, mh] = price.monthlyRange || [price.monthly || 0, price.monthly || 0];
-          ranges.push({ id, label, setupLo: sl * n, setupHi: sh * n, monthlyLo: ml * n, monthlyHi: mh * n });
+          const r = { id, label, setupLo: addOff(sl * n), setupHi: addOff(sh * n), monthlyLo: ml * n, monthlyHi: mh * n };
+          if (r.setupHi !== sh * n) { r.listSetupLo = sl * n; r.listSetupHi = sh * n; }
+          ranges.push(r);
         } else {
-          lines.push({ id, label, setup: (price.setup || 0) * n, monthly: (price.monthly || 0) * n });
+          const l = { id, label, setup: addOff((price.setup || 0) * n), monthly: (price.monthly || 0) * n };
+          if (l.setup !== (price.setup || 0) * n) l.listSetup = (price.setup || 0) * n;
+          lines.push(l);
         }
       };
 
       const o = cfg.options;
       if (s.qty.extraPages) { const l = `${o.extraPages.label} × ${s.qty.extraPages}`; chosen.push(l); addItem("extraPages", l, priceOf("extraPages", cfg, sp), s.qty.extraPages); }
-      if (s.qty.copywriting) { const l = `${o.copywriting.label} × ${s.qty.copywriting} ${s.qty.copywriting === 1 ? "page" : "pages"}`; chosen.push(l); addItem("copywriting", l, priceOf("copywriting", cfg, sp), s.qty.copywriting); }
 
       Object.entries(o).forEach(([id, x]) => {
         if (x.kind !== "toggle" || !s.add[id]) return;
@@ -279,7 +283,9 @@
     };
     const lvl = cfg.booking.levels.find((l) => l.id === s.booking.level);
     const bookingOn = s.type !== "bot" && s.booking.level !== "none";
+    const addOnSaved = cents(lines.reduce((a, l) => a + (l.listSetup ? l.listSetup - l.setup : 0), 0));
     return {
+      addOnSaved,
       selection: s, pkg, included, lines, ranges, quoted, custom, chosen, fixed, total,
       isExact: !ranges.length && !quoted.length && !custom.length,
       needsScope: ranges.length > 0 || custom.length > 0,
@@ -338,6 +344,7 @@
     out.push(`PROJECT: ${cfg.projectTypes.find((t) => t.id === s.type).label}`);
     out.push(`PACKAGE: ${est.pkg.label}: ${money(est.pkg.setup)} setup + ${money(est.pkg.monthly)}/month`);
     if (est.pkg.saved) out.push(`HOLIDAY SALE: ${Math.round(est.pkg.discount * 100)}% off the build price (regular ${money(est.pkg.listSetup)}). Saving ${money(est.pkg.saved)}. Monthly plan unchanged.`);
+    if (est.addOnSaved) out.push(`HOLIDAY SALE ON ADD-ONS: ${Math.round(est.pkg.discount * 100)}% off add-on setup prices. Saving ${money(est.addOnSaved)} on fixed-price add-ons. Monthly add-on fees unchanged.`);
     out.push("", "INCLUDED:", ...est.included.map((x) => `- ${x}`));
     out.push("", "OPTIONS AND QUANTITIES CHOSEN:", ...(est.chosen.length ? est.chosen.map((x) => `- ${x}`) : ["- None"]));
     if (est.lines.length) {
@@ -378,7 +385,7 @@
     return out.join("\n");
   }
 
-  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, salePrice, holidayOf, withTax, parseRateXml, summaryText, money, range, money2, range2, pct };
+  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, salePrice, addOnSale, holidayOf, withTax, parseRateXml, summaryText, money, range, money2, range2, pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.HQPackage = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
