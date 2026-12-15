@@ -47,6 +47,7 @@
   const tierName = (id) => B.tiers[id].name;
   const priceOf = (key) => P.priceOf(key, cfg, site.pricing);
   const incl = (id) => (cfg.options[id].includedIn || []).includes(state.tier);
+  const saleOn = !!P.holidayOf();
   const sm = (setup, monthly) => `${money(setup)} + ${money(monthly)}/mo`;
   const amount = (lo, hi, suffix = "") => (lo === hi ? `${money(lo)}${suffix}` : `${range(lo, hi)}${suffix}`);
 
@@ -111,7 +112,7 @@
     type: () => fieldset("What do you need?", "", cfg.projectTypes.map((t) => opt({
       name: "q-type", value: t.id, id: `qz-type-${t.id}`, checked: picked.type && state.type === t.id,
       title: esc(t.label), text: esc(t.blurb),
-      price: t.id === "bot" ? `${money(B.bot.setup)}<small>+ ${money(B.bot.monthly)}/mo</small>` : `From ${money(B.tiers[B.order[0]][t.id].setup)}<small>+ ${money(B.tiers[B.order[0]][t.id].monthly)}/mo</small>`,
+      price: t.id === "bot" ? `${money(B.bot.setup)}<small>+ ${money(B.bot.monthly)}/mo</small>` : `From ${money(P.salePrice(B.tiers[B.order[0]][t.id].setup))}<small>${saleOn ? `<s><span class="visually-hidden">Regular price </span>${money(B.tiers[B.order[0]][t.id].setup)}</s> ` : ""}+ ${money(B.tiers[B.order[0]][t.id].monthly)}/mo</small>`,
     })).join("")),
 
     tier: () => fieldset(state.type === "refresh" ? "Which refresh fits your business?" : "Which package fits your business?", "You can add more to any package in the next few questions.",
@@ -120,7 +121,7 @@
         return opt({ name: "q-tier", value: id, id: `qz-tier-${id}`, checked: picked.tier && state.tier === id,
           title: `${esc(t.name)}${t.featured ? '<span class="qz__feature">Most popular</span>' : ""}`,
           text: `${esc(t.bestFor)} ${esc(t.includes.slice(0, 3).join(", "))}.`,
-          price: `${money(p.setup)}<small>+ ${money(p.monthly)}/mo</small>` });
+          price: `${money(P.salePrice(p.setup))}<small>${saleOn ? `<s><span class="visually-hidden">Regular price </span>${money(p.setup)}</s> ` : ""}+ ${money(p.monthly)}/mo</small>` });
       }).join("")),
 
     botInfo: () => `${head("The AI help bot, on your current site", `${money(B.bot.setup)} setup, then ${money(B.bot.monthly)} a month. No website package needed.`)}
@@ -272,7 +273,8 @@
     }
     return `
       <div class="pb-sum">
-        ${row(`<strong>${esc(e.pkg.label)}</strong>`, sm(e.pkg.setup, e.pkg.monthly))}
+        ${row(`<strong>${esc(e.pkg.label)}</strong>`, e.pkg.saved ? `<s><span class="visually-hidden">Regular price </span>${money(e.pkg.listSetup)}</s> ${sm(e.pkg.setup, e.pkg.monthly)}` : sm(e.pkg.setup, e.pkg.monthly))}
+        ${e.pkg.saved ? `<div class="pb-sum__row pb-sum__sale"><span><span class="sale-badge">${Math.round(e.pkg.discount * 100)}% OFF</span> Holiday sale on the build price</span><span>You save ${money(e.pkg.saved)}</span></div>` : ""}
         <details class="pb-sum__incl"><summary>What&rsquo;s included (${e.included.length})</summary><ul>${e.included.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
         ${e.lines.length ? `<p class="pb-sum__h">Added</p>${e.lines.map((l) => row(esc(l.label), [l.setup ? money(l.setup) : "", l.monthly ? `${money(l.monthly)}/mo` : ""].filter(Boolean).join(" + ") || "Included")).join("")}` : ""}
         ${e.ranges.length ? `<p class="pb-sum__h">Estimated <span>(subject to scope confirmation)</span></p>${e.ranges.map((r) => row(esc(r.label), `${range(r.setupLo, r.setupHi)}${r.monthlyHi ? ` + ${range(r.monthlyLo, r.monthlyHi)}/mo` : ""}`)).join("")}` : ""}
@@ -534,7 +536,7 @@
     data.set("_gotcha", $("#qz-gotcha").value);
     ["business", "name", "email", "phone", "website", "timeline", "details"].forEach((k) => data.set(k, contact[k].trim()));
     data.set("project_type", cfg.projectTypes.find((t) => t.id === state.type).label);
-    data.set("package", `${e.pkg.label}: ${money(e.pkg.setup)} setup + ${money(e.pkg.monthly)}/month`);
+    data.set("package", `${e.pkg.label}: ${money(e.pkg.setup)} setup + ${money(e.pkg.monthly)}/month${e.pkg.saved ? ` (holiday sale: ${Math.round(e.pkg.discount * 100)}% off the regular ${money(e.pkg.listSetup)} build price, saving ${money(e.pkg.saved)})` : ""}`);
     data.set("options_selected", e.chosen.length ? e.chosen.join("\n") : "None");
     data.set("quantities", state.type === "bot" ? "n/a" : `Extra pages: ${q.extraPages}; Copywriting pages: ${q.copywriting}; Interactive features: ${q.interactive}; Extra edit time: ${q.extraEditTime * 30} min/month`);
     data.set("setup_estimate", e.ranges.length ? `${range(e.total.setupLo, e.total.setupHi)} (estimate)` : money(e.fixed.setup) + (e.isExact ? "" : " so far"));

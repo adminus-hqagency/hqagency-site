@@ -24,6 +24,53 @@
   const ig = (withText) => b.instagramUrl
     ? `<a class="ig" href="${esc(b.instagramUrl)}" target="_blank" rel="noopener">${site.igIcon}<span class="${withText ? "" : "visually-hidden"}">${withText ? esc(b.instagramHandle) : `HQ Agency on Instagram (${esc(b.instagramHandle)})`}</span><span class="visually-hidden"> (opens in a new tab)</span></a>`
     : "";
+  /* ---------- Holiday mode (SITE.holidayMode in js/config.js) ---------- */
+  const H = site.holidayMode && site.holiday;
+  // A six-armed snowflake, drawn on a 24-unit grid, in the text colour.
+  site.flake = `<svg class="flake" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">${[0, 60, 120].map((r) => `<g transform="rotate(${r} 12 12)"><path d="M12 1.5v21"/><path d="M8.6 3.6 12 6.4l3.4-2.8M8.6 20.4 12 17.6l3.4 2.8"/></g>`).join("")}</g><rect x="10.4" y="10.4" width="3.2" height="3.2" transform="rotate(45 12 12)" fill="currentColor"/></svg>`;
+  // Santa hat for the header logo: brand orange with white trim, no red or green.
+  const hat = `<svg class="hat" viewBox="0 0 48 40" aria-hidden="true" focusable="false">
+    <path d="M7 29C9 17 17 6.5 30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-3.3.2-4.6 3.5-2.6 8.1L33 29Z" fill="#ff5b23"/>
+    <path d="M30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-1.6.1-2.7.9-3.2 2.2-1-5.3 0-9.6.4-11.6Z" fill="#d8431a"/>
+    <rect x="4" y="27" width="32" height="9" rx="4.5" fill="#fffdf8"/>
+    <path d="M7.5 31.5h25" stroke="#e7e2d8" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 3.4"/>
+    <circle cx="40.5" cy="22.5" r="5.5" fill="#fffdf8"/>
+    <circle cx="39" cy="21" r="1.4" fill="#ffffff"/>
+  </svg>`;
+  function promoBanner() {
+    const one = `<span class="promo__item"><span>${esc(H.banner)}</span>${site.flake}</span>`;
+    const group = `<span class="promo__group">${one.repeat(4)}</span>`;
+    const el = document.createElement("div");
+    el.className = "promo";
+    el.innerHTML = `
+      <a class="promo__link" href="${esc(H.bannerHref)}">
+        <span class="visually-hidden">${esc(H.bannerLabel)}</span>
+        <span class="promo__view" aria-hidden="true"><span class="promo__track">${group}${group}</span></span>
+      </a>
+      <button class="promo__pause" type="button" aria-pressed="false" aria-label="Pause holiday animations">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+      </button>`;
+    // One control stops every holiday animation (banner, snow, lights, hero snowflake),
+    // remembered across pages for this visit.
+    const btn = el.querySelector(".promo__pause");
+    const set = (paused) => {
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play holiday animations" : "Pause holiday animations");
+      el.classList.toggle("is-paused", paused);
+      document.documentElement.classList.toggle("holiday-paused", paused);
+      document.dispatchEvent(new CustomEvent("holiday:pause", { detail: paused }));
+    };
+    let saved = false;
+    try { saved = sessionStorage.getItem("hq-holiday-paused") === "1"; } catch {}
+    set(saved);
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") !== "true";
+      try { sessionStorage.setItem("hq-holiday-paused", paused ? "1" : "0"); } catch {}
+      set(paused);
+    });
+    return el;
+  }
+
   const current = (el, key) => (el.getAttribute("current") === key ? ' aria-current="page"' : "");
 
   class SiteHeader extends HTMLElement {
@@ -37,7 +84,7 @@
         <header class="hdr">
           <div class="wrap hdr__bar">
             <nav class="hdr__nav" aria-label="Main"><ul>${navLinks}</ul></nav>
-            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${logo(false)}</a>
+            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${H ? `<span class="hdr__logo">${logo(false)}${hat}</span>` : logo(false)}</a>
             <div class="hdr__end">
               ${ig(false)}
               <a class="hdr__link" href="contact.html"${current(this, "contact")}>Contact</a>
@@ -59,6 +106,16 @@
           </div>
         </div>`;
 
+      // Holiday banner sits above the header and scrolls away; the skip link stays first.
+      if (H) {
+        const skip = this.querySelector(".skip-link");
+        const banner = promoBanner();
+        this.before(skip, banner);
+        const s = document.createElement("script");
+        s.src = "js/holiday.js?v=20261214c"; s.defer = true;
+        document.head.append(s);
+      }
+
       const toggle = this.querySelector(".menu-btn");
       const menu = this.querySelector(".mobile-menu");
       const label = this.querySelector(".menu-btn__label");
@@ -66,6 +123,7 @@
         toggle.setAttribute("aria-expanded", String(open));
         label.textContent = open ? "Close" : "Menu";
         menu.hidden = !open;
+        if (open) menu.style.top = `${this.getBoundingClientRect().bottom}px`; // below the header, wherever the banner leaves it
         document.body.classList.toggle("menu-open", open);
       };
       toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));

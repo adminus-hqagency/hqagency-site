@@ -109,13 +109,22 @@
     const n = Math.floor(Number(v));
     return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
   };
-  const money = (n) => "$" + Number(n).toLocaleString("en-US");
+  // Whole dollars as "$499"; holiday prices with cents as "$374.25".
+  const money = (n) => { const v = Math.round(Number(n) * 100) / 100; return "$" + v.toLocaleString("en-US", Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   const range = (lo, hi) => (lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`);
   const cents = (n) => Math.round(Number((n * 100).toFixed(6))) / 100; // toFixed strips float noise so 20.025 rounds to 20.03
   const money2 = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const range2 = (lo, hi) => (lo === hi ? money2(lo) : `${money2(lo)}–${money2(hi)}`);
   const pct = (r) => `${(Math.round(r * 10000) / 100).toString()}%`;
   const sitePricing = () => (root.SITE && root.SITE.pricing) || null;
+  /** The holiday discount in force: opts.holiday wins (tests), else SITE.holidayMode. */
+  const holidayOf = (opts) => {
+    if (opts && opts.holiday !== undefined) return opts.holiday && opts.holiday.discount ? opts.holiday : null;
+    const S = root.SITE;
+    return S && S.holidayMode && S.holiday && S.holiday.discount ? S.holiday : null;
+  };
+  /** Sale price for a one-time build price (cents), or the price itself with no sale. */
+  function salePrice(n, opts) { const h = holidayOf(opts); return h ? cents(n * (1 - h.discount)) : n; }
 
   /** Packages, refresh and bot prices, read from SITE.pricing (js/config.js). */
   function base(sp, cfg = HQ_PACKAGE_PRICING) {
@@ -196,6 +205,9 @@
       const t = b.tiers[s.tier];
       const p = t[s.type] || t.new;
       pkg = { label: `${t.name}${s.type === "refresh" ? " refresh" : " website"}`, setup: p.setup, monthly: p.monthly, tier: s.tier, pages: t.pages };
+      // Holiday sale: off the one-time build price only. Monthly, add-ons and the stand-alone bot stay as they are.
+      const h = holidayOf(opts);
+      if (h) { pkg.listSetup = p.setup; pkg.setup = cents(p.setup * (1 - h.discount)); pkg.saved = cents(p.setup - pkg.setup); pkg.discount = h.discount; }
       included = t.includes.slice();
       const isIncl = (x) => (x.includedIn || []).includes(s.tier);
 
@@ -260,10 +272,10 @@
     }
 
     const sum = (arr, k) => arr.reduce((a, x) => a + (x[k] || 0), 0);
-    const fixed = { setup: pkg.setup + sum(lines, "setup"), monthly: pkg.monthly + sum(lines, "monthly") };
+    const fixed = { setup: cents(pkg.setup + sum(lines, "setup")), monthly: cents(pkg.monthly + sum(lines, "monthly")) };
     const total = {
-      setupLo: fixed.setup + sum(ranges, "setupLo"), setupHi: fixed.setup + sum(ranges, "setupHi"),
-      monthlyLo: fixed.monthly + sum(ranges, "monthlyLo"), monthlyHi: fixed.monthly + sum(ranges, "monthlyHi"),
+      setupLo: cents(fixed.setup + sum(ranges, "setupLo")), setupHi: cents(fixed.setup + sum(ranges, "setupHi")),
+      monthlyLo: cents(fixed.monthly + sum(ranges, "monthlyLo")), monthlyHi: cents(fixed.monthly + sum(ranges, "monthlyHi")),
     };
     const lvl = cfg.booking.levels.find((l) => l.id === s.booking.level);
     const bookingOn = s.type !== "bot" && s.booking.level !== "none";
@@ -325,6 +337,7 @@
     const out = [];
     out.push(`PROJECT: ${cfg.projectTypes.find((t) => t.id === s.type).label}`);
     out.push(`PACKAGE: ${est.pkg.label}: ${money(est.pkg.setup)} setup + ${money(est.pkg.monthly)}/month`);
+    if (est.pkg.saved) out.push(`HOLIDAY SALE: ${Math.round(est.pkg.discount * 100)}% off the build price (regular ${money(est.pkg.listSetup)}). Saving ${money(est.pkg.saved)}. Monthly plan unchanged.`);
     out.push("", "INCLUDED:", ...est.included.map((x) => `- ${x}`));
     out.push("", "OPTIONS AND QUANTITIES CHOSEN:", ...(est.chosen.length ? est.chosen.map((x) => `- ${x}`) : ["- None"]));
     if (est.lines.length) {
@@ -365,7 +378,7 @@
     return out.join("\n");
   }
 
-  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, withTax, parseRateXml, summaryText, money, range, money2, range2, pct };
+  const api = { HQ_PACKAGE_PRICING, base, priceOf, normalize, estimate, salePrice, holidayOf, withTax, parseRateXml, summaryText, money, range, money2, range2, pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.HQPackage = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -7,6 +7,20 @@
    ========================================================================= */
 
 window.SITE = {
+  // HOLIDAY MODE: the one switch. false turns off the sliding banner, the hero tag, snow,
+  // the Santa hat, the footer lights and every holiday discount. Prices below never change:
+  // sale prices are worked out from them, so the regular prices come back on their own.
+  holidayMode: true,
+  holiday: {
+    discount: 0.25,                 // 25% off one-time website build prices (new and refresh)
+    badge: "25% OFF",
+    banner: "Holiday sale \u2014 25% off all build prices! \u2014 Build your package \u2192",
+    bannerLabel: "Holiday sale: 25% off all website build prices. See pricing",
+    bannerHref: "pricing.html",
+    heroTag: "Holiday special \u00b7 Save 25% on your website",
+    // Not discounted: monthly plans, the stand-alone AI help bot and add-ons.
+  },
+
   business: {
     name: "HQ Agency",
     wordmark: ["HQ", "Agency"],
@@ -25,8 +39,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261211a",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261211a",
+    src: "assets/brand/hq-logo-black.svg?v=20261214c",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261214c",
     alt: "HQ Agency",
     height: 34,
   },
@@ -158,3 +172,14 @@ window.SITE = {
     },
   ],
 };
+
+/* Holiday sale price for a one-time build price. With holidayMode off it returns the
+   regular price, so nothing else needs to change when the sale ends. */
+window.SITE.sale = function (build) {
+  const h = window.SITE.holidayMode && window.SITE.holiday;
+  const was = Number(build);
+  if (!h || !h.discount) return { on: false, now: was, was, saved: 0 };
+  const now = Math.round(was * (1 - h.discount) * 100) / 100;
+  return { on: true, now, was, saved: Math.round((was - now) * 100) / 100, badge: h.badge };
+};
+if (window.SITE.holidayMode && typeof document !== "undefined") document.documentElement.classList.add("holiday");

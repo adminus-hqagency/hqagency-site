@@ -26,7 +26,7 @@
   --error-on-ink: #f0a597;
 
   /* Type */
-  --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Familjen Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-num: var(--font-sans);
 
@@ -75,7 +75,7 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* ---------- Type ---------- */
-.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 0.98; }
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
 .h1 { font-size: clamp(2.75rem, 7vw, 6.5rem); }
 .h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
 .h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
@@ -196,10 +196,11 @@ body.menu-open { overflow: hidden; }
 .hero__visual { grid-column: 7 / span 6; }
 .hero__place { font-weight: 600; color: var(--gray-600); margin-bottom: 1.25rem; }
 .hero .lede { margin-top: 1.5rem; }
+.hero .h1 { font-size: clamp(2.75rem, 5.8vw, 5.25rem); }
 .hero__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .hero__facts dt { font-size: 0.875rem; color: var(--gray-600); }
 .hero__facts dd { font-weight: 700; }
-@media (min-width: 1000px) and (min-height: 700px) { .hero { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; } .hero > .wrap { width: 100%; } }
+@media (min-width: 1000px) and (min-height: 700px) { .hero { min-height: calc(100svh - var(--header-h) - var(--promo-h, 0px)); display: flex; align-items: center; } .hero > .wrap { width: 100%; } }
 @media (max-width: 900px) { .hero__text, .hero__visual { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .hero__facts { grid-template-columns: 1fr 1fr; row-gap: 0.75rem; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -298,7 +299,7 @@ a.shot:hover .shot__img img, a:hover > .shot .shot__img img { transform: scale(1
 .tier__badge { padding: 0.2rem 0.55rem; background: var(--accent); color: var(--ink); font-size: 0.8125rem; font-weight: 700; }
 .tier__for { margin-top: 0.75rem; color: var(--gray-700); min-height: 3.2em; }
 .tier--featured .tier__for, .tier--featured .tier__monthly, .tier--featured .tier__list { color: var(--on-ink-muted); }
-.tier__price { margin-top: 1.5rem; display: flex; align-items: baseline; gap: 0.5rem; }
+.tier__price { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
 .tier__amount { font-family: var(--font-num); font-size: clamp(2.6rem, 4.4vw, 3.6rem); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .tier__unit { font-weight: 600; }
 .tier__monthly { margin-top: 0.35rem; color: var(--gray-700); font-weight: 600; }
@@ -556,3 +557,72 @@ body.qz-open { overflow: hidden; }
 .pb-tax__status.is-error { color: var(--error); }
 .pb-preview { white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.9375rem; background: var(--surface); border: 1px solid var(--line); padding: 1rem; max-height: 320px; overflow: auto; margin-top: 0.75rem; }
 body.qz-open > [data-pb-inert] { visibility: hidden; } /* nothing around the question box, the help bot bubble included */
+
+
+/* =========================================================================
+   HOLIDAY MODE (SITE.holidayMode in js/config.js; js/components.js, js/holiday.js)
+   Everything below only shows while holiday mode is on.
+   ========================================================================= */
+html.holiday { --promo-h: 42px; }
+
+/* Sliding banner above the header (it scrolls away; the header stays) */
+.promo { position: relative; z-index: 101; display: flex; height: var(--promo-h); background: var(--accent); color: var(--ink); }
+.promo__link { flex: 1; min-width: 0; display: flex; align-items: center; color: inherit; text-decoration: none; }
+.promo__link:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+.promo__view { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.promo__track { display: flex; width: max-content; animation: promo-slide 48s linear infinite; will-change: transform; }
+.promo__group { display: flex; flex: none; }
+.promo__item { display: inline-flex; align-items: center; gap: 1.75rem; padding-right: 1.75rem; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; }
+.promo__link:hover .promo__item > span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.promo .flake { width: 15px; height: 15px; flex: none; }
+.promo:hover .promo__track, .promo:focus-within .promo__track, .promo.is-paused .promo__track { animation-play-state: paused; }
+@keyframes promo-slide { to { transform: translateX(-50%); } }
+.promo__pause { flex: none; display: grid; place-items: center; width: 44px; height: var(--promo-h); padding: 0; border: 0; border-left: 1px solid rgba(11, 11, 12, 0.22); background: var(--accent); color: var(--ink); cursor: pointer; transition: background-color 0.2s var(--ease); }
+.promo__pause:hover { background: #ff7a4d; }
+.promo__pause:active svg { transform: scale(0.88); }
+.promo__pause:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+.promo__pause svg { width: 13px; height: 13px; transition: transform 0.15s var(--ease); }
+.promo__pause .i-play, .promo.is-paused .i-pause { display: none; }
+.promo.is-paused .i-play { display: inline; }
+
+/* Santa hat on the header logo */
+.hdr__logo { position: relative; display: inline-block; line-height: 0; }
+.hat { position: absolute; left: -9px; top: -16px; width: 31px; height: auto; transform: rotate(-24deg); transform-origin: 60% 85%; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(11, 11, 12, 0.2)); }
+
+/* Hero tag and snow */
+.hero__tag { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; padding: 0.5rem 0.85rem; background: var(--ink); color: var(--on-ink); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.01em; }
+.hero__tag .flake { width: 15px; height: 15px; flex: none; color: var(--accent); animation: flake-turn 10s linear infinite; }
+@keyframes flake-turn { to { transform: rotate(360deg); } }
+.hero[data-snow] { position: relative; isolation: isolate; overflow: hidden; }
+.hero[data-snow] > .wrap { position: relative; z-index: 1; }
+.snow { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Sale prices */
+.sale-badge { display: inline-block; padding: 0.2rem 0.45rem; background: var(--accent); color: var(--ink); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; line-height: 1.25; white-space: nowrap; vertical-align: middle; }
+.was { color: var(--gray-600); font-weight: 600; text-decoration-thickness: 2px; }
+.tier__price .sale-badge { align-self: center; }
+.tier__was { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin-top: 0.5rem; font-weight: 600; }
+.tier--featured .tier__was span:not(.visually-hidden):not(.sale-badge) { color: var(--on-ink); }
+.tier--featured .was, .dark .was { color: var(--on-ink-muted); }
+.tier__was span:not(.visually-hidden) { color: var(--ink); }
+.mini__price .sale-badge { margin-left: 0.6rem; font-size: 0.75rem; }
+.mini__was { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin-top: 0.3rem; font-weight: 600; color: var(--gray-700); }
+.hero__facts dd .was { margin-left: 0.4rem; font-size: 0.9em; }
+.table .was { margin-right: 0.35rem; }
+.pb-sum__sale { font-weight: 600; }
+.pb-sum__sale .sale-badge { margin-right: 0.5rem; }
+.opt__price s { color: var(--gray-600); margin-right: 0.25rem; }
+
+/* Lights along the top of the footer */
+html.holiday .site-footer { position: relative; }
+.lights { position: absolute; top: 0; left: 0; right: 0; height: 34px; overflow: hidden; pointer-events: none; }
+.lights svg { display: block; width: 100%; height: 34px; }
+.bulb path { animation: twinkle var(--d, 3.5s) ease-in-out var(--l, 0s) infinite; }
+.bulb--w path { fill: #fff3dd; filter: drop-shadow(0 0 4px rgba(255, 236, 205, 0.85)); }
+.bulb--o path { fill: #ff5b23; filter: drop-shadow(0 0 5px rgba(255, 91, 35, 0.9)); }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 40% { opacity: 0.45; } 55% { opacity: 0.95; } 70% { opacity: 0.7; } }
+
+html.holiday-paused .promo__track, html.holiday-paused .hero__tag .flake, html.holiday-paused .bulb path { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .promo__track, .hero__tag .flake, .bulb path { animation: none; }
+}

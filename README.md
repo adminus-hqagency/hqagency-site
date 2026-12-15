@@ -55,3 +55,7 @@ See `OWNER-CHECKLIST.md` for what still needs real details.
   (`webgis.dor.wa.gov/webapi/AddressRates.aspx`, free and needs no key) for the rate at their ZIP code, or their street + ZIP for an exact rate.
   The tax is added to the totals and sent with the request (`sales_tax` field and the summary). The invoice has the final tax.
 - Visitor location isn't used, because sales tax follows the customer's business address, not where they're browsing from.
+
+## Holiday mode
+
+`holidayMode` at the top of `js/config.js` is the one switch for the holiday update. While it's `true` the site shows the sliding sale banner (with a pause button that stops all holiday motion), the hero holiday tag, falling snow on the home hero, the Santa hat on the header logo and the lights along the footer, and takes `holiday.discount` (25%) off one-time build prices for new sites and refreshes. Monthly plans, the stand-alone AI help bot and add-ons are never discounted. The regular prices in `pricing` never change, so setting `holidayMode: false` brings everything back as it was. The decorations live in `js/holiday.js` and the "HOLIDAY MODE" block at the end of `css/styles.css`; the banner and hat are drawn in `js/components.js`.
