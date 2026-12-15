@@ -34,14 +34,14 @@ window.SITE = {
     phoneDisplay: "",    // e.g. "(509) 555-0100"
     phoneHref: "",       // e.g. "+15095550100"
     email: "admin@hqagencys.com",   // public contact, also used for privacy requests (privacy.html)
-    instagramUrl: "https://www.instagram.com/hqagencys/",
-    instagramHandle: "@hqagencys",
+    instagramUrl: "https://www.instagram.com/hqwebdesignagency/",
+    instagramHandle: "@hqwebdesignagency",
     reviewUrl: "https://g.page/r/CZ8ZE80sVzPuEBM/review",
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261214e",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261214e",
+    src: "assets/brand/hq-logo-black.svg?v=20261215a",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261215a",
     alt: "HQ Agency",
     height: 34,
   },
