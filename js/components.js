@@ -83,7 +83,7 @@
         <header class="hdr">
           <div class="wrap hdr__bar">
             <nav class="hdr__nav" aria-label="Main"><ul>${navLinks}</ul></nav>
-            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${H ? `<span class="hdr__logo">${logo(false)}${hat}</span>` : logo(false)}</a>
+            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${H ? `<span class="hdr__logo">${logo(true)}${hat}</span>` : logo(true)}</a>
             <div class="hdr__end">
               ${ig(false)}
               <a class="hdr__link" href="contact.html"${current(this, "contact")}>Contact</a>
@@ -111,7 +111,7 @@
         const banner = promoBanner();
         this.before(skip, banner);
         const s = document.createElement("script");
-        s.src = "js/holiday.js?v=20261215a"; s.defer = true;
+        s.src = "js/holiday.js?v=20261217a"; s.defer = true;
         document.head.append(s);
       }
 

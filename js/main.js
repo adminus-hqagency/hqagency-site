@@ -116,6 +116,23 @@
     const x = sale(pr.tiers[0].build);
     if (x.on) el.innerHTML = `${money(x.now)} ${was(x)}`;
   });
+  // Any price in the copy: data-price="launch:build" | "pro:monthly" | "refresh:build" | "bot:setup" | "bot:monthly".
+  // Build prices follow the holiday sale; everything comes from SITE.pricing, never from the HTML.
+  document.querySelectorAll("[data-price]").forEach((el) => {
+    if (!pr) return;
+    const [k, f] = el.dataset.price.split(":");
+    const row = k === "bot" ? pr.aiAddon : k === "refresh" ? pr.refresh[0] : pr.tiers.find((t) => t.id === k);
+    if (!row) return;
+    const v = f === "build" ? sale(row.build).now : row[f];
+    if (v != null) el.textContent = money(v);
+  });
+  // The Pro + AI block on the home page
+  document.querySelectorAll("[data-pro-price]").forEach((el) => {
+    const t = pr && pr.tiers.find((x) => x.id === el.dataset.proPrice);
+    if (!t) return;
+    const x = sale(t.build);
+    el.innerHTML = `<p class="pro__price">${x.on ? '<span class="visually-hidden">Holiday price </span>' : ""}<span class="pro__amount">${money(x.now)}</span> <span class="pro__unit">to build, up to ${esc(String(t.features[0] || "").replace(/^Up to /, ""))}</span>${x.on ? `<span class="pro__was">${badge(x)} ${was(x)} You save ${money(x.saved)}</span>` : ""}</p><p class="pro__monthly">then ${money(t.monthly)} a month for hosting, upkeep, the help bot and priority edits</p>`;
+  });
   document.querySelectorAll("[data-ig]").forEach((el) => { el.insertAdjacentHTML("afterbegin", site.igIcon); });
 
   /* ---------- Form delivery: shared by the Contact page and the package builder ---------- */

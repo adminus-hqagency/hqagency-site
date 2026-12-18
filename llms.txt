@@ -1,0 +1,30 @@
+# HQ Agency
+
+> HQ Agency is a small web design and development studio in Kennewick, Washington. It designs and builds websites for small businesses in Kennewick, Richland, Pasco, West Richland and the rest of the Tri-Cities, and works with businesses anywhere in Washington by phone, video call and email. It also refreshes existing websites, sets up local SEO and Google Business Profiles, connects booking and ordering tools, makes brand kits, and builds AI help bots that answer customers' questions from facts the business approves.
+
+Prices are one-time build fees plus a monthly plan for hosting, upkeep and edit time. Prices don't include sales tax, and every project is confirmed in a written quote before work starts. The current prices, including any sale, are on the Pricing page; this file doesn't repeat them so it can't go out of date.
+
+## Main pages
+
+- [Home](https://hqagencys.com/): what HQ Agency builds, client work, a demo of quote, booking and AI help features, packages, process and common questions
+- [Services](https://hqagencys.com/services.html): new websites, website refreshes and AI help bots
+- [Pricing](https://hqagencys.com/pricing.html): the Launch, Growth and Pro + AI packages, refresh prices, add-ons and what each package includes
+- [Build your package](https://hqagencys.com/build-your-package.html): a step-by-step price estimator that sends a quote request
+- [Client work](https://hqagencys.com/client-work.html): live websites HQ Agency built for Tri-Cities businesses
+- [Web design in the Tri-Cities](https://hqagencys.com/web-design-tri-cities.html): local service details for Kennewick, Richland, Pasco and West Richland
+- [Contact](https://hqagencys.com/contact.html): start a project or ask a question
+
+## Client websites
+
+- [Pyn Visuals](https://hqagencys.com/pyn-visuals.html): sports photo and video business in Kennewick, WA (live at pynvisuals.com)
+- [Ideal Lawncare](https://hqagencys.com/ideal-lawncare.html): lawn care company serving Kennewick, Pasco and Richland, WA, with online pricing, booking and an AI help bot
+
+## Contact
+
+- Email: admin@hqagencys.com
+- Instagram: https://www.instagram.com/hqwebdesignagency/
+- Based in Kennewick, WA. Serving the Tri-Cities and all of Washington.
+
+## Optional
+
+- [Privacy policy](https://hqagencys.com/privacy.html)
