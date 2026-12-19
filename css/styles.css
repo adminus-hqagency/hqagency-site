@@ -1077,3 +1077,34 @@ html.holiday-paused .promo__track, html.holiday-paused .hero__tag .flake, html.h
 /* HQ help bot (shadow DOM): square corners to match the site. Takes effect once the widget build
    with the --hqbot-r* variables is deployed; before that the bot keeps its rounded corners. */
 [data-hqbot] { --hqbot-r: 0; --hqbot-r-pill: 0; --hqbot-r-panel: 0; --hqbot-r-msg: 0; --hqbot-r-tail: 0; }
+
+/* ---------- Orange restraint (Dec 19): orange is kept for the main button and one accent per screen ----------
+   Everything else that used to be orange (banner, holiday tag, header button, markers, badges, glows) is neutral. */
+.promo { background: #161618; color: var(--paper); border-bottom: 1px solid rgba(243, 239, 232, 0.1); }
+.promo .flake { color: var(--accent); }
+.promo__link:focus-visible, .promo__pause:focus-visible { outline-color: var(--paper); }
+.promo__pause { background: #161618; color: var(--paper); border-left-color: rgba(243, 239, 232, 0.14); }
+.promo__pause:hover { background: #232326; }
+.hero__tag { background: transparent; color: var(--c-fg); box-shadow: inset 0 0 0 1px var(--c-line-2); }
+.hero__tag .flake { color: var(--accent); }
+.eyebrow::before { background: var(--c-muted); }
+.story__steps button::before { background: var(--c-fg); }
+.story__steps button[aria-pressed="true"] span { color: var(--c-fg); }
+.smoke::before {
+  background:
+    radial-gradient(42% 52% at 78% 38%, rgba(255, 91, 35, 0.06), transparent 70%),
+    radial-gradient(38% 46% at 18% 85%, rgba(166, 168, 174, 0.08), transparent 70%),
+    radial-gradient(60% 70% at 55% 0%, rgba(243, 239, 232, 0.06), transparent 70%),
+    linear-gradient(180deg, #111113, var(--ink) 75%);
+}
+.close.smoke::before { background: radial-gradient(50% 80% at 80% 100%, rgba(255, 91, 35, 0.09), transparent 70%), radial-gradient(40% 60% at 10% 0%, rgba(166, 168, 174, 0.08), transparent 70%), var(--ink); }
+.ph__body { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 50px 80px -30px rgba(0, 0, 0, 0.95); }
+.hdr .btn { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.hdr .btn:hover { background: #fff; border-color: #fff; }
+.sale-badge, .tier--featured .sale-badge, .band .sale-badge { background: transparent; color: var(--c-fg); box-shadow: inset 0 0 0 1px var(--c-line-2); }
+.mini__tag { background: var(--c-fg); color: var(--c-bg); }
+.steps6 li:last-child .steps6__ico { background: var(--c-bg); border-color: var(--c-strong); color: var(--c-fg); }
+.viz-bars i:last-child, .viz-chat i:nth-child(2) { background: var(--metal-2); }
+.viz-devices i:nth-child(3) { border-color: var(--metal-2); }
+.case__index, .viz-type span { color: var(--c-muted); }
+.svc__n { color: var(--c-muted); }
