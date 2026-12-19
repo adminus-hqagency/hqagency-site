@@ -532,7 +532,7 @@
     data.set("_gotcha", $("#qz-gotcha").value);
     ["business", "name", "email", "phone", "website", "timeline", "details"].forEach((k) => data.set(k, contact[k].trim()));
     data.set("project_type", cfg.projectTypes.find((t) => t.id === state.type).label);
-    data.set("package", `${e.pkg.label}: ${money(e.pkg.setup)} setup + ${money(e.pkg.monthly)}/month${e.pkg.saved ? ` (holiday sale: ${Math.round(e.pkg.discount * 100)}% off the regular ${money(e.pkg.listSetup)} build price, saving ${money(e.pkg.saved)})` : ""}`);
+    data.set("package", `${e.pkg.label}: ${money(e.pkg.setup)} setup + ${money(e.pkg.monthly)}/month${e.pkg.saved ? ` (holiday pricing; normally ${money(e.pkg.listSetup)})` : ""}`);
     data.set("options_selected", e.chosen.length ? e.chosen.join("\n") : "None");
     data.set("quantities", state.type === "bot" ? "n/a" : `Extra pages: ${q.extraPages}; Copywriting: included; Interactive features: ${q.interactive}; Extra edit time: ${q.extraEditTime * 30} min/month`);
     data.set("setup_estimate", e.ranges.length ? `${range(e.total.setupLo, e.total.setupHi)} (estimate)` : money(e.fixed.setup) + (e.isExact ? "" : " so far"));

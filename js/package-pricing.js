@@ -343,8 +343,8 @@
     const out = [];
     out.push(`PROJECT: ${cfg.projectTypes.find((t) => t.id === s.type).label}`);
     out.push(`PACKAGE: ${est.pkg.label}: ${money(est.pkg.setup)} setup + ${money(est.pkg.monthly)}/month`);
-    if (est.pkg.saved) out.push(`HOLIDAY SALE: ${Math.round(est.pkg.discount * 100)}% off the build price (regular ${money(est.pkg.listSetup)}). Saving ${money(est.pkg.saved)}. Monthly plan unchanged.`);
-    if (est.addOnSaved) out.push(`HOLIDAY SALE ON ADD-ONS: ${Math.round(est.pkg.discount * 100)}% off add-on setup prices. Saving ${money(est.addOnSaved)} on fixed-price add-ons. Monthly add-on fees unchanged.`);
+    if (est.pkg.saved) out.push(`HOLIDAY PRICING: build fee ${money(est.pkg.setup)}, normally ${money(est.pkg.listSetup)} (${money(est.pkg.saved)} less). Monthly plan unchanged.`); // plain wording: promo phrasing gets flagged as spam by Formspree
+    if (est.addOnSaved) out.push(`HOLIDAY PRICING ON ADD-ONS: fixed-price add-on setup fees are ${money(est.addOnSaved)} less in total. Monthly add-on fees unchanged.`);
     out.push("", "INCLUDED:", ...est.included.map((x) => `- ${x}`));
     out.push("", "OPTIONS AND QUANTITIES CHOSEN:", ...(est.chosen.length ? est.chosen.map((x) => `- ${x}`) : ["- None"]));
     if (est.lines.length) {
