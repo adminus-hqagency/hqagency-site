@@ -58,4 +58,12 @@ See `OWNER-CHECKLIST.md` for what still needs real details.
 
 ## Holiday mode
 
-`holidayMode` at the top of `js/config.js` is the one switch for the holiday update. While it's `true` the site shows the sliding sale banner (with a pause button that stops all holiday motion), the hero holiday tag, falling snow on the home hero, the Santa hat on the header logo and the lights along the footer, and takes `holiday.discount` (25%) off one-time build prices for new sites and refreshes. Monthly plans, the stand-alone AI help bot and add-ons are never discounted. The regular prices in `pricing` never change, so setting `holidayMode: false` brings everything back as it was. The decorations live in `js/holiday.js` and the "HOLIDAY MODE" block at the end of `css/styles.css`; the banner and hat are drawn in `js/components.js`.
+`holidayMode` at the top of `js/config.js` is the one switch for the holiday update. While it's `true` the site shows the sliding sale banner (with a pause button that stops all holiday motion), the hero holiday tag, snow, string lights and snowy roofs in the 3D street, the Santa hat on the header logo and the lights along the footer, and takes `holiday.discount` (25%) off one-time build prices for new sites and refreshes. Monthly plans, the stand-alone AI help bot and add-ons are never discounted. The regular prices in `pricing` never change, so setting `holidayMode: false` brings everything back as it was. The decorations live in `js/holiday.js` and the "HOLIDAY MODE" block at the end of `css/styles.css`; the banner and hat are drawn in `js/components.js`.
+
+## Home page 3D (light refresh, Dec 2026)
+
+- `scene/` holds the 3D: `street.js` (the main street at the top), `studio.js` (the laptop and phone in the builder), `kit.js` (the models), `screens.js` (the example websites on the screens; those businesses are made up) and `engine.js` (loading, pausing, fallbacks). Three.js is in `scene/vendor/`, so nothing loads from another site.
+- `js/home.js` has the words on the + cards and the builder's options. Every price comes from `js/config.js` and `js/package-pricing.js`.
+- "Get this quoted" saves the choices in the browser tab and opens `build-your-package.html` on the estimate.
+- `scene/stills/` are the pictures shown first, and kept where 3D can't run or data saver is on. After changing a scene or `holidayMode`, redraw them from the `hq-agency` folder with `node scene-tools/stills.mjs`.
+- `css/home.css` is only for the home page. `css/styles.css` is shared, light by default; add `class="dark"` to a section for the asphalt look.

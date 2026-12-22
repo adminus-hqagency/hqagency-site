@@ -32,8 +32,8 @@
   const hat = `<svg class="hat" viewBox="0 0 48 40" aria-hidden="true" focusable="false">
     <path d="M7 29C9 17 17 6.5 30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-3.3.2-4.6 3.5-2.6 8.1L33 29Z" fill="#ff5b23"/>
     <path d="M30 5.5c6.6-.5 11 3.4 11.6 9.7.2 2.6-.4 5-1.7 6.8-.6-4.4-3.4-7.3-7.1-7.1-1.6.1-2.7.9-3.2 2.2-1-5.3 0-9.6.4-11.6Z" fill="#d8431a"/>
-    <rect x="4" y="27" width="32" height="9" rx="4.5" fill="#fffdf8"/>
-    <circle cx="40.5" cy="22.5" r="5.5" fill="#fffdf8"/>
+    <rect x="4" y="27" width="32" height="9" rx="4.5" fill="#fffdf8" stroke="#b9b7b2" stroke-width="1"/>
+    <circle cx="40.5" cy="22.5" r="5.5" fill="#fffdf8" stroke="#b9b7b2" stroke-width="1"/>
     <circle cx="39" cy="21" r="1.4" fill="#ffffff"/>
   </svg>`;
   function promoBanner() {
@@ -83,7 +83,7 @@
         <header class="hdr">
           <div class="wrap hdr__bar">
             <nav class="hdr__nav" aria-label="Main"><ul>${navLinks}</ul></nav>
-            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${H ? `<span class="hdr__logo">${logo(true)}${hat}</span>` : logo(true)}</a>
+            <a class="hdr__brand" href="index.html" aria-label="${esc(b.name)}, home">${H ? `<span class="hdr__logo">${logo(false)}${hat}</span>` : logo(false)}</a>
             <div class="hdr__end">
               ${ig(false)}
               <a class="hdr__link" href="contact.html"${current(this, "contact")}>Contact</a>
@@ -111,7 +111,7 @@
         const banner = promoBanner();
         this.before(skip, banner);
         const s = document.createElement("script");
-        s.src = "js/holiday.js?v=20261219b"; s.defer = true;
+        s.src = "js/holiday.js?v=20261221a"; s.defer = true;
         document.head.append(s);
       }
 
@@ -135,7 +135,7 @@
   class SiteFooter extends HTMLElement {
     connectedCallback() {
       this.innerHTML = `
-        <footer class="site-footer">
+        <footer class="site-footer dark">
           <div class="wrap site-footer__top">
             <div>
               <a class="site-footer__brand" href="index.html" aria-label="${esc(b.name)}, home">${logo(true)}</a>
@@ -162,6 +162,7 @@
             <span>&copy; ${new Date().getFullYear()} ${esc(b.name)} &middot; ${esc(b.city)}, ${esc(b.state)}</span>
             <a href="privacy.html">Privacy policy</a>
           </div>
+          <div class="site-footer__word" aria-hidden="true"><svg viewBox="0 0 1000 128" focusable="false"><text x="500" y="139" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="192" fill="currentColor">HQ AGENCY</text></svg></div>
         </footer>`;
     }
   }

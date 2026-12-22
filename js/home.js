@@ -1,204 +1,139 @@
-/* HQ Agency: home page scene and demo (index.html).
-   - The storefront hero: four steps (website, phone, booking, AI help). On wide screens with
-     motion allowed the scene stays in place while the page scrolls and the step follows the
-     scroll position; the browser keeps the scroll (no wheel handling). Elsewhere the step
-     buttons swap the scene directly. A pointer tilt runs on fine pointers only.
-   - The "See what your website can do" demo: tabs, a quote estimate, booking slots and sample
-     help-bot answers. Every form stops at preventDefault: nothing is sent or stored. */
+/* HQ Agency: home page (index.html).
+   1. Main street: the 3D street (scene/) follows the page scroll through four stops; the browser keeps the
+      scroll, nothing is hijacked. Tabs jump to a stop, + buttons open a short card about that part.
+      Reduced motion: the same street, standing still, changed by the tabs. No WebGL or data saver: pictures.
+   2. Build it here: choices change the example site on the 3D laptop and phone, with the running price from
+      js/package-pricing.js. "Get this quoted" hands the choices to build-your-package.html. */
 (() => {
   "use strict";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const held = matchMedia("(min-width: 1000px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)");
+  const site = window.SITE, P = window.HQPackage, root = document.documentElement;
+  const cfg = P.HQ_PACKAGE_PRICING, money = P.money, range = P.range, tiers = site.pricing.tiers;
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lite = !window.WebGL2RenderingContext || (navigator.connection && navigator.connection.saveData);
+  const scrolls = root.classList.contains("tour-on");
 
-  /* ---------- Storefront hero ---------- */
-  const story = document.querySelector("[data-story]");
-  const rig = document.querySelector("[data-rig]");
-  if (story && rig) {
-    const buttons = [...story.querySelectorAll(".story__steps button")];
-    const say = story.querySelector("[data-say]");
-    const screens = [...rig.querySelectorAll("[data-m]")];
-    const lines = [
-      "<strong>A website built for your business.</strong> Designed around the one thing you want visitors to do: call, book, visit or buy.",
-      "<strong>The same site, laid out for phones.</strong> Most local customers find you on a phone, so we design for it first.",
-      "<strong>Booking without the phone tag.</strong> Customers pick a service and an open time, and you get the details.",
-      "<strong>An AI help bot that knows your business.</strong> It answers from facts you approve, day and night, and hands harder questions to you.",
-    ];
-    let current = -1;
-    const setStep = (n) => {
-      n = Math.max(0, Math.min(3, n));
-      if (n === current) return;
-      current = n;
-      rig.dataset.step = String(n);
-      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
-      const show = n < 2 ? 0 : n;
-      screens.forEach((s) => s.classList.toggle("is-off", Number(s.dataset.m) !== show));
-      if (say) say.innerHTML = lines[n];
-    };
-    const range = () => {
-      const top = story.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72);
-      return { top, len: Math.max(1, story.offsetHeight - (innerHeight - 72)) };
-    };
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        if (!held.matches) return;
-        const { top, len } = range();
-        const p = (scrollY - top) / len;
-        setStep(p < 0 ? 0 : Math.floor(Math.min(0.999, p) * 4));
-      });
-    };
-    buttons.forEach((b) => b.addEventListener("click", () => {
-      const n = Number(b.dataset.step);
-      if (held.matches) {
-        const { top, len } = range();
-        scrollTo({ top: top + len * ((n + 0.5) / 4), behavior: reduce.matches ? "auto" : "smooth" });
-      }
-      setStep(n);
-    }));
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll, { passive: true });
-    held.addEventListener("change", () => { if (!held.matches) setStep(current < 0 ? 0 : current); onScroll(); });
-    setStep(0);
-    onScroll();
-
-    // Pointer tilt: small, fine pointers only, off under reduced motion.
-    const set = rig.querySelector("[data-rig-set]");
-    if (set && matchMedia("(pointer: fine)").matches) {
-      let raf = 0;
-      story.addEventListener("pointermove", (e) => {
-        if (reduce.matches) return;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const r = rig.getBoundingClientRect();
-          const x = (e.clientX - (r.left + r.width / 2)) / r.width;
-          const y = (e.clientY - (r.top + r.height / 2)) / r.height;
-          set.style.setProperty("--ry", `${(x * 6).toFixed(2)}deg`);
-          set.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
-        });
-      });
-      story.addEventListener("pointerleave", () => { set.style.setProperty("--ry", "0deg"); set.style.setProperty("--rx", "0deg"); });
-    }
-  }
-
-  /* ---------- Demo: tabs ---------- */
-  const tabs = [...document.querySelectorAll(".demo__tab")];
-  const select = (tab, focus) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tab.focus();
+  /* ---------- prices in words, always from the config ---------- */
+  const was = (n) => `<s><span class="visually-hidden">Regular price </span>${money(n)}</s> `;
+  const setup = (n) => { const now = P.addOnSale(n); return (now !== n ? was(n) : "") + money(now); };
+  const price = (key) => {
+    const p = P.priceOf(key, cfg, site.pricing);
+    if (!p) return "Priced in your quote";
+    const m = p.monthly ? ` + ${money(p.monthly)}/mo` : "";
+    return p.setupRange ? `${range(P.addOnSale(p.setupRange[0]), P.addOnSale(p.setupRange[1]))}${m}` : setup(p.setup) + m;
   };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t));
-    t.addEventListener("keydown", (e) => {
-      const k = e.key;
-      let j = null;
-      if (k === "ArrowDown" || k === "ArrowRight") j = (i + 1) % tabs.length;
-      if (k === "ArrowUp" || k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
-      if (k === "Home") j = 0;
-      if (k === "End") j = tabs.length - 1;
-      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-    });
+
+  /* ================= 1. Main street ================= */
+  const SPOTS = {
+    website: ["The website", "This shop window is a website: cakes, prices and an order button before anyone scrolls.", () => { const x = site.sale(tiers[0].build); return `${x.on ? was(x.was) : ""}${money(x.now)} to build<small>Launch package, then ${money(tiers[0].monthly)} a month</small>`; }, ["Start with Launch", "build-your-package.html?start=1&tier=launch"]],
+    brand: ["Brand kit", "Logo cleanup, icons and a share image, so the sign over the door and the site match.", () => `${price("basicBrandKit")}<small>Included in Growth and Pro + AI</small>`, ["Compare packages", "pricing.html"]],
+    maps: ["Local search", "We set up your Google Business Profile, so people nearby can find you in search and on Maps.", () => `${price("localSeo")}<small>Included in Growth and Pro + AI</small>`, ["Web design in the Tri-Cities", "web-design-tri-cities.html"]],
+    pages: ["Pages", "Launch has up to 3 pages, Growth up to 6 and Pro + AI up to 10. Give each service its own.", () => `${price("extraPages")} for each extra page`, ["Compare packages", "pricing.html"]],
+    booking: ["Booking calendar", "Your booking provider's calendar, shown on your own site. Customers pick from your open times.", () => `${price("booking:widget")} on any package`, ["Price booking options", "build-your-package.html?start=1"]],
+    estimator: ["Price estimator", "Customers answer two or three questions and see a number before they call.", () => `${price("interactive")}, estimated<small>One is included in Pro + AI</small>`, ["Try the builder", "#builder"]],
+    ideal: ["Ideal Lawncare", "This is the real booking page. Open the preview and click around it.", null, ["Preview the site", "ideal-lawncare.html"]],
+    lawnprice: ["Price by lawn size", "Customers enter their lawn size and see a price, then pick a time.", null, ["Preview the site", "ideal-lawncare.html"]],
+    cities: ["City pages", "Each city Ideal Lawncare serves has its own page, for people searching nearby.", null, ["Preview the site", "ideal-lawncare.html"]],
+    pyn: ["Pyn Visuals", "This is the real home page. Open the preview and click around it.", null, ["Preview the site", "pyn-visuals.html"]],
+    gallery: ["Photo gallery", "Pyn Visuals visitors filter the work by sport, business or video.", () => `${price("gallery")} on Launch<small>Included in Growth and Pro + AI</small>`, ["Preview the site", "pyn-visuals.html"]],
+  };
+  const tour = $("[data-tour]"), pin = $("[data-tour-pin]"), scene = $('[data-scene="street"]'), spotsEl = $("[data-spots]"), card = $("[data-spot-card]");
+  const tabs = $$("[data-go]"), stops = $$("[data-stop]"), stills = $$("[data-still]"), pauseBtn = $("[data-tour-pause]");
+  let engine = null, street = null, stage = null, stop = 0, open = null, dots = {};
+
+  // Pictures for stops 2 to 4 load only where the 3D isn't drawing.
+  const need = (el) => { if (scene.classList.contains("is-live")) return; const so = $("source", el), im = $("img", el); if (so.dataset.srcset) { so.srcset = so.dataset.srcset; delete so.dataset.srcset; } if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+  const setStop = (n) => {
+    if (n === stop) return; stop = n; closeCard(); need(stills[n]);
+    stops.forEach((el, i) => el.classList.toggle("is-on", i === n)); stills.forEach((el, i) => el.classList.toggle("is-on", i === n));
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+    const t = tabs[n], bar = t.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - bar.offsetLeft - 20, behavior: reduce ? "auto" : "smooth" });
+  };
+  const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue("--header-h")) || 72;
+  const travel = () => { const top = tour.getBoundingClientRect().top + scrollY - headerH(); return { top, len: Math.max(1, tour.offsetHeight - pin.offsetHeight) }; };
+  const progress = () => { const { top, len } = travel(); return Math.min(0.9999, Math.max(0, (scrollY - top) / len)); };
+  if (scrolls) { const on = () => setStop(Math.floor(progress() * 4)); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on, { passive: true }); on(); }
+  tabs.forEach((b, i) => b.addEventListener("click", () => {
+    if (scrolls) { const { top, len } = travel(); scrollTo({ top: i ? top + len * (i + 0.5) / 4 : Math.min(scrollY, top), behavior: "smooth" }); return; }
+    setStop(i); if (street) { street.at = i; engine.nudge(street, 0.3); }
+  }));
+
+  function closeCard(back) { if (!open) return; const k = open; open = null; card.hidden = true; dots[k]?.setAttribute("aria-expanded", "false"); stage?.focus(null); if (!scrolls && street) engine.nudge(street, 0.3); if (back) dots[k]?.focus({ preventScroll: true }); }
+  function openCard(k) {
+    if (open === k) return closeCard(true); closeCard(); open = k; const [name, text, cost, link] = SPOTS[k];
+    card.innerHTML = `<button class="spot-card__close" type="button" aria-label="Close">&times;</button><h3>${name}</h3><p>${text}</p>${cost ? `<p class="spot-card__price">${cost()}</p>` : ""}<p><a class="link" href="${link[1]}">${link[0]}</a></p>`;
+    card.hidden = false; dots[k].setAttribute("aria-expanded", "true"); stage.focus(k); if (!scrolls) engine.nudge(street, 0.3); card.focus({ preventScroll: true });
+  }
+  card.addEventListener("click", (e) => { if (e.target.closest(".spot-card__close")) closeCard(true); else if (e.target.closest('a[href^="#"]')) closeCard(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) closeCard(true); });
+  const addDots = (st) => {
+    stage = st;
+    spotsEl.replaceChildren(...st.list.flatMap((l) => l.items).map(({ key }) => { const b = document.createElement("button"); b.type = "button"; b.className = "spot"; b.setAttribute("aria-expanded", "false"); b.innerHTML = `<span class="spot__name">${SPOTS[key][0]}</span>`; b.addEventListener("click", () => openCard(key)); dots[key] = b; return b; }));
+  };
+  const placeDots = (st) => { // each button follows its part of the model
+    const w = scene.clientWidth, h = scene.clientHeight, show = st.out.near < 0.05 && st.out.stop === stop, seen = {};
+    for (const s of st.out.spots) { const b = dots[s.key], on = show && s.on && (!open || open === s.key); seen[s.key] = 1; b.classList.toggle("is-on", on); if (on) b.style.transform = `translate(${Math.round(s.x * w)}px, ${Math.round(s.y * h)}px)`; }
+    for (const k in dots) if (!seen[k]) dots[k].classList.remove("is-on");
+  };
+
+  /* ================= 2. Build it here ================= */
+  const make = $("[data-make]"), makeScene = $('[data-scene="builder"]');
+  const BIZ = [["detail", "Auto detailing"], ["barber", "Barber shop"], ["bakery", "Bakery"], ["build", "Home repair"]];
+  // id, words, price key, the option it sets, the section of the example site it shows
+  const ADDS = [
+    ["gallery", "Photo gallery", "gallery"], ["booking", "Booking calendar", "booking:widget"], ["bot", "AI help bot", "aiBot"], ["seo", "Local SEO", "localSeo"],
+    ["brand", "Basic brand kit", "basicBrandKit"], ["interactive", "Price estimator", "interactive"], ["stats", "Visitor stats", "analytics"],
+  ];
+  const S = { biz: "detail", tier: "growth", pages: 0, on: {} };
+  let builder = null;
+  const fact = () => cfg.tierFacts[S.tier];
+  const included = (id, key) => (id === "interactive" ? fact().interactiveIncluded > 0 : id !== "booking" && cfg.options[key].includedIn.includes(S.tier));
+  const has = (id, key) => included(id, key) || !!S.on[id];
+  const selection = () => { const add = {}; ADDS.forEach(([id, , key]) => { if (cfg.options[key]) add[key] = !!S.on[id] && !included(id, key); }); return { type: "new", tier: S.tier, add, qty: { extraPages: S.pages, extraEditTime: 0, interactive: S.on.interactive && !included("interactive") ? 1 : 0 }, booking: { level: S.on.booking ? "widget" : "none", maintain: false }, complexInteractive: false }; };
+  const look = () => { const o = { biz: S.biz, pages: fact().pages + S.pages }; ADDS.forEach(([id, , key]) => { o[id] = has(id, key); }); return o; };
+  const tick = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+  make.innerHTML = `
+    <fieldset><legend>Example business</legend><div class="pick">${BIZ.map(([id, t]) => `<label><input type="radio" name="m-biz" value="${id}"${id === S.biz ? " checked" : ""} />${t}</label>`).join("")}</div></fieldset>
+    <fieldset><legend>Package</legend><div class="pick pick--3">${tiers.map((t) => `<label><input type="radio" name="m-tier" value="${t.id}"${t.id === S.tier ? " checked" : ""} />${t.name}<small>${money(site.sale(t.build).now)}</small></label>`).join("")}</div></fieldset>
+    <fieldset><legend>What it can do</legend><ul class="adds" role="list">
+      <li><span class="step"><span class="step__ctl"><button type="button" data-page="-1" aria-label="One page fewer">&minus;</button><output data-pages aria-live="polite"></output><button type="button" data-page="1" aria-label="One page more">+</button></span><span class="adds__name">Pages</span></span><span class="adds__price" data-p="pages"></span></li>
+      ${ADDS.map(([id, t]) => `<li><span class="adds__box">${tick}</span><label class="adds__name"><input type="checkbox" name="m-${id}" value="${id}" />${t}</label><span class="adds__price" data-p="${id}"></span></li>`).join("")}
+    </ul></fieldset>
+    <div class="make__total dark"><p class="make__sum" aria-live="polite"><strong data-total></strong><span data-month></span></p><p class="make__fine" data-fine></p><button class="btn" type="submit">Get this quoted</button></div>`;
+  function paint(show) {
+    const est = P.estimate(selection()), t = est.total, saved = (est.pkg.saved || 0) + (est.addOnSaved || 0);
+    $("[data-pages]", make).textContent = fact().pages + S.pages; $('[data-page="-1"]', make).disabled = !S.pages; $('[data-page="1"]', make).disabled = S.pages >= cfg.options.extraPages.max;
+    $('[data-p="pages"]', make).innerHTML = S.pages ? `${S.pages} extra` : `${price("extraPages")} each extra`;
+    ADDS.forEach(([id, , key]) => { const inc = included(id, key), box = $(`[name="m-${id}"]`, make); box.checked = has(id, key); box.disabled = inc; $(`[data-p="${id}"]`, make).innerHTML = inc ? "Included" : price(key); });
+    $("[data-total]", make).innerHTML = `${range(t.setupLo, t.setupHi)}`; $("[data-month]", make).textContent = `to build, then ${range(t.monthlyLo, t.monthlyHi)} a month`;
+    $("[data-fine]", make).textContent = `${saved ? `Holiday sale: you save ${money(saved)}. ` : ""}Sales tax not included.`;
+    if (builder) { builder.stage?.set(look(), show); engine.nudge(builder); }
+  }
+  make.addEventListener("change", (e) => { const n = e.target.name; if (n === "m-biz") { S.biz = e.target.value; paint("top"); } else if (n === "m-tier") { S.tier = e.target.value; paint("top"); } else { S.on[e.target.value] = e.target.checked; paint(e.target.checked ? e.target.value : "top"); } });
+  make.addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (b) { S.pages = Math.max(0, S.pages + Number(b.dataset.page)); paint("top"); } });
+  make.addEventListener("submit", (e) => {
+    e.preventDefault(); const KEY = "hq-package-builder-v2"; let old = {};
+    try { old = JSON.parse(sessionStorage.getItem(KEY) || "{}") || {}; sessionStorage.setItem(KEY, JSON.stringify({ ...old, state: selection(), picked: { type: true, tier: true }, qid: S.on.booking ? "provider" : "review" })); } catch {}
+    location.href = "build-your-package.html?start=1";
   });
+  paint();
+  // Small screens: the help bubble would cover the running total, so it steps aside while the options are in view.
+  new IntersectionObserver(([e]) => root.classList.toggle("bot-away", e.isIntersecting && innerWidth <= 1000), { rootMargin: "-45% 0px -10% 0px" }).observe(make);
 
-  const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
-
-  /* ---------- Demo: quote ---------- */
-  const quote = document.querySelector('[data-demo="quote"]');
-  if (quote) {
-    const total = quote.querySelector("[data-demo-total]");
-    const done = quote.querySelector("[data-demo-done]");
-    const calc = () => {
-      const size = Number(quote.querySelector('[name="size"]:checked').value);
-      const pkg = Number(quote.querySelector('[name="pkg"]:checked').value);
-      total.textContent = money(size === 1 ? pkg : Math.round((pkg * size) / 10) * 10 - 1);
-      return total.textContent;
-    };
-    quote.addEventListener("change", () => { calc(); done.hidden = true; });
-    quote.addEventListener("submit", (e) => {
-      e.preventDefault(); // demo: never sent
-      const fields = [["name", "ex-name-err"], ["contact", "ex-phone-err"]];
-      let first = null;
-      fields.forEach(([n, id]) => {
-        const el = quote.querySelector(`[name="${n}"]`);
-        const bad = !el.value.trim();
-        el.setAttribute("aria-invalid", String(bad));
-        document.getElementById(id).hidden = !bad;
-        if (bad && !first) first = el;
-      });
-      if (first) { first.focus(); done.hidden = true; return; }
-      const name = quote.querySelector('[name="name"]').value.trim().split(/\s+/)[0];
-      done.textContent = `Demo only: on a real site, Ridgeline would now get ${name}'s request for ${calc()} and reply. Nothing was sent.`;
-      done.hidden = false;
-    });
-    calc();
-  }
-
-  /* ---------- Demo: booking ---------- */
-  const book = document.querySelector('[data-demo="book"]');
-  if (book) {
-    const daysEl = book.querySelector("[data-demo-days]");
-    const timesEl = book.querySelector("[data-demo-times]");
-    const done = book.querySelector("[data-demo-done]");
-    // Fixed sample week, so it never depends on today's date.
-    const days = [["Thu", "18"], ["Fri", "19"], ["Sat", "20"], ["Mon", "22"]];
-    const slots = ["8:00 am", "10:30 am", "1:00 pm", "3:30 pm"];
-    const taken = { 0: [0, 2], 1: [0], 2: [1, 2, 3], 3: [3] };
-    daysEl.innerHTML = days.map(([d, n], i) => `<label><input type="radio" name="day" value="${i}"${i === 1 ? " checked" : ""} /><span>${d} ${n}</span></label>`).join("");
-    const drawTimes = () => {
-      const d = Number(book.querySelector('[name="day"]:checked').value);
-      const busy = taken[d] || [];
-      const free = slots.map((_, i) => i).filter((i) => !busy.includes(i));
-      timesEl.innerHTML = slots.map((s, i) => {
-        const off = busy.includes(i);
-        return `<label><input type="radio" name="time" value="${s}"${off ? " disabled" : ""}${i === free[0] ? " checked" : ""} /><span>${s}${off ? '<span class="visually-hidden"> (taken)</span>' : ""}</span></label>`;
-      }).join("");
-    };
-    book.addEventListener("change", (e) => { if (e.target.name === "day") drawTimes(); done.hidden = true; });
-    book.addEventListener("submit", (e) => {
-      e.preventDefault(); // demo: never booked or sent
-      const svc = book.querySelector('[name="svc"]:checked').value;
-      const d = days[Number(book.querySelector('[name="day"]:checked').value)];
-      const t = book.querySelector('[name="time"]:checked');
-      done.textContent = t
-        ? `Demo only: ${svc} on ${d[0]} ${d[1]} at ${t.value} would now be held, and Ridgeline would get the details. Nothing was booked or sent.`
-        : "Every time that day is taken. Pick another day.";
-      done.hidden = false;
-    });
-    drawTimes();
-  }
-
-  /* ---------- Demo: sample help-bot answers (written for the demo, not AI) ---------- */
-  const bot = document.querySelector('[data-demo="bot"]');
-  if (bot) {
-    const log = bot.querySelector("[data-demo-log]");
-    const answers = [
-      "Yes. We come to homes and workplaces in <b>Kennewick, Richland and Pasco</b>, and West Richland too.",
-      "A full detail takes about <b>3 to 4 hours</b>, depending on the vehicle. You can stay or leave the keys with us.",
-      "Saturday the 20th has one opening left, at <b>8:00 am</b>. Want me to open booking with that time picked?",
-      "I'm not sure about boats, so I don't want to guess. <b>Leave your number</b> and the owner will text you back today.",
-    ];
-    const qs = [...bot.querySelectorAll("[data-q]")];
-    let timer = 0;
-    qs.forEach((b) => b.addEventListener("click", () => {
-      clearTimeout(timer);
-      qs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      const me = document.createElement("p");
-      me.className = "ex__msg ex__msg--me";
-      me.textContent = b.textContent;
-      const reply = document.createElement("p");
-      reply.className = "ex__msg";
-      log.replaceChildren(me, reply);
-      const answer = answers[Number(b.dataset.q)];
-      if (reduce.matches) { reply.innerHTML = answer; return; }
-      reply.innerHTML = '<span class="ex__typing" aria-label="Typing"><i></i><i></i><i></i></span>';
-      timer = setTimeout(() => { reply.innerHTML = answer; }, 650);
-    }));
-  }
+  /* ================= the 3D, after the page itself is ready ================= */
+  if (lite) return;
+  const start = async () => {
+    try {
+      const f = document.fonts; if (f) await Promise.race([Promise.all(["700 20px 'Inter Tight'", "800 20px 'Inter Tight'", "500 20px 'Familjen Grotesk'", "600 20px 'Familjen Grotesk'", "700 20px 'Familjen Grotesk'"].map((x) => f.load(x))), new Promise((r) => setTimeout(r, 2500))]);
+      engine = await import("../scene/engine.js?v=20261221a");
+      street = engine.add(scene, { opts: { snow: !!site.holidayMode }, track: scrolls ? tour : null, now: true, onmount: addDots, onframe: placeDots, failed: () => { need(stills[stop]); root.classList.remove("tour-on"); spotsEl.replaceChildren(); card.hidden = true; pauseBtn.hidden = true; } });
+      if (!street) return; street.pin = pin; street.top = headerH(); if (!scrolls) street.at = stop;
+      builder = engine.add(makeScene, { onmount: (st) => st.set(look(), "top") });
+      if (reduce) { engine.pause(true); return; }
+      const setPause = (v) => { engine.pause(v); pauseBtn.setAttribute("aria-pressed", String(v)); pauseBtn.setAttribute("aria-label", v ? "Play the street animation" : "Pause the street animation"); };
+      pauseBtn.hidden = false; pauseBtn.addEventListener("click", () => setPause(pauseBtn.getAttribute("aria-pressed") !== "true"));
+      setPause(root.classList.contains("holiday-paused")); document.addEventListener("holiday:pause", (e) => setPause(e.detail));
+    } catch (e) { console.warn("3D scenes didn't start; the pictures stay.", e); }
+  };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
 })();

@@ -10,9 +10,9 @@
   <meta name="geo.region" content="US-WA" />
   <meta name="geo.placename" content="Kennewick, Washington" />
   <meta name="theme-color" content="#f4f4f2" />
-  <link rel="icon" href="favicon.svg?v=20261219b" type="image/svg+xml" />
-  <link rel="icon" href="assets/brand/favicon-32.png?v=20261219b" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261219b" />
+  <link rel="icon" href="favicon.svg?v=20261221a" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png?v=20261221a" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261221a" />
   <link rel="canonical" href="https://hqagencys.com/" />
   <meta property="og:site_name" content="HQ Agency" />
   <meta property="og:type" content="website" />
@@ -28,12 +28,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261219b" />
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="js/config.js?v=20261219b"></script>
-  <script src="js/components.js?v=20261219b" defer></script>
-  <script src="js/main.js?v=20261219b" defer></script>
-  <script src="js/home.js?v=20261219b" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261221a" />
+  <link rel="stylesheet" href="css/home.css?v=20261221a" />
+  <link rel="preload" as="image" type="image/webp" href="scene/stills/street-1.webp" media="(min-width: 760px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="scene/stills/street-1-tall.webp" media="(max-width: 759.98px)" fetchpriority="high" />
+  <script>
+    /* js: scripts run. tour-on: the 3D street follows the scroll (WebGL 2, motion allowed, no data saver). */
+    (function (d) { d.classList.add("js"); if (window.WebGL2RenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) d.classList.add("tour-on"); })(document.documentElement);
+  </script>
+  <script src="js/config.js?v=20261221a"></script>
+  <script src="js/components.js?v=20261221a" defer></script>
+  <script src="js/package-pricing.js?v=20261221a" defer></script>
+  <script src="js/main.js?v=20261221a" defer></script>
+  <script src="js/home.js?v=20261221a" defer></script>
   <script src="https://hq-help-bot.hq-help-bot.workers.dev/widget.js" defer></script>
   <script type="application/ld+json">
 {
@@ -270,232 +277,71 @@
   <site-header current="home"></site-header>
 
   <main id="main">
-    <!-- 1. HERO: the digital storefront. Copy is real HTML; the devices are drawn in HTML/CSS
-         (concept UI for a fictional business), held in place on wide screens while the page scrolls. -->
-    <section class="story smoke" aria-labelledby="hero-title" data-story>
-      <div class="story__pin" data-snow>
-        <div class="wrap">
-          <div class="story__frame">
-            <div class="story__copy" data-enter>
-              <p class="hero__tag" data-holiday-tag hidden></p>
-              <p class="eyebrow">Web design in Kennewick &amp; the Tri-Cities, WA</p>
-              <h1 class="display h1" id="hero-title">Your website should do more than <em>look good.</em></h1>
-              <p class="lede">Custom websites, interactive booking experiences and AI help bots built for Washington businesses.</p>
-              <div class="actions">
-                <a class="btn" href="build-your-package.html?start=1">Build your package</a>
-                <a class="link" href="client-work.html">Explore our work <span class="arrow" aria-hidden="true">&rarr;</span></a>
-              </div>
-              <ol class="story__steps" aria-label="What one website can do">
-                <li><button type="button" data-step="0" aria-pressed="true"><span>01</span>Website</button></li>
-                <li><button type="button" data-step="1" aria-pressed="false"><span>02</span>Phone</button></li>
-                <li><button type="button" data-step="2" aria-pressed="false"><span>03</span>Booking</button></li>
-                <li><button type="button" data-step="3" aria-pressed="false"><span>04</span>AI help</button></li>
-              </ol>
-              <p class="story__say" aria-live="polite" data-say>
-                <strong>A website built for your business.</strong> Designed around the one thing you want visitors to do: call, book, visit or buy.
-              </p>
-            </div>
-
-            <div class="story__stage">
-              <div class="rig" data-rig data-step="0" aria-hidden="true">
-                <div class="rig__set" data-rig-set>
-                  <div class="rig__floor"></div>
-                  <!-- Laptop: the example business's website -->
-                  <div class="lap">
-                    <div class="lap__lid">
-                      <span class="lap__cam"></span>
-                      <div class="lap__screen">
-                        <div class="ui">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="car-paint" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".2" stop-color="#eef1f4"/>
-      <stop offset=".42" stop-color="#c3cad2"/>
-      <stop offset=".52" stop-color="#8a939e"/>
-      <stop offset=".64" stop-color="#d7dde3"/>
-      <stop offset=".82" stop-color="#9aa3ad"/>
-      <stop offset="1" stop-color="#3d434b"/>
-    </linearGradient>
-    <linearGradient id="car-sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".3" stop-color="#fff" stop-opacity=".55"/>
-      <stop offset=".55" stop-color="#fff" stop-opacity=".12"/>
-      <stop offset=".8" stop-color="#fff" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="car-glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a9bccd"/>
-      <stop offset=".35" stop-color="#3c4d5e"/>
-      <stop offset="1" stop-color="#0a0f15"/>
-    </linearGradient>
-    <linearGradient id="car-glass-hl" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="car-rim" cx=".42" cy=".38" r=".7">
-      <stop offset="0" stop-color="#f4f6f8"/>
-      <stop offset=".45" stop-color="#aab1ba"/>
-      <stop offset=".8" stop-color="#5a616b"/>
-      <stop offset="1" stop-color="#2b2f35"/>
-    </radialGradient>
-    <radialGradient id="car-tire" cx=".5" cy=".5" r=".5">
-      <stop offset=".72" stop-color="#16171a"/>
-      <stop offset=".92" stop-color="#2a2c30"/>
-      <stop offset="1" stop-color="#0a0a0b"/>
-    </radialGradient>
-    <radialGradient id="car-head" cx=".3" cy=".5" r=".8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".6" stop-color="#d9ecff"/>
-      <stop offset="1" stop-color="#8fb3d9"/>
-    </radialGradient>
-    <filter id="car-blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
-    <filter id="car-glow" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
-
-    <g id="car-wheel">
-      <circle r="44" fill="url(#car-tire)"/>
-      <circle r="31" fill="#121316"/>
-      <circle r="29" fill="url(#car-rim)"/>
-      <g stroke="#3a3f46" stroke-width="7" stroke-linecap="round">
-        <path d="M0 -6 L0 -26"/><path d="M0 -6 L0 -26" transform="rotate(72)"/><path d="M0 -6 L0 -26" transform="rotate(144)"/><path d="M0 -6 L0 -26" transform="rotate(216)"/><path d="M0 -6 L0 -26" transform="rotate(288)"/>
-      </g>
-      <g stroke="#dfe3e8" stroke-width="2.5" stroke-linecap="round" opacity=".9">
-        <path d="M-2 -7 L-2 -25"/><path d="M-2 -7 L-2 -25" transform="rotate(72)"/><path d="M-2 -7 L-2 -25" transform="rotate(144)"/><path d="M-2 -7 L-2 -25" transform="rotate(216)"/><path d="M-2 -7 L-2 -25" transform="rotate(288)"/>
-      </g>
-      <path d="M-24.5 -6 A 25 25 0 0 1 -6 -24.3" fill="none" stroke="#c4432f" stroke-width="5" stroke-linecap="round"/>
-      <circle r="7" fill="#5b616a"/><circle r="3.4" fill="#d9dde2"/>
-    </g>
-
-    <symbol id="car" viewBox="0 0 650 240">
-      <!-- floor shadow and reflection -->
-      <ellipse cx="330" cy="214" rx="300" ry="13" fill="#000" opacity=".7" filter="url(#car-blur)"/>
-      <ellipse cx="330" cy="212" rx="220" ry="5" fill="#000" opacity=".8" filter="url(#car-glow)"/>
-      <!-- body -->
-      <path d="M40 160 C38 142 46 128 70 121 C110 112 160 104 206 100 C234 97 252 85 278 66 C302 50 332 42 374 41 C420 40 458 46 494 66 C514 77 532 87 562 92 C592 97 608 107 612 124 L614 148 C614 160 606 168 594 170 L532 170 A50 50 0 0 0 432 170 L200 170 A50 50 0 0 0 100 170 L58 170 C46 170 40 166 40 160 Z" fill="url(#car-paint)" stroke="#2a3037" stroke-width="1.2"/>
-      <!-- side sheen -->
-      <path d="M62 132 C200 116 420 110 608 118 L609 132 C420 125 210 130 62 148 Z" fill="url(#car-sheen)" opacity=".75"/>
-      <!-- shoulder line -->
-      <path d="M72 124 C190 108 340 104 606 112" fill="none" stroke="#5d6670" stroke-opacity=".55" stroke-width="1.4"/><path d="M72 126 C190 110 340 106 606 114" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>
-      <!-- rocker -->
-      <path d="M204 158 L428 158" stroke="#000" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
-      <path d="M206 152 L426 152" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
-      <!-- greenhouse -->
-      <path d="M218 101 C244 97 262 84 286 68 C308 54 336 48 374 47 C414 47 446 53 474 68 C486 75 495 82 502 90 C420 93 300 98 218 103 Z" fill="url(#car-glass)"/>
-      <path d="M236 98 C260 90 278 74 300 62 C318 53 340 50 360 49 L330 96 Z" fill="url(#car-glass-hl)" opacity=".6"/>
-      <path d="M371 48 L376 48 L380 95 L373 96 Z" fill="#0b0e12"/>
-      <path d="M218 103 C300 98 420 93 502 90" fill="none" stroke="#1d2228" stroke-width="2.2"/>
-      <!-- doors -->
-      <path d="M298 106 L294 162 M384 104 L388 162" stroke="#4a525c" stroke-opacity=".8" stroke-width="1.4" fill="none"/>
-      <path d="M328 118 L346 117 M414 116 L432 115" stroke="#3e464f" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
-      <!-- mirror -->
-      <path d="M244 100 C246 92 258 90 266 92 L264 102 C258 104 250 104 244 100 Z" fill="#c9cfd6" stroke="#6b737c" stroke-width="1"/>
-      <!-- lights -->
-      <path d="M44 134 C58 126 84 121 108 121 C100 129 78 136 52 140 Z" fill="url(#car-head)"/>
-      <path d="M44 134 C58 126 84 121 108 121" stroke="#fff" stroke-width="1" fill="none" opacity=".9"/>
-      <ellipse cx="62" cy="134" rx="22" ry="7" fill="#d6ebff" opacity=".45" filter="url(#car-glow)"/>
-      <path d="M594 104 C604 107 610 113 612 121 L592 119 Z" fill="#ff4a3d"/>
-      <ellipse cx="604" cy="114" rx="10" ry="5" fill="#ff4a3d" opacity=".6" filter="url(#car-glow)"/>
-      <!-- grille and lower intake -->
-      <path d="M48 154 C70 150 92 150 112 152" stroke="#000" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <!-- wheel wells -->
-      <path d="M100 170 A50 50 0 0 1 200 170 Z M432 170 A50 50 0 0 1 532 170 Z" fill="#06070a"/>
-      <!-- wheels -->
-      <use href="#car-wheel" x="150" y="168"/>
-      <use href="#car-wheel" x="482" y="168"/>
-      <!-- arch lips -->
-      <path d="M96 168 A54 54 0 0 1 204 168" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
-      <path d="M428 168 A54 54 0 0 1 536 168" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
-    </symbol>
-  </defs>
-</svg>
-                          <div class="ui__shell">
-                            <div class="ui__util"><span>Mobile detailing &middot; Kennewick, Richland, Pasco &amp; West Richland</span><span>Mon&ndash;Sat &middot; 7am&ndash;6pm</span></div>
-                            <div class="ui__nav"><span class="ui__brand"><svg class="logo-drop" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1 C10 1 2 10.5 2 15.5 A8 8 0 0 0 18 15.5 C18 10.5 10 1 10 1 Z" fill="currentColor"/><path d="M6.5 15.5 A3.6 3.6 0 0 0 10 19.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg><span>Ridgeline<small>Detail Co.</small></span></span><span class="ui__links"><span>Services</span><span>Packages</span><span>Ceramic coating</span><span>Gallery</span><span>FAQ</span></span><span class="ui__cta">Book now</span></div>
-                            <div class="ui__hero">
-                              <div class="ui__copy">
-                                <p class="ui__kicker">Mobile auto detailing &middot; Tri-Cities, WA</p>
-                                <p class="ui__h">Showroom shine, in your driveway.</p>
-                                <p class="ui__p">Hand wash, interior deep clean and ceramic coating at your home or work. Pick a package and book a time in under a minute.</p>
-                                <p class="ui__btns"><span>Book a detail</span><span>See packages</span></p>
-                                <ul class="ui__trust"><li>We bring water &amp; power</li><li>Fully insured</li><li>Pay when it&rsquo;s done</li></ul>
-                              </div>
-                              <div class="ui__stage"><svg class="car" viewBox="0 0 650 240" aria-hidden="true"><use href="#car"/></svg><span class="ui__chip ui__chip--a">Paint correction</span><span class="ui__chip ui__chip--b">9H ceramic</span></div>
-                            </div>
-                            <div class="ui__pk">
-                              <div class="ui__pkhead"><b>Detail packages</b><span>Sedan prices &middot; SUVs and trucks add $20&ndash;$40</span></div>
-                              <div class="ui__pkrow">
-                                <div class="ui__card"><b>Express wash</b><em>$49</em><span>Foam hand wash, wheels, tires, glass</span><i>About 1 hr</i></div>
-                                <div class="ui__card"><b>Interior detail</b><em>$149</em><span>Vacuum, shampoo, steam, leather care</span><i>About 2 hrs</i></div>
-                                <div class="ui__card ui__card--hot"><b>Full detail <small>Most booked</small></b><em>$249</em><span>Everything inside and out, plus wax</span><i>3&ndash;4 hrs</i></div>
-                                <div class="ui__card"><b>Ceramic coating</b><em>from $599</em><span>Paint correction and a 3-year coating</span><i>1 day</i></div>
-                              </div>
-                            </div>
-                            <span class="ui__bubble"><i><svg class="logo-drop" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1 C10 1 2 10.5 2 15.5 A8 8 0 0 0 18 15.5 C18 10.5 10 1 10 1 Z" fill="currentColor"/><path d="M6.5 15.5 A3.6 3.6 0 0 0 10 19.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg></i>Ask Ridgeline</span>
-                          </div>
-                          <div class="ui__shell ui__shell--m">
-                            <div class="ui__nav"><span class="ui__brand"><svg class="logo-drop" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1 C10 1 2 10.5 2 15.5 A8 8 0 0 0 18 15.5 C18 10.5 10 1 10 1 Z" fill="currentColor"/><path d="M6.5 15.5 A3.6 3.6 0 0 0 10 19.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg><span>Ridgeline</span></span><span class="ui__burger"></span></div>
-                            <div class="ui__hero">
-                              <div class="ui__copy">
-                                <p class="ui__kicker">Mobile detailing &middot; Tri-Cities</p>
-                                <p class="ui__h">Showroom shine, in your driveway.</p>
-                                <p class="ui__btns"><span>Book a detail</span></p>
-                              </div>
-                              <div class="ui__stage"><svg class="car" viewBox="0 0 650 240" aria-hidden="true"><use href="#car"/></svg></div>
-                            </div>
-                            <div class="ui__pk"><div class="ui__card"><b>Express wash</b><em>$49</em></div><div class="ui__card ui__card--hot"><b>Full detail</b><em>$249</em></div></div>
-                          </div>
-                          <span class="ui__tag">Concept UI &middot; fictional business</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="lap__deck"><div class="lap__base"></div></div>
-                  </div>
-                  <!-- Phone: the same business on a phone, then booking, then AI help -->
-                  <div class="ph">
-                    <div class="ph__body">
-                      <div class="ph__screen">
-                        <span class="ph__island"></span>
-                        <div class="m" data-m="0">
-                          <div class="m__top"><span class="m__brand"><svg class="logo-drop" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1 C10 1 2 10.5 2 15.5 A8 8 0 0 0 18 15.5 C18 10.5 10 1 10 1 Z" fill="currentColor"/><path d="M6.5 15.5 A3.6 3.6 0 0 0 10 19.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>Ridgeline</span><span class="m__burger"></span></div>
-                          <div class="m__hero">
-                            <p class="m__kicker">Mobile detailing &middot; Tri-Cities</p>
-                            <p class="m__h">Showroom shine, in your driveway.</p>
-                            <div class="m__stage"><svg class="car" viewBox="0 0 650 240" aria-hidden="true"><use href="#car"/></svg></div>
-                            <span class="m__btn">Book a detail</span>
-                            <ul class="m__trust"><li>We bring water &amp; power</li><li>Pay when it&rsquo;s done</li></ul>
-                          </div>
-                          <div class="m__pk"><p class="m__label">Packages</p><span class="m__opt">Express wash <b>$49</b></span><span class="m__opt is-on">Full detail <b>$249</b></span></div>
-                        </div>
-                        <div class="m is-off" data-m="2">
-                          <div class="m__top"><span class="m__back">&larr;</span><span class="m__title">Book a detail</span><span class="m__step">2 of 3</span></div>
-                          <div class="m__prog"><i></i></div>
-                          <p class="m__label">Vehicle</p>
-                          <div class="m__seg"><span>Sedan</span><span class="is-on">SUV</span><span>Truck</span></div>
-                          <p class="m__label">Package</p>
-                          <div class="m__opts"><span class="m__opt">Interior detail <b>$169</b></span><span class="m__opt is-on">Full detail <b>$279</b></span></div>
-                          <p class="m__label">Friday, Dec 19</p>
-                          <div class="m__slots"><span class="is-taken">8:00</span><span class="is-on">10:30</span><span>1:00</span><span>3:30</span><span class="is-taken">5:00</span><span>6:30</span></div>
-                          <div class="m__sum"><span>Full detail &middot; SUV<small>Fri 10:30am &middot; at your address</small></span><b>$279</b></div>
-                          <span class="m__btn">Confirm booking</span>
-                          <span class="m__note">Concept UI &middot; fictional business</span>
-                        </div>
-                        <div class="m is-off" data-m="3">
-                          <div class="m__top m__top--chat"><span class="m__av"><svg class="logo-drop" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1 C10 1 2 10.5 2 15.5 A8 8 0 0 0 18 15.5 C18 10.5 10 1 10 1 Z" fill="currentColor"/><path d="M6.5 15.5 A3.6 3.6 0 0 0 10 19.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg></span><span class="m__title">Ridgeline help<small>Usually answers right away</small></span></div>
-                          <div class="m__chat">
-                            <p class="m__msg">Hi! Ask about packages, prices or booking.</p>
-                            <p class="m__msg m__msg--me">Do you come to Pasco?</p>
-                            <p class="m__msg">Yes. We detail at homes and workplaces in <b>Kennewick, Richland and Pasco</b>, and we bring our own water and power.</p>
-                            <p class="m__msg m__msg--me">How long is a full detail?</p>
-                            <p class="m__msg">About 3 to 4 hours. Friday at 10:30am is open. <b>Book it?</b></p>
-                          </div>
-                          <div class="m__chips"><span>Book Friday 10:30</span><span>Ceramic coating</span></div>
-                          <span class="m__input">Ask a question&hellip;<i>&uarr;</i></span>
-                          <span class="m__note">Concept UI &middot; fictional business</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+    <!-- 1. MAIN STREET: a 3D street that follows the scroll (scene/, js/home.js). The pictures below show first,
+         and stay where 3D can't run. All the words are here in the page. -->
+    <section class="tour" aria-labelledby="hero-title" data-tour>
+      <div class="tour__pin" data-tour-pin>
+        <div class="tour__scene" data-scene="street">
+          <div class="tour__stills" aria-hidden="true">
+            <picture data-still="0" class="is-on"><source media="(max-width: 759.98px)" srcset="scene/stills/street-1-tall.webp" width="1000" height="960" /><img src="scene/stills/street-1.webp" alt="" width="1920" height="800" fetchpriority="high" decoding="async" /></picture>
+            <picture data-still="1"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-2-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-2.webp" alt="" width="1920" height="800" decoding="async" /></picture>
+            <picture data-still="2"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-3-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-3.webp" alt="" width="1920" height="800" decoding="async" /></picture>
+            <picture data-still="3"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-4-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-4.webp" alt="" width="1920" height="800" decoding="async" /></picture>
+          </div>
+          <div class="tour__spots" data-spots></div>
+          <div class="spot-card" data-spot-card role="region" aria-label="About this part" tabindex="-1" hidden></div>
+        </div>
+        <div class="road dark">
+          <div class="wrap">
+            <div class="road__say">
+              <div class="stop is-on" data-stop="0">
+                <div class="stop__main">
+                  <p class="stop__kicker">Web design in Kennewick &amp; the Tri-Cities, WA <span class="hero__tag" data-holiday-tag hidden></span></p>
+                  <h1 class="display stop__h" id="hero-title">Your website should do more than look good.</h1>
                 </div>
+                <div class="stop__side">
+                  <p>Custom websites, interactive booking experiences and AI help bots built for Washington businesses.</p>
+                  <div class="actions"><a class="btn" href="build-your-package.html?start=1">Build your package</a><a class="link" href="#work">Explore our work</a></div>
+                </div>
+              </div>
+              <div class="stop" data-stop="1">
+                <div class="stop__main">
+                  <p class="stop__kicker">An example shop we made up</p>
+                  <h2 class="display stop__h">Bookings come in while you work.</h2>
+                </div>
+                <div class="stop__side">
+                  <p>Customers pick a package and an open time on their phone. The shop gets the details, and nobody plays phone tag.</p>
+                  <div class="actions"><a class="btn" href="#builder">Try the builder</a><a class="link" href="services.html">See our services</a></div>
+                </div>
+              </div>
+              <div class="stop" data-stop="2">
+                <div class="stop__main">
+                  <p class="stop__kicker">Real client, live now</p>
+                  <h2 class="display stop__h">Ideal Lawncare prices the job online.</h2>
+                </div>
+                <div class="stop__side">
+                  <p>Customers see a price from their lawn size and book a time, and each city they serve has its own page.</p>
+                  <div class="actions"><a class="btn" href="ideal-lawncare.html">Preview the site</a><a class="link" href="https://ideal-lawncare.pages.dev/" target="_blank" rel="noopener">Visit it live<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+                </div>
+              </div>
+              <div class="stop" data-stop="3">
+                <div class="stop__main">
+                  <p class="stop__kicker">Real client, live now</p>
+                  <h2 class="display stop__h">Pyn Visuals puts the photos first.</h2>
+                </div>
+                <div class="stop__side">
+                  <p>Sports photo and video in Kennewick, with a portfolio you can filter and booking by form, call or text.</p>
+                  <div class="actions"><a class="btn" href="pyn-visuals.html">Preview the site</a><a class="link" href="https://pynvisuals.com/" target="_blank" rel="noopener">Visit it live<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+                </div>
+              </div>
+            </div>
+            <div class="road__bar">
+              <button class="road__pause" type="button" data-tour-pause aria-pressed="false" aria-label="Pause the street animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
+              <div class="road__tabs" role="group" aria-label="Stops on the street">
+                <button type="button" data-go="0" aria-pressed="true">Main street</button>
+                <button type="button" data-go="1" aria-pressed="false">Auto detail</button>
+                <button type="button" data-go="2" aria-pressed="false">Ideal Lawncare</button>
+                <button type="button" data-go="3" aria-pressed="false">Pyn Visuals</button>
               </div>
             </div>
           </div>
@@ -503,12 +349,27 @@
       </div>
     </section>
 
+    <!-- 2. BUILD IT HERE: options on the right change the site on the 3D laptop and phone. Prices: js/package-pricing.js -->
+    <section class="make" aria-labelledby="make-title" id="builder">
+      <div class="make__grid">
+        <form class="make__panel" data-make novalidate>
+          <noscript><p><a href="pricing.html">See every package and price</a>.</p></noscript>
+        </form>
+        <div class="make__stage">
+          <div class="make__head">
+            <h2 class="display h2" id="make-title">Build a website, see the price</h2>
+            <p>Pick a business and turn things on. The example site changes as you go.</p>
+          </div>
+          <div class="make__scene" data-scene="builder"><img src="scene/stills/builder.webp" alt="An example detailing website on a laptop and a phone." width="1600" height="1000" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. CLIENT WORK: real sites only -->
-    <section class="sec tone" aria-labelledby="work-title" id="work">
+    <section class="sec light" aria-labelledby="work-title" id="work">
       <div class="wrap">
         <div class="grid sec-head">
           <div class="sec-head__main">
-            <p class="eyebrow">Client work</p>
             <h2 class="display h2" id="work-title">Real websites, live for real Tri-Cities businesses</h2>
           </div>
           <div class="sec-head__side"><p class="lede">Every site here is live. Open a preview and click around the real thing.</p></div>
@@ -520,7 +381,7 @@
               <div class="case__phone"><img src="assets/work/pyn-visuals-phone.jpg" srcset="assets/work/pyn-visuals-phone-390.jpg 390w, assets/work/pyn-visuals-phone.jpg 780w" sizes="190px" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div>
             </div>
             <div class="case__text">
-              <p class="case__index">01 &middot; Live</p>
+              <p class="case__index">Live</p>
               <h3 id="c-pyn-visuals">Pyn Visuals</h3>
               <p class="case__where">Sports photo and video &middot; Kennewick, WA</p>
               <p>Dark, cinematic and built around the photos, with a portfolio you can filter by sport, business or video, and booking by quote form, call or text.</p>
@@ -536,7 +397,7 @@
               <div class="case__phone"><img src="assets/work/ideal-lawncare-book-phone.jpg" srcset="assets/work/ideal-lawncare-book-phone-390.jpg 390w, assets/work/ideal-lawncare-book-phone.jpg 780w" sizes="190px" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div>
             </div>
             <div class="case__text">
-              <p class="case__index">02 &middot; Live</p>
+              <p class="case__index">Live</p>
               <h3 id="c-ideal-lawncare">Ideal Lawncare</h3>
               <p class="case__where">Lawn care &middot; Kennewick, Pasco and Richland, WA</p>
               <p>Customers see a price from their lawn size and book a time online. Each service and city has its own page, and an AI help bot answers from approved facts.</p>
@@ -550,181 +411,79 @@
       </div>
     </section>
 
-    <!-- 3. DEMO: what a website can do, on a fictional business. Nothing here is sent anywhere. -->
-    <section class="sec light" aria-labelledby="demo-title" id="demo">
-      <div class="wrap demo">
-        <div class="demo__side">
-          <p class="eyebrow">Try it</p>
-          <h2 class="display h2" id="demo-title" style="margin-top:1.25rem">See what your website can do</h2>
-          <p class="lede" style="margin-top:1.25rem">Three things a customer can do on a site we build, shown on a fictional detailing business. Click through them. Nothing you enter is sent.</p>
-          <div class="demo__tabs" role="tablist" aria-label="Website features">
-            <button class="demo__tab" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="true" type="button"><span>01</span><b>Quote request</b><small>A price before they call</small></button>
-            <button class="demo__tab" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="false" tabindex="-1" type="button"><span>02</span><b>Booking</b><small>A time without the phone tag</small></button>
-            <button class="demo__tab" role="tab" id="tab-bot" aria-controls="panel-bot" aria-selected="false" tabindex="-1" type="button"><span>03</span><b>AI help bot</b><small>Answers from approved facts</small></button>
-          </div>
-        </div>
-        <div class="demo__main">
-          <div class="browser">
-            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">ridgeline-detail.example</span><span class="browser__flag">Demo</span></div>
-            <div class="browser__body ex">
-              <p class="ex__name"><i aria-hidden="true"></i>Ridgeline Detail Co. <span class="visually-hidden">(a fictional business)</span></p>
-
-              <form class="ex__panel" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" data-demo="quote" novalidate>
-                <h3 class="ex__h">Get a price in seconds</h3>
-                <p class="ex__p">Pick your vehicle and the clean you want.</p>
-                <div class="ex__grid">
-                  <fieldset>
-                    <legend>Vehicle</legend>
-                    <div class="ex__seg">
-                      <label><input type="radio" name="size" value="1" checked /><span>Car</span></label>
-                      <label><input type="radio" name="size" value="1.2" /><span>SUV</span></label>
-                      <label><input type="radio" name="size" value="1.35" /><span>Truck</span></label>
-                    </div>
-                  </fieldset>
-                  <fieldset>
-                    <legend>Clean</legend>
-                    <div class="ex__seg">
-                      <label><input type="radio" name="pkg" value="49" checked /><span>Express</span></label>
-                      <label><input type="radio" name="pkg" value="149" /><span>Interior</span></label>
-                      <label><input type="radio" name="pkg" value="249" /><span>Full</span></label>
-                    </div>
-                  </fieldset>
-                  <div>
-                    <label class="ex__lbl" for="ex-name">Your name</label>
-                    <input class="ex__input" id="ex-name" name="name" type="text" autocomplete="off" aria-describedby="ex-name-err" />
-                    <p class="ex__err" id="ex-name-err" hidden>Add a name so the business knows who's asking.</p>
-                  </div>
-                  <div>
-                    <label class="ex__lbl" for="ex-phone">Phone or email</label>
-                    <input class="ex__input" id="ex-phone" name="contact" type="text" autocomplete="off" aria-describedby="ex-phone-err" />
-                    <p class="ex__err" id="ex-phone-err" hidden>Add a phone number or email for the reply.</p>
-                  </div>
-                </div>
-                <div class="ex__total"><span>Estimated price</span><strong data-demo-total aria-live="polite">$49</strong></div>
-                <div class="ex__actions"><button class="ex__btn" type="submit">Request this quote</button><span class="ex__fine">Demo: nothing is sent.</span></div>
-                <p class="ex__done" data-demo-done role="status" hidden></p>
-              </form>
-
-              <form class="ex__panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book" data-demo="book" hidden novalidate>
-                <h3 class="ex__h">Book a time</h3>
-                <p class="ex__p">Open times only. Taken times can't be picked.</p>
-                <fieldset style="margin-top:1.5rem">
-                  <legend>Service</legend>
-                  <div class="ex__seg">
-                    <label><input type="radio" name="svc" value="Express wash" checked /><span>Express wash <small>1 hr</small></span></label>
-                    <label><input type="radio" name="svc" value="Interior detail" /><span>Interior detail <small>2 hr</small></span></label>
-                    <label><input type="radio" name="svc" value="Full detail" /><span>Full detail <small>3&ndash;4 hr</small></span></label>
-                  </div>
-                </fieldset>
-                <fieldset style="margin-top:1.25rem">
-                  <legend>Day</legend>
-                  <div class="ex__seg" data-demo-days></div>
-                </fieldset>
-                <fieldset style="margin-top:1.25rem">
-                  <legend>Time</legend>
-                  <div class="ex__seg" data-demo-times></div>
-                </fieldset>
-                <div class="ex__actions"><button class="ex__btn" type="submit">Confirm booking</button><span class="ex__fine">Demo: nothing is booked or sent.</span></div>
-                <p class="ex__done" data-demo-done role="status" hidden></p>
-              </form>
-
-              <div class="ex__panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" data-demo="bot" hidden>
-                <h3 class="ex__h">Ask the help bot</h3>
-                <p class="ex__p">Pick a question. These sample answers were written for this demo.</p>
-                <div class="ex__chips" role="group" aria-label="Sample questions">
-                  <button type="button" data-q="0" aria-pressed="false">Do you come to Pasco?</button>
-                  <button type="button" data-q="1" aria-pressed="false">How long is a full detail?</button>
-                  <button type="button" data-q="2" aria-pressed="false">Any openings Saturday?</button>
-                  <button type="button" data-q="3" aria-pressed="false">Do you detail boats?</button>
-                </div>
-                <div class="ex__log" data-demo-log aria-live="polite"></div>
-              </div>
-            </div>
-          </div>
-          <p class="demo__real">Want to try a real one? <button class="pb-linkbtn" type="button" data-open-bot>Ask HQ&rsquo;s own help bot</button>. It answers questions about our websites and prices.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 4. SERVICES -->
-    <section class="sec light" aria-labelledby="services-title" id="services">
+    <section class="sec" aria-labelledby="services-title" id="services">
       <div class="wrap">
         <div class="grid sec-head">
-          <div class="sec-head__main">
-            <p class="eyebrow">Services</p>
-            <h2 class="display h2" id="services-title">Web design services for Tri-Cities businesses</h2>
-          </div>
+          <div class="sec-head__main"><h2 class="display h2" id="services-title">Web design services for Tri-Cities businesses</h2></div>
           <div class="sec-head__side"><p class="lede">Everything a local business needs to get found, get called and get booked, from one studio in Kennewick.</p></div>
         </div>
-        <ul class="svc" role="list">
-          <li><span class="svc__n">01</span><h3>New websites</h3><p>Designed and built from scratch around your business and the one action that matters most: call, book, visit or buy. Built for phones first, with a contact form that reaches you.</p><a class="link" href="services.html#new-website">New websites <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><span class="svc__n">02</span><h3>Redesigns</h3><p>Keep your domain, content and page addresses. We rebuild the design, speed and phone experience, and put calling, booking or contacting you one tap away.</p><a class="link" href="services.html#website-refresh">Website refreshes <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><span class="svc__n">03</span><h3>Local SEO</h3><p>Clear titles and descriptions on every page, and on Growth and Pro + AI, your Google Business Profile set up so you show up in local searches and on Maps.</p><a class="link" href="pricing.html">What's included <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><span class="svc__n">04</span><h3>Booking and ordering</h3><p>From a simple button to your booking page, to your provider's calendar on your site, to a connection that sends leads into the tools you already use.</p><a class="link" href="build-your-package.html?start=1">Price booking options <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><span class="svc__n">05</span><h3>Branding</h3><p>A basic brand kit (logo cleanup, icons and a share image), or a full brand kit with a fuller set of brand files and guidelines.</p><a class="link" href="pricing.html">Brand kits <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-          <li><span class="svc__n">06</span><h3>AI help bots</h3><p>A chat assistant that answers customers' questions day and night from facts you approve, and hands them to your contact form when it doesn't know. Works on any website.</p><a class="link" href="services.html#ai-help-bot">AI help bots <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <ul class="offers" role="list">
+          <li><a href="services.html#new-website"><span class="offer__pic"><img src="scene/stills/svc-web.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>New websites</h3><p>Designed from scratch around the one action that matters most: call, book, visit or buy. Built for phones first.</p><span class="link" aria-hidden="true">New websites</span></a></li>
+          <li><a href="services.html#website-refresh"><span class="offer__pic"><img src="scene/stills/svc-refresh.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Redesigns</h3><p>Keep your domain, content and page addresses. We rebuild the design, the speed and the phone experience.</p><span class="link" aria-hidden="true">Website refreshes</span></a></li>
+          <li><a href="build-your-package.html?start=1"><span class="offer__pic"><img src="scene/stills/svc-booking.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Booking and ordering</h3><p>A button to your booking page, your provider’s calendar on your site, or leads sent into the tools you already use.</p><span class="link" aria-hidden="true">Price booking options</span></a></li>
+          <li><a href="pricing.html"><span class="offer__pic"><img src="scene/stills/svc-seo.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Local SEO</h3><p>Clear titles and descriptions on every page, and your Google Business Profile set up on Growth and Pro + AI.</p><span class="link" aria-hidden="true">What’s included</span></a></li>
+          <li><a href="services.html#ai-help-bot"><span class="offer__pic"><img src="scene/stills/svc-bot.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>AI help bots</h3><p>Answers customers day and night from facts you approve, and hands over when it doesn’t know. Works on any website.</p><span class="link" aria-hidden="true">AI help bots</span></a></li>
+          <li><a href="pricing.html"><span class="offer__pic"><img src="scene/stills/svc-brand.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Branding</h3><p>A basic brand kit with logo cleanup, icons and a share image, or a full kit with more brand files and guidelines.</p><span class="link" aria-hidden="true">Brand kits</span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- 5. PRO + AI -->
-    <section class="sec smoke" aria-labelledby="pro-title" id="pro-ai">
-      <div class="wrap grid pro">
-        <div class="pro__copy">
-          <p class="eyebrow">Our top package</p>
-          <h2 class="display h2" id="pro-title" style="margin-top:1.25rem">Pro + AI</h2>
-          <p class="lede" style="margin-top:1.25rem">For busy businesses that answer lots of questions. Everything we build, in one package, and this website is an example of it.</p>
-          <div data-pro-price="pro"><p class="pro__price"><span class="pro__amount">$2,499</span> <span class="pro__unit">to build</span></p><p class="pro__monthly">then $200 a month</p></div>
-          <div class="actions">
-            <a class="btn" href="build-your-package.html?start=1&amp;tier=pro">Build with Pro + AI</a>
-            <a class="link" href="pricing.html">Compare Launch and Growth <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
+    <!-- 5. PRICES -->
+    <section class="sec light" aria-labelledby="pro-title" id="pro-ai">
+      <div class="wrap">
+        <div class="grid sec-head">
+          <div class="sec-head__main"><h2 class="display h2" id="pro-title">Three website packages, priced up front</h2></div>
+          <div class="sec-head__side"><p class="lede">One price to build, then a monthly plan for hosting, security and edits. Every project is confirmed in a written quote.</p></div>
         </div>
-        <div class="pro__board">
-          <div class="cell cell--4"><h3>Advanced, interactive design</h3><p>Estimators, menus and finders built into your pages, like the demo above.</p><div class="cell__viz viz-type" aria-hidden="true">Aa<span>.</span></div></div>
-          <div class="cell cell--2"><h3>Up to 10 pages</h3><p>Room for every service and area.</p><div class="cell__viz viz-clock" aria-hidden="true">10<small> pages</small></div></div>
-          <div class="cell"><h3>AI help bot included</h3><p>Answers from facts you approve, styled to your brand.</p><div class="cell__viz viz-chat" aria-hidden="true"><i></i><i></i><i></i></div></div>
-          <div class="cell"><h3>Responsive on every screen</h3><p>Laid out for phones, tablets and desktops.</p><div class="cell__viz viz-devices" aria-hidden="true"><i></i><i></i><i></i></div></div>
-          <div class="cell cell--2"><h3>Full brand kit</h3><p>Brand files and guidelines.</p><div class="cell__viz viz-swatch" aria-hidden="true"><i style="background:#0c0c0d;box-shadow:inset 0 0 0 1px rgba(243,239,232,.3)"></i><i style="background:#ff5b23"></i><i style="background:#f3efe8"></i></div></div>
-          <div class="cell cell--4"><h3>Analytics and a quarterly report</h3><p>Visitor stats on your site, and a report each quarter.</p><div class="cell__viz viz-bars" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i></div></div>
-          <div class="cell"><h3>Local SEO</h3><p>Including your Google Business Profile.</p><div class="cell__viz viz-pin" aria-hidden="true"><i></i>Kennewick, WA</div></div>
-          <div class="cell"><h3>Priority monthly support</h3><p>60 minutes of priority edits each month.</p><div class="cell__viz viz-clock" aria-hidden="true">60<small> min / month</small></div></div>
-        </div>
-      </div>
-      <div class="wrap" style="margin-top:clamp(4rem,8vw,6rem)">
-        <h3 class="label muted" style="margin-bottom:0.5rem">All three packages</h3>
         <div class="mini" data-pricing-mini></div>
         <p class="tiers__note">Prices don&rsquo;t include sales tax. Website refreshes and add-ons are on the <a href="pricing.html">Pricing page</a>.</p>
+        <div class="grid pro tone">
+          <div class="pro__copy">
+            <h3 class="display h3">Pro + AI, our top package</h3>
+            <p>For busy businesses that answer lots of questions. This website is an example of it.</p>
+            <div data-pro-price="pro"><p class="pro__price"><span class="pro__amount">$2,499</span> <span class="pro__unit">to build</span></p><p class="pro__monthly">then $200 a month</p></div>
+            <div class="actions"><a class="btn" href="build-your-package.html?start=1&amp;tier=pro">Build with Pro + AI</a></div>
+          </div>
+          <ul class="ticks pro__list">
+            <li>Up to 10 pages, with advanced, interactive design</li>
+            <li>Estimators, menus and finders built into your pages</li>
+            <li>AI help bot, styled to your brand</li>
+            <li>Laid out for phones, tablets and desktops</li>
+            <li>Full brand kit: brand files and guidelines</li>
+            <li>Local SEO, including your Google Business Profile</li>
+            <li>Visitor stats, and a report each quarter</li>
+            <li>60 minutes of priority edits each month</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 6. PROCESS -->
-    <section class="sec light" aria-labelledby="process-title" id="process">
+    <section class="sec" aria-labelledby="process-title" id="process">
       <div class="wrap">
         <div class="grid sec-head">
           <div class="sec-head__main">
-            <p class="eyebrow">How it works</p>
             <h2 class="display h2" id="process-title">From first message to live site</h2>
           </div>
           <div class="sec-head__side"><p class="lede">One small studio from the first message to launch day, and every month after.</p></div>
         </div>
         <ol class="steps6" role="list">
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3><span>01</span>Discovery</h3><p>A short brief: your business, your customers and the one action that matters most.</p></li>
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="3" y="3" width="8" height="8"/><circle cx="17" cy="7" r="4"/><path d="M3 21l4-7 4 7z"/><path d="M14 14h7v7h-7z"/></svg></span><h3><span>02</span>Design</h3><p>A look of your own, from your name, logo and trade, so it doesn&rsquo;t look like anyone else&rsquo;s.</p></li>
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3><span>03</span>Build</h3><p>Pages built for phones first, with forms, booking and help that reach you.</p></li>
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="6" y="2" width="12" height="20"/><path d="M9 12l2 2 4-4"/></svg></span><h3><span>04</span>Review</h3><p>You check every page on your own phone and laptop before anything goes live.</p></li>
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M12 20V5M6 11l6-6 6 6"/><path d="M4 21h16"/></svg></span><h3><span>05</span>Launch</h3><p>We put the site live, connect your forms and check every page.</p></li>
-          <li><span class="steps6__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span><h3><span>06</span>Upkeep</h3><p>Hosting, security and monthly edit time, so the site stays current.</p></li>
+          <li><h3><span>01</span>Discovery</h3><p>A short brief: your business, your customers and the one action that matters most.</p></li>
+          <li><h3><span>02</span>Design</h3><p>A look of your own, from your name, logo and trade, so it doesn&rsquo;t look like anyone else&rsquo;s.</p></li>
+          <li><h3><span>03</span>Build</h3><p>Pages built for phones first, with forms, booking and help that reach you.</p></li>
+          <li><h3><span>04</span>Review</h3><p>You check every page on your own phone and laptop before anything goes live.</p></li>
+          <li><h3><span>05</span>Launch</h3><p>We put the site live, connect your forms and check every page.</p></li>
+          <li><h3><span>06</span>Upkeep</h3><p>Hosting, security and monthly edit time, so the site stays current.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- 7. LOCAL TRUST -->
-    <section class="sec" aria-labelledby="local-title" id="local">
+    <section class="sec light" aria-labelledby="local-title" id="local">
       <div class="wrap grid local">
         <div class="local__say">
-          <p class="eyebrow">Local</p>
-          <h2 class="display h2" id="local-title" style="margin-top:1.25rem">Based in Kennewick. Building for Washington.</h2>
+          <h2 class="display h2" id="local-title">Based in Kennewick. Building for Washington.</h2>
           <p class="lede" style="margin-top:1.25rem">We work with businesses in Kennewick, Richland, Pasco and West Richland, and anywhere else in Washington by phone, video call and email.</p>
           <dl class="facts" style="margin-top:2.5rem">
             <div><dt>Based in</dt><dd><a href="web-design-tri-cities.html">Kennewick, WA</a></dd></div>
@@ -759,8 +518,7 @@
     <section class="sec tone" aria-labelledby="faq-title" id="faq">
       <div class="wrap grid faq-grid">
         <div>
-          <p class="eyebrow">Questions</p>
-          <h2 class="display h2" id="faq-title" style="margin-top:1.25rem">Common questions</h2>
+          <h2 class="display h2" id="faq-title">Common questions</h2>
           <p class="lede" style="margin-top:1.25rem">Anything else? <button class="pb-linkbtn" type="button" data-open-bot>Ask the help bot</button>, or <a href="contact.html">send us a message</a>.</p>
         </div>
         <div class="faq">
@@ -780,10 +538,9 @@
     </section>
 
     <!-- CLOSE -->
-    <section class="sec close smoke" aria-labelledby="close-title">
+    <section class="sec dark close" aria-labelledby="close-title">
       <div class="wrap">
-        <p class="eyebrow">Start here</p>
-        <h2 class="display h2" id="close-title" style="margin-top:1.25rem">Build the website your business deserves</h2>
+        <h2 class="display h2" id="close-title">Build the website your business deserves</h2>
         <p class="lede" style="margin-top:1.25rem">Answer one question at a time and watch the price add up. Send it to us and we reply with a written quote. Nothing to pay.</p>
         <div class="actions">
           <a class="btn" href="build-your-package.html?start=1">Build your package</a>
