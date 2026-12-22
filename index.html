@@ -10,9 +10,9 @@
   <meta name="geo.region" content="US-WA" />
   <meta name="geo.placename" content="Kennewick, Washington" />
   <meta name="theme-color" content="#f4f4f2" />
-  <link rel="icon" href="favicon.svg?v=20261221a" type="image/svg+xml" />
-  <link rel="icon" href="assets/brand/favicon-32.png?v=20261221a" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261221a" />
+  <link rel="icon" href="favicon.svg?v=20261221b" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png?v=20261221b" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261221b" />
   <link rel="canonical" href="https://hqagencys.com/" />
   <meta property="og:site_name" content="HQ Agency" />
   <meta property="og:type" content="website" />
@@ -28,19 +28,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261221a" />
-  <link rel="stylesheet" href="css/home.css?v=20261221a" />
-  <link rel="preload" as="image" type="image/webp" href="scene/stills/street-1.webp" media="(min-width: 760px)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="scene/stills/street-1-tall.webp" media="(max-width: 759.98px)" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=20261221b" />
+  <link rel="stylesheet" href="css/home.css?v=20261221b" />
+  <link rel="preload" as="image" type="image/webp" href="scene/stills/step-1.webp" media="(min-width: 1000px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="scene/stills/step-1-tall.webp" media="(max-width: 999.98px)" fetchpriority="high" />
   <script>
-    /* js: scripts run. tour-on: the 3D street follows the scroll (WebGL 2, motion allowed, no data saver). */
+    /* js: scripts run. tour-on: the 3D laptop and phone follow the scroll (WebGL 2, motion allowed, no data saver). */
     (function (d) { d.classList.add("js"); if (window.WebGL2RenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) d.classList.add("tour-on"); })(document.documentElement);
   </script>
-  <script src="js/config.js?v=20261221a"></script>
-  <script src="js/components.js?v=20261221a" defer></script>
-  <script src="js/package-pricing.js?v=20261221a" defer></script>
-  <script src="js/main.js?v=20261221a" defer></script>
-  <script src="js/home.js?v=20261221a" defer></script>
+  <script src="js/config.js?v=20261221b"></script>
+  <script src="js/components.js?v=20261221b" defer></script>
+  <script src="js/package-pricing.js?v=20261221b" defer></script>
+  <script src="js/main.js?v=20261221b" defer></script>
+  <script src="js/home.js?v=20261221b" defer></script>
   <script src="https://hq-help-bot.hq-help-bot.workers.dev/widget.js" defer></script>
   <script type="application/ld+json">
 {
@@ -277,90 +277,63 @@
   <site-header current="home"></site-header>
 
   <main id="main">
-    <!-- 1. MAIN STREET: a 3D street that follows the scroll (scene/, js/home.js). The pictures below show first,
-         and stay where 3D can't run. All the words are here in the page. -->
+    <!-- 1. THE LAPTOP AND THE PHONE: two 3D devices that move with the scroll (scene/devices.js, js/home.js).
+         The pictures show first, and stay where 3D can't run. All the words are here in the page. -->
     <section class="tour" aria-labelledby="hero-title" data-tour>
       <div class="tour__pin" data-tour-pin>
-        <div class="tour__scene" data-scene="street">
+        <div class="tour__scene" data-scene data-snow>
           <div class="tour__stills" aria-hidden="true">
-            <picture data-still="0" class="is-on"><source media="(max-width: 759.98px)" srcset="scene/stills/street-1-tall.webp" width="1000" height="960" /><img src="scene/stills/street-1.webp" alt="" width="1920" height="800" fetchpriority="high" decoding="async" /></picture>
-            <picture data-still="1"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-2-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-2.webp" alt="" width="1920" height="800" decoding="async" /></picture>
-            <picture data-still="2"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-3-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-3.webp" alt="" width="1920" height="800" decoding="async" /></picture>
-            <picture data-still="3"><source media="(max-width: 759.98px)" data-srcset="scene/stills/street-4-tall.webp" width="1000" height="960" /><img data-src="scene/stills/street-4.webp" alt="" width="1920" height="800" decoding="async" /></picture>
-          </div>
-          <div class="tour__spots" data-spots></div>
-          <div class="spot-card" data-spot-card role="region" aria-label="About this part" tabindex="-1" hidden></div>
-        </div>
-        <div class="road dark">
-          <div class="wrap">
-            <div class="road__say">
-              <div class="stop is-on" data-stop="0">
-                <div class="stop__main">
-                  <p class="stop__kicker">Web design in Kennewick &amp; the Tri-Cities, WA <span class="hero__tag" data-holiday-tag hidden></span></p>
-                  <h1 class="display stop__h" id="hero-title">Your website should do more than look good.</h1>
-                </div>
-                <div class="stop__side">
-                  <p>Custom websites, interactive booking experiences and AI help bots built for Washington businesses.</p>
-                  <div class="actions"><a class="btn" href="build-your-package.html?start=1">Build your package</a><a class="link" href="#work">Explore our work</a></div>
-                </div>
-              </div>
-              <div class="stop" data-stop="1">
-                <div class="stop__main">
-                  <p class="stop__kicker">An example shop we made up</p>
-                  <h2 class="display stop__h">Bookings come in while you work.</h2>
-                </div>
-                <div class="stop__side">
-                  <p>Customers pick a package and an open time on their phone. The shop gets the details, and nobody plays phone tag.</p>
-                  <div class="actions"><a class="btn" href="#builder">Try the builder</a><a class="link" href="services.html">See our services</a></div>
-                </div>
-              </div>
-              <div class="stop" data-stop="2">
-                <div class="stop__main">
-                  <p class="stop__kicker">Real client, live now</p>
-                  <h2 class="display stop__h">Ideal Lawncare prices the job online.</h2>
-                </div>
-                <div class="stop__side">
-                  <p>Customers see a price from their lawn size and book a time, and each city they serve has its own page.</p>
-                  <div class="actions"><a class="btn" href="ideal-lawncare.html">Preview the site</a><a class="link" href="https://ideal-lawncare.pages.dev/" target="_blank" rel="noopener">Visit it live<span class="visually-hidden"> (opens in a new tab)</span></a></div>
-                </div>
-              </div>
-              <div class="stop" data-stop="3">
-                <div class="stop__main">
-                  <p class="stop__kicker">Real client, live now</p>
-                  <h2 class="display stop__h">Pyn Visuals puts the photos first.</h2>
-                </div>
-                <div class="stop__side">
-                  <p>Sports photo and video in Kennewick, with a portfolio you can filter and booking by form, call or text.</p>
-                  <div class="actions"><a class="btn" href="pyn-visuals.html">Preview the site</a><a class="link" href="https://pynvisuals.com/" target="_blank" rel="noopener">Visit it live<span class="visually-hidden"> (opens in a new tab)</span></a></div>
-                </div>
-              </div>
-            </div>
-            <div class="road__bar">
-              <button class="road__pause" type="button" data-tour-pause aria-pressed="false" aria-label="Pause the street animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
-              <div class="road__tabs" role="group" aria-label="Stops on the street">
-                <button type="button" data-go="0" aria-pressed="true">Main street</button>
-                <button type="button" data-go="1" aria-pressed="false">Auto detail</button>
-                <button type="button" data-go="2" aria-pressed="false">Ideal Lawncare</button>
-                <button type="button" data-go="3" aria-pressed="false">Pyn Visuals</button>
-              </div>
-            </div>
+            <picture data-still="0" class="is-on"><source media="(max-width: 999.98px)" srcset="scene/stills/step-1-tall.webp" width="960" height="880" /><img src="scene/stills/step-1.webp" alt="" width="1920" height="1000" fetchpriority="high" /></picture>
+            <picture data-still="1"><source media="(max-width: 999.98px)" data-srcset="scene/stills/step-2-tall.webp" width="960" height="880" /><img data-src="scene/stills/step-2.webp" alt="" width="1920" height="1000" /></picture>
+            <picture data-still="2"><source media="(max-width: 999.98px)" data-srcset="scene/stills/step-3-tall.webp" width="960" height="880" /><img data-src="scene/stills/step-3.webp" alt="" width="1920" height="1000" /></picture>
+            <picture data-still="3"><source media="(max-width: 999.98px)" data-srcset="scene/stills/step-4-tall.webp" width="960" height="880" /><img data-src="scene/stills/step-4.webp" alt="" width="1920" height="1000" /></picture>
+            <picture data-still="4"><source media="(max-width: 999.98px)" data-srcset="scene/stills/step-5-tall.webp" width="960" height="880" /><img data-src="scene/stills/step-5.webp" alt="" width="1920" height="1000" /></picture>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 2. BUILD IT HERE: options on the right change the site on the 3D laptop and phone. Prices: js/package-pricing.js -->
-    <section class="make" aria-labelledby="make-title" id="builder">
-      <div class="make__grid">
-        <form class="make__panel" data-make novalidate>
-          <noscript><p><a href="pricing.html">See every package and price</a>.</p></noscript>
-        </form>
-        <div class="make__stage">
-          <div class="make__head">
-            <h2 class="display h2" id="make-title">Build a website, see the price</h2>
-            <p>Pick a business and turn things on. The example site changes as you go.</p>
+        <div class="wrap tour__words">
+          <div class="step is-on" data-step="0">
+            <p class="step__kicker">Web design in Kennewick &amp; the Tri-Cities, WA</p>
+            <h1 class="display step__h" id="hero-title">Your website should do more than look good.</h1>
+            <p class="step__text">Custom websites, interactive booking experiences and AI help bots built for Washington businesses.</p>
+            <div class="actions"><a class="btn" href="build-your-package.html?start=1">Build your package</a><a class="link" href="#work">Explore our work</a></div>
+            <p class="step__tag"><span class="hero__tag" data-holiday-tag hidden></span></p>
           </div>
-          <div class="make__scene" data-scene="builder"><img src="scene/stills/builder.webp" alt="An example detailing website on a laptop and a phone." width="1600" height="1000" loading="lazy" decoding="async" /></div>
+          <div class="step" data-step="1">
+            <p class="step__kicker">Your site on a computer</p>
+            <h2 class="display step__h">Everything you offer, easy to find.</h2>
+            <p class="step__text">Services, prices and photos on pages designed and written for your business. We write the words as part of every package.</p>
+            <div class="actions"><a class="btn" href="services.html">See our services</a><a class="link" href="pricing.html">Compare packages</a></div>
+          </div>
+          <div class="step" data-step="2">
+            <p class="step__kicker">Your site on a phone</p>
+            <h2 class="display step__h">Built for phones first.</h2>
+            <p class="step__text">The same pages, laid out for a thumb. Prices, photos and a button to book are all one scroll away.</p>
+            <div class="actions"><a class="btn" href="#work">See sites we built</a></div>
+          </div>
+          <div class="step" data-step="3">
+            <p class="step__kicker">Online booking</p>
+            <h2 class="display step__h">Customers book while you work.</h2>
+            <p class="step__text">They pick a day and an open time. You get the details, and nobody plays phone tag.</p>
+            <p class="step__price" data-step-price="booking"></p>
+            <div class="actions"><a class="btn" href="build-your-package.html?start=1">Price booking options</a></div>
+          </div>
+          <div class="step" data-step="4">
+            <p class="step__kicker">AI help bot</p>
+            <h2 class="display step__h">Questions answered, day and night.</h2>
+            <p class="step__text">It answers from facts you approve, and sends people to you when it doesn&rsquo;t know.</p>
+            <p class="step__price" data-step-price="bot"></p>
+            <div class="actions"><a class="btn" href="services.html#ai-help-bot">See the help bot</a><button class="link step__ask" type="button" data-open-bot>Ask ours a question</button></div>
+          </div>
+        </div>
+        <div class="wrap tour__bar">
+          <div class="tour__tabs" role="group" aria-label="What the laptop and phone show">
+            <button type="button" data-go="0" aria-pressed="true">Overview</button>
+            <button type="button" data-go="1" aria-pressed="false">Website</button>
+            <button type="button" data-go="2" aria-pressed="false">Phone</button>
+            <button type="button" data-go="3" aria-pressed="false">Booking</button>
+            <button type="button" data-go="4" aria-pressed="false">AI help</button>
+          </div>
+          <p class="tour__note">On screen: an example business we made up</p>
         </div>
       </div>
     </section>
@@ -419,12 +392,12 @@
           <div class="sec-head__side"><p class="lede">Everything a local business needs to get found, get called and get booked, from one studio in Kennewick.</p></div>
         </div>
         <ul class="offers" role="list">
-          <li><a href="services.html#new-website"><span class="offer__pic"><img src="scene/stills/svc-web.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>New websites</h3><p>Designed from scratch around the one action that matters most: call, book, visit or buy. Built for phones first.</p><span class="link" aria-hidden="true">New websites</span></a></li>
-          <li><a href="services.html#website-refresh"><span class="offer__pic"><img src="scene/stills/svc-refresh.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Redesigns</h3><p>Keep your domain, content and page addresses. We rebuild the design, the speed and the phone experience.</p><span class="link" aria-hidden="true">Website refreshes</span></a></li>
-          <li><a href="build-your-package.html?start=1"><span class="offer__pic"><img src="scene/stills/svc-booking.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Booking and ordering</h3><p>A button to your booking page, your provider’s calendar on your site, or leads sent into the tools you already use.</p><span class="link" aria-hidden="true">Price booking options</span></a></li>
-          <li><a href="pricing.html"><span class="offer__pic"><img src="scene/stills/svc-seo.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Local SEO</h3><p>Clear titles and descriptions on every page, and your Google Business Profile set up on Growth and Pro + AI.</p><span class="link" aria-hidden="true">What’s included</span></a></li>
-          <li><a href="services.html#ai-help-bot"><span class="offer__pic"><img src="scene/stills/svc-bot.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>AI help bots</h3><p>Answers customers day and night from facts you approve, and hands over when it doesn’t know. Works on any website.</p><span class="link" aria-hidden="true">AI help bots</span></a></li>
-          <li><a href="pricing.html"><span class="offer__pic"><img src="scene/stills/svc-brand.webp" alt="" width="1000" height="720" loading="lazy" decoding="async" /></span><h3>Branding</h3><p>A basic brand kit with logo cleanup, icons and a share image, or a full kit with more brand files and guidelines.</p><span class="link" aria-hidden="true">Brand kits</span></a></li>
+          <li><a href="services.html#new-website"><h3>New websites</h3><p>Designed from scratch around the one action that matters most: call, book, visit or buy. Built for phones first.</p><span class="link" aria-hidden="true">New websites</span></a></li>
+          <li><a href="services.html#website-refresh"><h3>Redesigns</h3><p>Keep your domain, content and page addresses. We rebuild the design, the speed and the phone experience.</p><span class="link" aria-hidden="true">Website refreshes</span></a></li>
+          <li><a href="build-your-package.html?start=1"><h3>Booking and ordering</h3><p>A button to your booking page, your provider’s calendar on your site, or leads sent into the tools you already use.</p><span class="link" aria-hidden="true">Price booking options</span></a></li>
+          <li><a href="pricing.html"><h3>Local SEO</h3><p>Clear titles and descriptions on every page, and your Google Business Profile set up on Growth and Pro + AI.</p><span class="link" aria-hidden="true">What’s included</span></a></li>
+          <li><a href="services.html#ai-help-bot"><h3>AI help bots</h3><p>Answers customers day and night from facts you approve, and hands over when it doesn’t know. Works on any website.</p><span class="link" aria-hidden="true">AI help bots</span></a></li>
+          <li><a href="pricing.html"><h3>Branding</h3><p>A basic brand kit with logo cleanup, icons and a share image, or a full kit with more brand files and guidelines.</p><span class="link" aria-hidden="true">Brand kits</span></a></li>
         </ul>
       </div>
     </section>

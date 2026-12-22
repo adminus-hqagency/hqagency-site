@@ -1,7 +1,6 @@
 /* =========================================================================
    HQ AGENCY: STYLES (light refresh, Dec 2026)
-   A pale, daylight page like the 3D main street on the home page; asphalt
-   charcoal for the closing section and footer; HQ orange only where it
+   A pale page, charcoal for the closing section and footer; HQ orange only where it
    points at something to press. Square corners on every control and card
    (devices are the only rounded shapes: they are objects, not UI).
 
@@ -416,7 +415,6 @@ a.shot:hover .shot__img img, a:hover > .shot .shot__img img { transform: scale(1
 .close__contact { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line); color: var(--c-muted); }
 .close__contact a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--c-fg); font-weight: 600; text-decoration: none; }
 .close__contact a:hover { text-decoration: underline; }
-.close::before { content: ""; position: absolute; left: 0; right: 0; top: clamp(1.5rem, 3vw, 2.25rem); height: 5px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0 clamp(44px, 6vw, 84px), transparent 0 clamp(96px, 13vw, 184px)); }
 
 /* ---------- Forms ---------- */
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
@@ -680,7 +678,7 @@ html.holiday-paused .promo__track, html.holiday-paused .hero__tag .flake, html.h
    with the --hqbot-r* variables is deployed; before that the bot keeps its rounded corners. */
 [data-hqbot] { --hqbot-r: 0; --hqbot-r-pill: 0; --hqbot-r-panel: 0; --hqbot-r-msg: 0; --hqbot-r-tail: 0; }
 
-/* ---------- Orange is kept for the main button, the 3D street's markers and one accent per screen ---------- */
+/* ---------- Orange is kept for the main button and one accent per screen ---------- */
 .promo { background: #161618; color: #f6f5f2; }
 .promo .flake { color: var(--accent); }
 .promo__link:focus-visible, .promo__pause:focus-visible { outline-color: #f6f5f2; }

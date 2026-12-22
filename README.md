@@ -60,10 +60,12 @@ See `OWNER-CHECKLIST.md` for what still needs real details.
 
 `holidayMode` at the top of `js/config.js` is the one switch for the holiday update. While it's `true` the site shows the sliding sale banner (with a pause button that stops all holiday motion), the hero holiday tag, snow, string lights and snowy roofs in the 3D street, the Santa hat on the header logo and the lights along the footer, and takes `holiday.discount` (25%) off one-time build prices for new sites and refreshes. Monthly plans, the stand-alone AI help bot and add-ons are never discounted. The regular prices in `pricing` never change, so setting `holidayMode: false` brings everything back as it was. The decorations live in `js/holiday.js` and the "HOLIDAY MODE" block at the end of `css/styles.css`; the banner and hat are drawn in `js/components.js`.
 
-## Home page 3D (light refresh, Dec 2026)
+## Home page 3D (laptop and phone, Dec 2026)
 
-- `scene/` holds the 3D: `street.js` (the main street at the top), `studio.js` (the laptop and phone in the builder), `kit.js` (the models), `screens.js` (the example websites on the screens; those businesses are made up) and `engine.js` (loading, pausing, fallbacks). Three.js is in `scene/vendor/`, so nothing loads from another site.
-- `js/home.js` has the words on the + cards and the builder's options. Every price comes from `js/config.js` and `js/package-pricing.js`.
-- "Get this quoted" saves the choices in the browser tab and opens `build-your-package.html` on the estimate.
-- `scene/stills/` are the pictures shown first, and kept where 3D can't run or data saver is on. After changing a scene or `holidayMode`, redraw them from the `hq-agency` folder with `node scene-tools/stills.mjs`.
-- `css/home.css` is only for the home page. `css/styles.css` is shared, light by default; add `class="dark"` to a section for the asphalt look.
+- The home page opens with one 3D laptop and one phone. They move through five steps as the page scrolls: overview, website, phone, booking, AI help.
+- `scene/devices.js` holds both models, the lighting and the movement. The `STEPS` table sets where each device and the camera are at every step.
+- `scene/screens.js` draws what is on the screens: Ridgeline Detail Co., an example business we made up. Never list it as a client.
+- `js/home.js` connects the scroll and the buttons, and fills in the prices from `js/config.js` and `js/package-pricing.js`.
+- `scene/stills/` are the pictures shown first, and kept where 3D can't run or data saver is on. After changing `scene/`, redraw them from the `hq-agency` folder with `node scene-tools/stills.mjs`.
+- `css/home.css` is only for the home page. `css/styles.css` is shared, light by default; add `class="dark"` to a section for the charcoal look.
+- The earlier 3D street and on-page builder are in git history (commit 4556c42).

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="660" viewBox="0 3 650 233.2">
+  <defs>
+    <linearGradient id="car-paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".2" stop-color="#eef1f4"/>
+      <stop offset=".42" stop-color="#c3cad2"/>
+      <stop offset=".52" stop-color="#8a939e"/>
+      <stop offset=".64" stop-color="#d7dde3"/>
+      <stop offset=".82" stop-color="#9aa3ad"/>
+      <stop offset="1" stop-color="#3d434b"/>
+    </linearGradient>
+    <linearGradient id="car-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="car-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9bccd"/>
+      <stop offset=".35" stop-color="#3c4d5e"/>
+      <stop offset="1" stop-color="#0a0f15"/>
+    </linearGradient>
+    <linearGradient id="car-glass-hl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="car-rim" cx=".42" cy=".38" r=".7">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset=".45" stop-color="#aab1ba"/>
+      <stop offset=".8" stop-color="#5a616b"/>
+      <stop offset="1" stop-color="#2b2f35"/>
+    </radialGradient>
+    <radialGradient id="car-tire" cx=".5" cy=".5" r=".5">
+      <stop offset=".72" stop-color="#16171a"/>
+      <stop offset=".92" stop-color="#2a2c30"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </radialGradient>
+    <radialGradient id="car-head" cx=".3" cy=".5" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#d9ecff"/>
+      <stop offset="1" stop-color="#8fb3d9"/>
+    </radialGradient>
+    <filter id="car-blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="car-glow" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+
+    <g id="car-wheel">
+      <circle r="44" fill="url(#car-tire)"/>
+      <circle r="31" fill="#121316"/>
+      <circle r="29" fill="url(#car-rim)"/>
+      <g stroke="#3a3f46" stroke-width="7" stroke-linecap="round">
+        <path d="M0 -6 L0 -26"/><path d="M0 -6 L0 -26" transform="rotate(72)"/><path d="M0 -6 L0 -26" transform="rotate(144)"/><path d="M0 -6 L0 -26" transform="rotate(216)"/><path d="M0 -6 L0 -26" transform="rotate(288)"/>
+      </g>
+      <g stroke="#dfe3e8" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+        <path d="M-2 -7 L-2 -25"/><path d="M-2 -7 L-2 -25" transform="rotate(72)"/><path d="M-2 -7 L-2 -25" transform="rotate(144)"/><path d="M-2 -7 L-2 -25" transform="rotate(216)"/><path d="M-2 -7 L-2 -25" transform="rotate(288)"/>
+      </g>
+      <path d="M-24.5 -6 A 25 25 0 0 1 -6 -24.3" fill="none" stroke="#c4432f" stroke-width="5" stroke-linecap="round"/>
+      <circle r="7" fill="#5b616a"/><circle r="3.4" fill="#d9dde2"/>
+    </g>
+
+    <symbol id="car" viewBox="0 0 650 240">
+      <!-- floor shadow and reflection -->
+      <ellipse cx="330" cy="214" rx="300" ry="13" fill="#000" opacity=".7" filter="url(#car-blur)"/>
+      <ellipse cx="330" cy="212" rx="220" ry="5" fill="#000" opacity=".8" filter="url(#car-glow)"/>
+      <!-- body -->
+      <path d="M40 160 C38 142 46 128 70 121 C110 112 160 104 206 100 C234 97 252 85 278 66 C302 50 332 42 374 41 C420 40 458 46 494 66 C514 77 532 87 562 92 C592 97 608 107 612 124 L614 148 C614 160 606 168 594 170 L532 170 A50 50 0 0 0 432 170 L200 170 A50 50 0 0 0 100 170 L58 170 C46 170 40 166 40 160 Z" fill="url(#car-paint)" stroke="#2a3037" stroke-width="1.2"/>
+      <!-- side sheen -->
+      <path d="M62 132 C200 116 420 110 608 118 L609 132 C420 125 210 130 62 148 Z" fill="url(#car-sheen)" opacity=".75"/>
+      <!-- shoulder line -->
+      <path d="M72 124 C190 108 340 104 606 112" fill="none" stroke="#5d6670" stroke-opacity=".55" stroke-width="1.4"/><path d="M72 126 C190 110 340 106 606 114" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>
+      <!-- rocker -->
+      <path d="M204 158 L428 158" stroke="#000" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <path d="M206 152 L426 152" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
+      <!-- greenhouse -->
+      <path d="M218 101 C244 97 262 84 286 68 C308 54 336 48 374 47 C414 47 446 53 474 68 C486 75 495 82 502 90 C420 93 300 98 218 103 Z" fill="url(#car-glass)"/>
+      <path d="M236 98 C260 90 278 74 300 62 C318 53 340 50 360 49 L330 96 Z" fill="url(#car-glass-hl)" opacity=".6"/>
+      <path d="M371 48 L376 48 L380 95 L373 96 Z" fill="#0b0e12"/>
+      <path d="M218 103 C300 98 420 93 502 90" fill="none" stroke="#1d2228" stroke-width="2.2"/>
+      <!-- doors -->
+      <path d="M298 106 L294 162 M384 104 L388 162" stroke="#4a525c" stroke-opacity=".8" stroke-width="1.4" fill="none"/>
+      <path d="M328 118 L346 117 M414 116 L432 115" stroke="#3e464f" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- mirror -->
+      <path d="M244 100 C246 92 258 90 266 92 L264 102 C258 104 250 104 244 100 Z" fill="#c9cfd6" stroke="#6b737c" stroke-width="1"/>
+      <!-- lights -->
+      <path d="M44 134 C58 126 84 121 108 121 C100 129 78 136 52 140 Z" fill="url(#car-head)"/>
+      <path d="M44 134 C58 126 84 121 108 121" stroke="#fff" stroke-width="1" fill="none" opacity=".9"/>
+      <ellipse cx="62" cy="134" rx="22" ry="7" fill="#d6ebff" opacity=".45" filter="url(#car-glow)"/>
+      <path d="M594 104 C604 107 610 113 612 121 L592 119 Z" fill="#ff4a3d"/>
+      <ellipse cx="604" cy="114" rx="10" ry="5" fill="#ff4a3d" opacity=".6" filter="url(#car-glow)"/>
+      <!-- grille and lower intake -->
+      <path d="M48 154 C70 150 92 150 112 152" stroke="#000" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- wheel wells -->
+      <path d="M100 170 A50 50 0 0 1 200 170 Z M432 170 A50 50 0 0 1 532 170 Z" fill="#06070a"/>
+      <!-- wheels -->
+      <use href="#car-wheel" x="150" y="168"/>
+      <use href="#car-wheel" x="482" y="168"/>
+      <!-- arch lips -->
+      <path d="M96 168 A54 54 0 0 1 204 168" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+      <path d="M428 168 A54 54 0 0 1 536 168" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+    </symbol>
+  </defs>
+<use href="#car" width="650" height="240"/>
+</svg>
