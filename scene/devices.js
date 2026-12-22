@@ -104,7 +104,7 @@ function build(small) {
       const bn = x < 3.25 ? 0 : x < 3.45 ? 1 : x < 3.68 ? 2 : 3, cn = clamp(Math.floor((x - 4.1) / 0.11) + 1, 1, 5); if (bn !== bs) { bs = bn; phoneBooking(book.x, PW, bn); book.needsUpdate = true; } if (cn !== cs) { cs = cn; phoneChat(chat.x, PW, cn); chat.needsUpdate = true; }
       if (x < 3.5) { u.a.value = tall; u.b.value = book; u.k.value = ease((x - 2.88) / 0.22); } else { u.a.value = book; u.wa.value.set(0, 1); u.b.value = chat; u.k.value = ease((x - 3.88) / 0.22); }
       /* fit c's window into the free part of the frame */
-      const asp = W / H, tan = Math.tan(cam.fov * PI / 360), q2 = clamp((asp - 1.3) / 0.3), part = wide ? 0.53 + 0.07 * q2 : 1, room = wide ? 1 : 0.96, dist = Math.max(c[3] / 2 / tan, c[2] / part / 2 / (tan * asp)) / room, look = V(c[0], c[1], 0), dir = V(px * 0.05, c[4] - py * 0.03, 1).normalize();
+      const asp = W / H, tan = Math.tan(cam.fov * PI / 360), q2 = clamp((asp - 1.3) / 0.3), part = wide ? 0.53 + 0.07 * q2 : 1, room = wide ? 1 : 0.96 - 0.15 * clamp((asp - 1.1) / 0.5), dist = Math.max(c[3] / 2 / tan, c[2] / part / 2 / (tan * asp)) / room, look = V(c[0], c[1], 0), dir = V(px * 0.05, c[4] - py * 0.03, 1).normalize();
       cam.aspect = asp; cam.position.copy(look).addScaledVector(dir, dist); cam.lookAt(look); if (wide) cam.setViewOffset(W, H, -W * (0.225 - 0.035 * q2), H * 0.035, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix();
     } };
 }

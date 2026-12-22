@@ -56,7 +56,7 @@ html:not(.js) .tour__words { display: block; padding-block: 4rem; } html:not(.js
   .step .actions { margin-top: 1rem; gap: 0.5rem 1.4rem; }
   .step__tag { margin-top: 0.7rem; }
   .tour__bar { flex-wrap: wrap; gap: 0; margin-top: 0.5rem; }
-  .tour__note { flex-basis: 100%; order: -1; padding: 0; font-size: 0.875rem; }
+  .tour__note { flex-basis: 100%; padding: 0; font-size: 0.875rem; }
 }
 @media (max-width: 999.98px) and (max-height: 640px) { .tour-on .tour, .tour-on .tour__pin { height: auto; } .tour__scene { flex: none; height: 260px; } }
 
