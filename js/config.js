@@ -40,8 +40,8 @@ window.SITE = {
   },
 
   logo: {
-    src: "assets/brand/hq-logo-black.svg?v=20261221d",          // from brand-identity/svg
-    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261221d",
+    src: "assets/brand/hq-logo-black.svg?v=20261223a",          // from brand-identity/svg
+    srcOnDark: "assets/brand/hq-logo-white.svg?v=20261223a",
     alt: "HQ Agency",
     height: 34,
   },
@@ -170,6 +170,16 @@ window.SITE = {
         { label: "Book online", path: "book/", shot: "ideal-lawncare-book" },
         { label: "Services", path: "services/", shot: "ideal-lawncare-services" },
         { label: "Our work", path: "our-work/", shot: "ideal-lawncare-work" },
+      ],
+    },
+    {
+      // Hosted here, in platinum-av/, until it has its own web address (see README.md).
+      slug: "platinum-av", title: "Platinum A.V.", url: "platinum-av/", domain: "hqagencys.com/platinum-av",
+      trade: "Event sound, lighting and video", where: "Pasco, Kennewick and Richland, WA",
+      pages: [
+        { label: "Home", path: "", shot: "platinum-av" },
+        { label: "Setup builder", path: "#build", shot: "platinum-av-build" },
+        { label: "Services", path: "#services", shot: "platinum-av-services" },
       ],
     },
   ],

@@ -36,7 +36,7 @@
   const start = async () => {
     try {
       const f = document.fonts; if (f) await Promise.race([Promise.all(["800 20px 'Inter Tight'", "500 20px 'Familjen Grotesk'", "600 20px 'Familjen Grotesk'", "700 20px 'Familjen Grotesk'"].map((x) => f.load(x))), new Promise((r) => setTimeout(r, 2500))]);
-      const m = await import("../scene/devices.js?v=20261221d");
+      const m = await import("../scene/devices.js?v=20261223a");
       devices = await m.start({ host: scene, progress, wide: () => wide.matches, onfail: () => need(stills[step]) });
     } catch (e) { console.warn("The 3D didn't start; the pictures stay.", e); need(stills[step]); }
   };

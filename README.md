@@ -2,7 +2,7 @@
 
 Built from the brand-site starter (`~/web design context/starter/`) and the vault's Layout Patterns. Static, no build step.
 
-Pages: Home (`index.html`), Client work (`client-work.html`; `work.html` only redirects there), the Pyn Visuals and Ideal Lawncare previews, Services, Pricing, Build your package, Web design in the Tri-Cities, Contact and Privacy. Only real client sites are shown; their screenshots are in `assets/work/`. The concept sites were removed in Dec 2026 (they are in git history).
+Pages: Home (`index.html`), Client work (`client-work.html`; `work.html` only redirects there), the Pyn Visuals, Ideal Lawncare and Platinum A.V. previews, Services, Pricing, Build your package, Web design in the Tri-Cities, Contact and Privacy. Only real client sites are shown; their screenshots are in `assets/work/`. The concept sites were removed in Dec 2026 (they are in git history).
 
 The pages were regenerated from one template in the Dec 2026 redesign: square corners everywhere (`--radius: 0`), the logo centred in the header, and Instagram in the header, footer and contact page.
 
@@ -21,6 +21,10 @@ Business details, nav, services and the example sites list are all in `js/config
 ## Live website previews
 
 `pyn-visuals.html` shows a real website in a browser or phone frame (`js/preview.js`). Screenshots show first; the real site loads in the frame only when a visitor clicks "Click around the live site". To add another site: add it to `SITE.liveSites`, put `<shot>-desktop.jpg` (1440×900) and `<shot>-phone.jpg` (780×1688) in `assets/work/`, and copy `pyn-visuals.html`. Sites that block being framed (`X-Frame-Options` or `frame-ancestors`) can't use the live view.
+
+## Platinum A.V. (platinum-av/)
+
+The whole Platinum A.V. site is hosted here in `platinum-av/` until it has its own web address. Don't edit it here: change it in `Desktop/PAV`, then run `node tools/hq.mjs <this folder>` from there. That replaces `platinum-av/` and tells search engines to skip it. When it moves, change `url` and `domain` in `SITE.liveSites` and the links in `client-work.html` and `platinum-av.html`, and delete the folder.
 
 ## Contact form
 
